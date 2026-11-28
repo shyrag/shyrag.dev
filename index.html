@@ -3,456 +3,774 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shyam Raghavan, MD — Pathologist · Technologist/Informaticist</title>
-  <meta name="description" content="Personal website of Shyam Raghavan, MD — Pathologist, Technologist, and Builder at the University of Colorado School of Medicine.">
-  <link rel="stylesheet" href="styles.css">
+  <title>Shyam Raghavan, MD — Pathologist &amp; Clinical Informaticist</title>
+  <meta name="description" content="Shyam Raghavan, MD — Associate Professor of Pathology, Medical Director of Pathology Informatics, and Technical Director of Immunohistochemistry at the University of Colorado School of Medicine (CU Anschutz).">
+  <link rel="canonical" href="https://shyrag.dev/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shyrag.dev/">
+  <meta property="og:title" content="Shyam Raghavan, MD — Pathologist &amp; Clinical Informaticist">
+  <meta property="og:description" content="Associate Professor of Pathology &amp; Medical Director of Pathology Informatics at the University of Colorado School of Medicine. Dermatopathology, GI pathology, and applied AI.">
+  <meta property="og:image" content="https://shyrag.dev/headshot.jpeg">
+  <meta property="og:site_name" content="Shyam Raghavan, MD">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shyam Raghavan, MD — Pathologist &amp; Clinical Informaticist">
+  <meta name="twitter:description" content="Associate Professor of Pathology &amp; Medical Director of Pathology Informatics at CU Anschutz.">
+  <meta name="twitter:image" content="https://shyrag.dev/headshot.jpeg">
+
+  <!-- Early theme & progressive-enhancement setup (avoids flash of wrong theme) -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shyam Raghavan",
+    "alternateName": "Shyam S. Raghavan",
+    "honorificSuffix": "MD",
+    "jobTitle": "Associate Professor of Pathology & Medical Director of Pathology Informatics",
+    "description": "Board-certified dermatopathologist and gastrointestinal pathologist at the University of Colorado School of Medicine specializing in melanocytic neoplasia, clinical informatics, and applied AI.",
+    "url": "https://shyrag.dev/",
+    "image": "https://shyrag.dev/headshot.jpeg",
+    "email": "mailto:shyam@shyrag.dev",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "University of Colorado School of Medicine",
+      "url": "https://som.cuanschutz.edu/"
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Stanford University School of Medicine" },
+      { "@type": "CollegeOrUniversity", "name": "Johns Hopkins University" }
+    ],
+    "sameAs": [
+      "https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476",
+      "https://orcid.org/0000-0002-3816-1542",
+      "https://github.com/shyrag",
+      "https://www.linkedin.com/in/shyam-raghavan-62582759/"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">SR</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="nav-brand">
+        <span class="nav-monogram" aria-hidden="true">SR</span>
+        <span class="nav-brand-name">Shyam Raghavan<span class="nav-brand-cred">, MD</span></span>
+      </a>
+
+      <div class="nav-controls">
+        <button class="theme-toggle theme-toggle-mobile" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
       <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#overview">Overview</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#speaking">Speaking &amp; Honors</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#beyond">Beyond</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li>
-          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
-            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <li class="nav-theme-item">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
         </li>
       </ul>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <div class="hero-text">
-        <p class="hero-greeting animate-in">Hello, I'm</p>
-        <h1 class="hero-name animate-in">Shyam Raghavan<span class="accent">, MD</span></h1>
-        <p class="hero-title animate-in">Pathologist <span class="separator">·</span> Technologist/Informaticist <span class="separator">·</span> Arizona Sports Fan</p>
-        <p class="hero-tagline animate-in">Physician by training, technologist by hobby.</p>
-        <div class="hero-cta animate-in">
-          <a href="#about" class="btn btn-primary">Learn more</a>
-          <a href="#contact" class="btn btn-outline">Get in touch</a>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" target="_blank" rel="noopener">University of Colorado School of Medicine</a>
+              <span class="dot" aria-hidden="true">·</span>
+              <span>CU Anschutz</span>
+            </p>
+            <h1 class="hero-name">Shyam Raghavan, MD</h1>
+            <p class="hero-roles">Associate Professor of Pathology <span class="dot" aria-hidden="true">·</span> Medical Director of Pathology Informatics <span class="dot" aria-hidden="true">·</span> Technical Director of Immunohistochemistry</p>
+            <p class="hero-summary">Board-certified dermatopathologist and gastrointestinal pathologist translating molecular diagnostics, clinical informatics, and applied AI into surgical pathology practice and medical education.</p>
+
+            <div class="hero-actions">
+              <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" class="btn btn-primary" target="_blank" rel="noopener">
+                CU Faculty Profile
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="#publications" class="btn btn-secondary">Selected Publications</a>
+              <a href="#contact" class="btn btn-ghost">Work With Me</a>
+            </div>
+
+            <div class="hero-profiles" aria-label="Academic and developer profiles">
+              <a href="https://orcid.org/0000-0002-3816-1542" target="_blank" rel="noopener">ORCID</a>
+              <span class="dot" aria-hidden="true">/</span>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Raghavan+SS%5BAuthor%5D&amp;sort=date" target="_blank" rel="noopener">PubMed</a>
+              <span class="dot" aria-hidden="true">/</span>
+              <a href="https://github.com/shyrag" target="_blank" rel="noopener">GitHub</a>
+              <span class="dot" aria-hidden="true">/</span>
+              <a href="https://www.linkedin.com/in/shyam-raghavan-62582759/" target="_blank" rel="noopener">LinkedIn</a>
+              <span class="dot" aria-hidden="true">/</span>
+              <a href="mailto:shyam@shyrag.dev">shyam@shyrag.dev</a>
+            </div>
+          </div>
+
+          <figure class="hero-portrait">
+            <div class="portrait-frame">
+              <img src="headshot.jpeg" alt="Portrait of Shyam Raghavan, MD" width="400" height="400" decoding="async">
+            </div>
+            <figcaption class="portrait-caption">
+              <span>Aurora, Colorado</span>
+              <span>Dermpath · GI · Informatics</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Impact Strip -->
+        <dl class="metrics-strip">
+          <div class="metric-item">
+            <dt>Peer-Reviewed Papers</dt>
+            <dd>80+</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Diagnostic Standard</dt>
+            <dd>WHO-Cited</dd>
+          </div>
+          <div class="metric-item">
+            <dt>2026 CU Honors</dt>
+            <dd>AI &amp; Teaching Awards</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Mills &amp; Sternberg</dt>
+            <dd>3 Textbook Chapters</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Overview & Clinical / Academic Focus -->
+    <section class="section section-alt" id="overview">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Overview</p>
+          <h2 class="section-title">Diagnostic pathology meets clinical informatics</h2>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-prose reveal">
+            <p>I am an academic surgical pathologist at the <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" target="_blank" rel="noopener"><strong>University of Colorado School of Medicine</strong></a> (CU Anschutz Medical Campus), where I sign out high-volume subspecialty cases in <strong>dermatopathology</strong> and <strong>gastrointestinal &amp; hepatobiliary pathology</strong>. Alongside clinical practice, I serve as <strong>Medical Director of Pathology Informatics</strong> and <strong>Technical Director of Immunohistochemistry</strong>, bridging laboratory quality, digital workflow, and the responsible translation of AI into pathology.</p>
+            <p>My scholarship focuses on making difficult tissue diagnoses more accurate, reproducible, and clinically useful—spanning the molecular classification of melanocytic neoplasms, PRAME and LEF1 immunohistochemistry, rare cutaneous and GI tumors, and machine-learning tissue analysis. Two of my first-author studies are cited in the <em>WHO Classification of Skin Tumours</em>, and I have authored over 80 peer-reviewed papers plus three chapters in <em>Mills &amp; Sternberg's Diagnostic Surgical Pathology</em> (invited to re-author all three for the next edition).</p>
+            <p>Trained in chemical engineering at MIT, medicine and pathology at Stanford, and clinical informatics at Johns Hopkins, I also build AI-assisted web educational resources for pathology learners—work recognized with the <strong>2026 CU System AI Recognition Award</strong> and the <strong>2026 Summit Award for Excellence in Teaching and Education of Pathologists</strong>.</p>
+          </div>
+
+          <aside class="facts-panel reveal" aria-label="Current roles and affiliations">
+            <h3>At a Glance</h3>
+            <dl class="facts-list">
+              <div>
+                <dt>Institution</dt>
+                <dd><a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" target="_blank" rel="noopener">CU School of Medicine · Dept. of Pathology</a></dd>
+              </div>
+              <div>
+                <dt>Clinical Leadership</dt>
+                <dd>Medical Director of Pathology Informatics<br>Technical Director of Immunohistochemistry</dd>
+              </div>
+              <div>
+                <dt>Subspecialties</dt>
+                <dd>Dermatopathology · GI &amp; Hepatobiliary Pathology</dd>
+              </div>
+              <div>
+                <dt>Editorial Service</dt>
+                <dd>Assistant Editor, <em>Am J Clin Pathol</em><br>Editorial Board, <em>Semin Diagn Pathol</em> &amp; <em>Appl Immunohistochem Mol Morphol</em></dd>
+              </div>
+              <div>
+                <dt>Mentorship</dt>
+                <dd>18 medical students, residents &amp; fellows mentored; CU Mentored Scholarly Activity contact</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+            </div>
+            <h3>Dermatopathology &amp; Melanocytic Neoplasia</h3>
+            <p>Molecular classification of Spitz tumors, PRAME and LEF1 immunohistochemistry, BAP1-inactivated melanoma, Merkel cell carcinoma, and challenging melanocytic lesion consultation.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+            </div>
+            <h3>GI &amp; Hepatobiliary Pathology</h3>
+            <p>Subspecialty diagnostic sign-out across neoplastic and inflammatory GI/liver pathology, alongside international team science in environmental enteric dysfunction and pancreatic cancer.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 10l2.5 2.5L16 8"/></svg>
+            </div>
+            <h3>Clinical Informatics &amp; Applied AI</h3>
+            <p>Digital workflow, IHC quality leadership, multi-stain AI pathology integration, and AI-assisted interactive study guides in dermatopathology and pathology informatics <em>(available for peer review upon request)</em>.</p>
+          </article>
         </div>
       </div>
-      <div class="hero-photo animate-in">
-        <div class="photo-placeholder" id="headshot">
-          <img src="headshot.jpeg" alt="Shyam Raghavan, MD">
+    </section>
+
+    <!-- Selected Publications -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <p class="section-eyebrow">Scholarship</p>
+            <h2 class="section-title">Selected Publications</h2>
+            <p class="section-subtitle">80 peer-reviewed publications · 3 book chapters · 45+ national &amp; international abstracts</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter publications by topic">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="dermpath" aria-pressed="false">Dermatopathology</button>
+            <button class="filter-btn" type="button" data-filter="gi" aria-pressed="false">GI &amp; Liver</button>
+            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; Translational</button>
+            <button class="filter-btn" type="button" data-filter="who" aria-pressed="false">WHO-Cited</button>
+          </div>
+        </div>
+
+        <ol class="pub-list" id="pub-list">
+          <li class="pub-item reveal" data-tags="dermpath">
+            <span class="pub-year">2026</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/41779666/" target="_blank" rel="noopener">Spitz Nevi With Novel BRAF Fusions: A Report of Two Cases With Striking Morphologic Features</a>
+                <span class="pub-badge">Senior Author</span>
+              </div>
+              <p class="pub-authors">Corey Z*, Wiredja D, Willard N, Wisell J, <strong>Raghavan SS</strong>.</p>
+              <p class="pub-meta"><em>Am J Dermatopathol.</em> 2026;48(5):397–401 · <a href="https://pubmed.ncbi.nlm.nih.gov/41779666/" target="_blank" rel="noopener">PMID 41779666</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath">
+            <span class="pub-year">2026</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/41606442/" target="_blank" rel="noopener">Pediatric Acral Melanoma With a Novel ARL6IP1-PRKCB Fusion</a>
+                <span class="pub-badge">Senior Author</span>
+              </div>
+              <p class="pub-authors">Osman KM*, Prok L, Wisell JA, Ma Y, <strong>Raghavan SS</strong>.</p>
+              <p class="pub-meta"><em>J Cutan Pathol.</em> 2026 · <a href="https://pubmed.ncbi.nlm.nih.gov/41606442/" target="_blank" rel="noopener">PMID 41606442</a> · <a href="https://doi.org/10.1111/cup.70063" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath">
+            <span class="pub-year">2026</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/41253506/" target="_blank" rel="noopener">Beyond Classic Leukemia Cutis: Evidence of Leukemic Cell "Spillover"</a>
+                <span class="pub-badge">Senior Author</span>
+              </div>
+              <p class="pub-authors">Hitchcock D*, Newman S, Pang CS, <strong>Raghavan SS</strong>.</p>
+              <p class="pub-meta"><em>J Cutan Pathol.</em> 2026;53(2):180–185 · <a href="https://pubmed.ncbi.nlm.nih.gov/41253506/" target="_blank" rel="noopener">PMID 41253506</a> · <a href="https://doi.org/10.1111/cup.70014" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath">
+            <span class="pub-year">2024</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/38992873/" target="_blank" rel="noopener">PRAME Expression in Merkel Cell Carcinoma</a>
+                <span class="pub-badge">Senior Author</span>
+              </div>
+              <p class="pub-authors">Miller E*, Biesemier A*, Coomes DM, <strong>Raghavan SS</strong>.</p>
+              <p class="pub-meta"><em>Am J Surg Pathol.</em> 2024 · <a href="https://pubmed.ncbi.nlm.nih.gov/38992873/" target="_blank" rel="noopener">PMID 38992873</a> · <a href="https://doi.org/10.1097/PAS.0000000000002288" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="gi ai">
+            <span class="pub-year">2024</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/38761173/" target="_blank" rel="noopener">Machine-learning-based integrative -'omics analyses reveal immunologic and metabolic dysregulation in environmental enteric dysfunction</a>
+              </div>
+              <p class="pub-authors">Zulqarnain F, Zhao X, Setchell KDR, et al., <strong>Raghavan SS</strong>, et al.</p>
+              <p class="pub-meta"><em>iScience.</em> 2024;27(6):110013 · <a href="https://pubmed.ncbi.nlm.nih.gov/38761173/" target="_blank" rel="noopener">PMID 38761173</a> · <a href="https://doi.org/10.1016/j.isci.2024.110013" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="gi ai">
+            <span class="pub-year">2023</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/37865092/" target="_blank" rel="noopener">Desmoplastic stromal signatures predict patient outcomes in pancreatic ductal adenocarcinoma</a>
+              </div>
+              <p class="pub-authors">Mascharak S, Guo JL, Foster DS, et al., <strong>Raghavan SS</strong>, et al.</p>
+              <p class="pub-meta"><em>Cell Rep Med.</em> 2023;101248 · <a href="https://pubmed.ncbi.nlm.nih.gov/37865092/" target="_blank" rel="noopener">PMID 37865092</a> · <a href="https://doi.org/10.1016/j.xcrm.2023.101248" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="gi">
+            <span class="pub-year">2023</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/36549598/" target="_blank" rel="noopener">Malignant undifferentiated and rhabdoid tumors of the gastroesophageal junction and esophagus with SMARCA4 loss: a case series</a>
+                <span class="pub-badge">Senior Author</span>
+              </div>
+              <p class="pub-authors">Gupta S*, Noona SW, Pambuccian SE, et al., <strong>Raghavan SS</strong>.</p>
+              <p class="pub-meta"><em>Hum Pathol.</em> 2023;134:56–65 · <a href="https://pubmed.ncbi.nlm.nih.gov/36549598/" target="_blank" rel="noopener">PMID 36549598</a> · <a href="https://doi.org/10.1016/j.humpath.2022.12.008" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath">
+            <span class="pub-year">2022</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/35016807/" target="_blank" rel="noopener">Immunohistochemistry in melanocytic lesions: Updates with a practical review for pathologists</a>
+                <span class="pub-badge">Senior Author</span>
+              </div>
+              <p class="pub-authors">Saleem A, Narala S, <strong>Raghavan SS</strong>.</p>
+              <p class="pub-meta"><em>Semin Diagn Pathol.</em> 2022;39(4):239–247 · <a href="https://pubmed.ncbi.nlm.nih.gov/35016807/" target="_blank" rel="noopener">PMID 35016807</a> · <a href="https://doi.org/10.1053/j.semdp.2021.12.003" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="gi ai">
+            <span class="pub-year">2022</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/35857497/" target="_blank" rel="noopener">Targeting oxidized phospholipids by AAV-based gene therapy in mice with established hepatic steatosis prevents progression to fibrosis</a>
+              </div>
+              <p class="pub-authors">Upchurch CM, Yeudall S, Pavelec CM, et al., <strong>Raghavan SS</strong>, et al.</p>
+              <p class="pub-meta"><em>Sci Adv.</em> 2022;8(28):eabn0050 · <a href="https://pubmed.ncbi.nlm.nih.gov/35857497/" target="_blank" rel="noopener">PMID 35857497</a> · <a href="https://doi.org/10.1126/sciadv.abn0050" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath">
+            <span class="pub-year">2020</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/32700786/" target="_blank" rel="noopener">PRAME expression in melanocytic proliferations with intermediate histopathologic or spitzoid features</a>
+                <span class="pub-badge">First Author</span>
+              </div>
+              <p class="pub-authors"><strong>Raghavan SS</strong>, Wang JY, Kwok S, Rieger KE, Novoa RA, Brown RA.</p>
+              <p class="pub-meta"><em>J Cutan Pathol.</em> 2020;47(12):1123–1131 · <a href="https://pubmed.ncbi.nlm.nih.gov/32700786/" target="_blank" rel="noopener">PMID 32700786</a> · <a href="https://doi.org/10.1111/cup.13818" target="_blank" rel="noopener">DOI</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath who">
+            <span class="pub-year">2020</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/32520758/" target="_blank" rel="noopener">Diagnostic Utility of LEF1 Immunohistochemistry in Differentiating Deep Penetrating Nevi From Histologic Mimics</a>
+                <span class="pub-badge pub-badge-warm">WHO-Cited</span>
+              </div>
+              <p class="pub-authors"><strong>Raghavan SS</strong>, Saleem A, Wang JY, Rieger KE, Brown RA, Novoa RA.</p>
+              <p class="pub-meta"><em>Am J Surg Pathol.</em> 2020;44(10):1413–1418 · <a href="https://pubmed.ncbi.nlm.nih.gov/32520758/" target="_blank" rel="noopener">PMID 32520758</a></p>
+            </div>
+          </li>
+
+          <li class="pub-item reveal" data-tags="dermpath who">
+            <span class="pub-year">2020</span>
+            <div class="pub-body">
+              <div class="pub-title-row">
+                <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/31900433/" target="_blank" rel="noopener">Spitz melanoma is a distinct subset of spitzoid melanoma</a>
+                <span class="pub-badge pub-badge-warm">WHO-Cited</span>
+              </div>
+              <p class="pub-authors"><strong>Raghavan SS</strong>, Peternel S, Mully TW, North JP, Pincus LB, LeBoit PE, et al.</p>
+              <p class="pub-meta"><em>Mod Pathol.</em> 2020;33(6):1122–1134 · <a href="https://pubmed.ncbi.nlm.nih.gov/31900433/" target="_blank" rel="noopener">PMID 31900433</a></p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="pub-legend reveal">* Denotes mentored trainee first author. WHO-Cited indicates studies cited in the <em>WHO Classification of Skin Tumours</em>.</p>
+
+        <div class="scholarship-notes reveal">
+          <div class="note-box">
+            <h3>Textbook Chapters</h3>
+            <p>Author of three chapters in <em>Mills &amp; Sternberg's Diagnostic Surgical Pathology</em>, 7th Edition (Lippincott Williams &amp; Wilkins) — <em>Non-Neoplastic Diseases of the Gastrointestinal Tract</em>, <em>Melanocytic Lesions</em>, and <em>Non-Melanocytic Cutaneous Tumors</em> — and invited to author all three for the next edition.</p>
+          </div>
+          <div class="note-box">
+            <h3>Clinical Innovation &amp; Patent</h3>
+            <p>Co-inventor on <em>Systems and methods for sterile catheter connection</em> (U.S. Patent Application US2019/0046783A1) and contributor to national/international pathology standards and educational resources.</p>
+          </div>
+        </div>
+
+        <div class="pub-footer-links reveal">
+          <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" class="btn btn-secondary" target="_blank" rel="noopener">CU Faculty Profile &amp; Full List →</a>
+          <a href="https://orcid.org/0000-0002-3816-1542" class="btn btn-ghost" target="_blank" rel="noopener">ORCID (0000-0002-3816-1542) →</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Raghavan+SS%5BAuthor%5D&amp;sort=date" class="btn btn-ghost" target="_blank" rel="noopener">PubMed Search →</a>
         </div>
       </div>
-    </div>
-    <div class="scroll-indicator">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-    </div>
-  </section>
+    </section>
 
-  <!-- About -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">About</h2>
-      <div class="about-grid">
-        <div class="about-text animate-on-scroll">
-          <p>I'm a physician-scientist at the <strong>University of Colorado School of Medicine</strong> (CU Anschutz Medical Campus), where I serve as an Associate Professor of Pathology. I specialize in <strong>dermatopathology</strong> and <strong>gastrointestinal pathology</strong>, with board certification in both anatomic pathology and dermatopathology. I recently completed a <strong>Certificate in Clinical Informatics</strong> from Johns Hopkins, blending my clinical and technical interests.</p>
-          <p>My research focuses on the molecular basis of melanocytic neoplasms, PRAME immunohistochemistry, challenging melanocytic lesion consultation, and rare tumors of the skin and GI tract. I've published over 80 peer-reviewed papers, authored book chapters in Mills &amp; Sternberg's Diagnostic Surgical Pathology, and serve as an Assistant Editor at the <em>American Journal of Clinical Pathology</em>.</p>
-          <p>Outside the microscope, when I'm not spending time with my wife and kids, I'm a technologist at heart — I build AI agents, tinker with smart home systems, and write code to automate anything that stands still long enough. Other than that, I'm a <strong>tortured Arizona sports fan</strong>.</p>
+    <!-- Speaking, Honors & Editorial Leadership -->
+    <section class="section section-alt" id="speaking">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Recognition &amp; Teaching</p>
+          <h2 class="section-title">Speaking, Honors &amp; Service</h2>
         </div>
-        <div class="about-interests animate-on-scroll">
-          <div class="interest-card">
-            <div class="interest-icon">🔬</div>
-            <h3>Research</h3>
-            <p>Melanocytic neoplasms, PRAME expression, GI pathology, soft tissue tumors</p>
+
+        <div class="two-col-grid">
+          <div class="editorial-col reveal">
+            <h3 class="col-heading">Selected Invited Talks &amp; Visiting Professorships</h3>
+            <ul class="ledger-list">
+              <li>
+                <span class="ledger-year">2026</span>
+                <div>
+                  <strong>Visiting Professor, University of São Paulo / Bacchi Laboratory</strong>
+                  <p>Five lectures and multi-session microscope slide seminars in dermatopathology and GI pathology (invited to return in 2027).</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">2025</span>
+                <div>
+                  <strong>Visiting Professor &amp; Grand Rounds, University of Virginia</strong>
+                  <p><em>"Integrating Clinical Context in Inpatient Dermatopathology"</em> (Dermatology) and Dermatopathology/GI Pathology scope session (Pathology).</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">2024</span>
+                <div>
+                  <strong>Grand Rounds, Mayo Clinic Rochester</strong>
+                  <p><em>"From Data to Diagnosis: How Artificial Intelligence Is Paving the Way for Precision Medicine."</em> Department of Laboratory Medicine and Pathology.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">2024</span>
+                <div>
+                  <strong>Grand Rounds, University of Colorado</strong>
+                  <p><em>"PRAME of Reference."</em> Department of Pathology.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">2021</span>
+                <div>
+                  <strong>USCAP &amp; Virginia Society of Pathology</strong>
+                  <p>Moderator, USCAP Dermatopathology Oral Session; invited speaker on updates in neuroendocrine neoplasms.</p>
+                </div>
+              </li>
+            </ul>
           </div>
-          <div class="interest-card">
-            <div class="interest-icon">🤖</div>
-            <h3>AI & Automation</h3>
-            <p>LLM-powered agents, smart home systems, clinical informatics</p>
+
+          <div class="editorial-col reveal">
+            <h3 class="col-heading">Honors &amp; National Service</h3>
+            <ul class="ledger-list">
+              <li>
+                <span class="ledger-year">2026</span>
+                <div>
+                  <strong>CU System AI Recognition Award</strong>
+                  <p>Awarded for <em>AI for Scholarly &amp; Creative Work</em> across diagnostic pathology, tissue morphometry, and AI-assisted education.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">2026</span>
+                <div>
+                  <strong>Summit Award for Excellence in Teaching &amp; Education of Pathologists</strong>
+                  <p>University of Colorado recognition for sustained medical student, resident, and fellow teaching.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">2021</span>
+                <div>
+                  <strong>ASCP "Top 40 Under 40"</strong>
+                  <p>American Society for Clinical Pathology national early-career leadership distinction.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">Editorial</span>
+                <div>
+                  <strong>Journal Editorial Leadership</strong>
+                  <p>Assistant Editor (GI Pathology), <em>American Journal of Clinical Pathology</em>; Editorial Board, <em>Seminars in Diagnostic Pathology</em> and <em>Applied Immunohistochemistry &amp; Molecular Morphology</em>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ledger-year">National</span>
+                <div>
+                  <strong>Society Committees</strong>
+                  <p>CAP Surgical Pathology Committee, CAP Future Pathologist Champion, USCAP Abstract Review Board, and Arthur Purdy Stout Surgical Pathology Committee.</p>
+                </div>
+              </li>
+            </ul>
           </div>
-          <div class="interest-card">
-            <div class="interest-icon">📊</div>
-            <h3>Data Science</h3>
-            <p>Machine learning in pathology, sports analytics, prediction models</p>
-          </div>
-          <div class="interest-card sports-card">
-            <img src="suns.jpeg" alt="Watching the Suns in matching Booker jerseys" class="sports-egg">
-            <div class="sports-card-content">
-              <div class="interest-icon">🏀</div>
-              <h3>Arizona Sports</h3>
-              <p>Tortured but loyal — Wildcats, Suns, Cardinals, D-backs. Dynasty fantasy football league commissioner.</p>
+        </div>
+
+        <!-- Speaker & Press Kit -->
+        <div class="speaker-kit reveal">
+          <div class="speaker-kit-main">
+            <div class="speaker-kit-header">
+              <div>
+                <p class="section-eyebrow">Speaker &amp; Organizer Kit</p>
+                <h3>Ready-to-Use Biography</h3>
+              </div>
+              <div class="speaker-kit-actions">
+                <button class="btn btn-secondary btn-sm" type="button" id="copy-bio-btn">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span id="copy-bio-label">Copy bio</span>
+                </button>
+                <a class="btn btn-ghost btn-sm" href="headshot.jpeg" download="Shyam-Raghavan-MD-headshot.jpg">Download headshot</a>
+              </div>
+            </div>
+            <p class="speaker-bio-text" id="speaker-bio">Shyam Raghavan, MD, is an Associate Professor of Pathology, Medical Director of Pathology Informatics, and Technical Director of Immunohistochemistry at the University of Colorado School of Medicine. Board-certified in anatomic pathology and dermatopathology, he earned his SB in Chemical Engineering from MIT, his MD and pathology/fellowship training at Stanford University, and a Certificate in Clinical Informatics from Johns Hopkins University. He has authored 80+ peer-reviewed publications—including studies cited in the WHO Classification of Skin Tumours—three chapters in Mills &amp; Sternberg's Diagnostic Surgical Pathology, and serves as Assistant Editor at the American Journal of Clinical Pathology.</p>
+            <div class="topic-tags" aria-label="Common lecture topics">
+              <span>Melanocytic Neoplasia &amp; PRAME</span>
+              <span>GI &amp; Hepatobiliary Pathology</span>
+              <span>Practical AI in Surgical Pathology</span>
+              <span>Clinical Informatics &amp; IHC Quality</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Photo Mosaic -->
-  <section class="photo-strip">
-    <div class="photo-mosaic">
-      <div class="mosaic-big animate-on-scroll">
-        <img src="cardinals.jpeg" alt="Cardinals game day">
-      </div>
-      <div class="mosaic-top-right animate-on-scroll">
-        <img src="suns.jpeg" alt="Watching the Suns">
-      </div>
-      <div class="mosaic-bottom-left animate-on-scroll">
-        <img src="bobblehead.jpeg" alt="Arizona Wildcats bobblehead">
-      </div>
-      <div class="mosaic-bottom-right animate-on-scroll">
-        <img src="dog.jpeg" alt="Shyam with his dog">
-      </div>
-    </div>
-  </section>
-
-  <!-- Education & Training -->
-  <section class="section section-alt" id="education">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">Education & Training</h2>
-      <div class="timeline">
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2025 – 2026</span>
-            <h3>Certificate in Clinical Informatics <span style="font-size:0.75em;color:var(--accent);font-weight:500;">(Complete)</span></h3>
-            <p class="timeline-institution">Johns Hopkins University</p>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2019 – 2020</span>
-            <h3>Fellowship, Dermatopathology</h3>
-            <p class="timeline-institution">Stanford University Hospital</p>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2018 – 2019</span>
-            <h3>Fellowship, GI & Hepatobiliary Pathology</h3>
-            <p class="timeline-institution">Stanford University Hospital · Chief Resident</p>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2016 – 2018</span>
-            <h3>Residency, Anatomic Pathology</h3>
-            <p class="timeline-institution">Stanford University Hospital</p>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2012 – 2016</span>
-            <h3>Residency, Plastic & Reconstructive Surgery</h3>
-            <p class="timeline-institution">University of California San Francisco</p>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2007 – 2012</span>
-            <h3>Doctor of Medicine</h3>
-            <p class="timeline-institution">Stanford University School of Medicine</p>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2003 – 2007</span>
-            <h3>SB, Chemical Engineering</h3>
-            <p class="timeline-institution">Massachusetts Institute of Technology</p>
-            <p class="timeline-note">Robert Haslem Cup (top ChemE graduate) · Phi Sigma Kappa</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="subsection-title animate-on-scroll">Positions</h3>
-      <div class="positions-grid">
-        <div class="position-card animate-on-scroll">
-          <span class="position-date">2023 – Present</span>
-          <h4>Associate Professor of Pathology</h4>
-          <p>University of Colorado School of Medicine</p>
-        </div>
-        <div class="position-card animate-on-scroll">
-          <span class="position-date">2020 – 2023</span>
-          <h4>Assistant Professor of Pathology & Dermatology</h4>
-          <p>University of Virginia School of Medicine</p>
-        </div>
-      </div>
-
-      <h3 class="subsection-title animate-on-scroll">Board Certification</h3>
-      <div class="positions-grid">
-        <div class="position-card animate-on-scroll">
-          <span class="position-date">2020</span>
-          <h4>Dermatopathology</h4>
-          <p>American Board of Pathology and Dermatology</p>
-        </div>
-        <div class="position-card animate-on-scroll">
-          <span class="position-date">2019</span>
-          <h4>Anatomic Pathology</h4>
-          <p>American Board of Pathology</p>
-        </div>
-        <div class="position-card animate-on-scroll">
-          <span class="position-date">2026</span>
-          <h4>Clinical Informatics (Eligible)</h4>
-          <p>American Board of Pathology</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Publications -->
-  <section class="section" id="publications">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">Selected Publications</h2>
-      <p class="section-subtitle animate-on-scroll">80 peer-reviewed publications · 3 book chapters · 30+ presentations</p>
-
-      <div class="publications-list">
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2026</span>
-          <div class="pub-content">
-            <p class="pub-title">Pediatric Acral Melanoma With a Novel ARL6IP1-PRKCB Fusion.</p>
-            <p class="pub-authors">Osman KM, Prok L, Wisell JA, Ma Y, <strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>J Cutan Pathol.</em> 2026.</p>
-          </div>
+    <!-- Background: Education, Positions, Board Certifications -->
+    <section class="section" id="background">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Credentials</p>
+          <h2 class="section-title">Training &amp; Appointments</h2>
         </div>
 
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2026</span>
-          <div class="pub-content">
-            <p class="pub-title">Beyond Classic Leukemia Cutis: Evidence of Leukemic Cell "Spillover".</p>
-            <p class="pub-authors">Hitchcock D, Newman S, Pang CS, <strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>J Cutan Pathol.</em> 2026;53(2):180-185.</p>
+        <div class="background-grid">
+          <div class="reveal">
+            <h3 class="col-heading">Education &amp; Postgraduate Training</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-date">2025 – 2026</span>
+                <h4>Certificate in Clinical Informatics</h4>
+                <p>Johns Hopkins University</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2019 – 2020</span>
+                <h4>Fellowship, Dermatopathology</h4>
+                <p>Stanford University Hospital</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2018 – 2019</span>
+                <h4>Fellowship, GI &amp; Hepatobiliary Pathology</h4>
+                <p>Stanford University Hospital · Chief Resident</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2016 – 2018</span>
+                <h4>Residency, Anatomic Pathology</h4>
+                <p>Stanford University Hospital</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2012 – 2016</span>
+                <h4>Residency, Plastic &amp; Reconstructive Surgery</h4>
+                <p>University of California, San Francisco</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2007 – 2012</span>
+                <h4>Doctor of Medicine</h4>
+                <p>Stanford University School of Medicine</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2003 – 2007</span>
+                <h4>SB, Chemical Engineering</h4>
+                <p>Massachusetts Institute of Technology</p>
+                <p class="timeline-note">Simkin's Scholarship · NSF Undergraduate Research Fellowship</p>
+              </li>
+            </ol>
           </div>
-        </div>
 
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2025</span>
-          <div class="pub-content">
-            <p class="pub-title">Unmasking a Persistent Rash.</p>
-            <p class="pub-authors">Osman KM, Fowler JJ, Newman SA, <strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>Am J Dermatopathol.</em> 2025;47(11):896-897.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2025</span>
-          <div class="pub-content">
-            <p class="pub-title">Response to Expanding Insights Into PRAME Expression in Merkel Cell Carcinoma.</p>
-            <p class="pub-authors"><strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>Am J Surg Pathol.</em> 2025;49(6):637-638.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2024</span>
-          <div class="pub-content">
-            <p class="pub-title">PRAME Expression in Merkel Cell Carcinoma.</p>
-            <p class="pub-authors">Miller E*, Biesemier A*, Coomes DM, <strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>Am J Surg Pathol.</em> 2024.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2024</span>
-          <div class="pub-content">
-            <p class="pub-title">Machine-learning-based integrative -'omics analyses reveal immunologic and metabolic dysregulation in environmental enteric dysfunction.</p>
-            <p class="pub-authors">Zulqarnain F, Zhao X, Setchell KDR, et al., <strong>Raghavan SS</strong>, et al.</p>
-            <p class="pub-journal"><em>iScience.</em> 2024;27(6):110013.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2023</span>
-          <div class="pub-content">
-            <p class="pub-title">Desmoplastic stromal signatures predict patient outcomes in pancreatic ductal adenocarcinoma.</p>
-            <p class="pub-authors">Mascharak S, Guo JL, et al., <strong>Raghavan SS</strong>, et al.</p>
-            <p class="pub-journal"><em>Cell Rep Med.</em> 2023;101248.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2023</span>
-          <div class="pub-content">
-            <p class="pub-title">Malignant undifferentiated and rhabdoid tumors of the gastroesophageal junction and esophagus with SMARCA4 loss: a case series.</p>
-            <p class="pub-authors">*Gupta S, Noona SW, et al., <strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>Hum Pathol.</em> 2023;134:56-65.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2022</span>
-          <div class="pub-content">
-            <p class="pub-title">Immunohistochemistry in melanocytic lesions: Updates with a practical review for pathologists.</p>
-            <p class="pub-authors">Saleem A, Narala S, <strong>Raghavan SS</strong>.</p>
-            <p class="pub-journal"><em>Seminars in Diagnostic Pathology.</em> 2022;39(4):239-247.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2022</span>
-          <div class="pub-content">
-            <p class="pub-title">Targeting oxidized phospholipids by AAV-based gene therapy in mice with established hepatic steatosis prevents progression to fibrosis.</p>
-            <p class="pub-authors">Upchurch CM, Yeudall S, et al., <strong>Raghavan SS</strong>, et al.</p>
-            <p class="pub-journal"><em>Sci Adv.</em> 2022;8(28):eabn0050.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2020</span>
-          <div class="pub-content">
-            <p class="pub-title">Spitz melanoma is a distinct subset of spitzoid melanoma.</p>
-            <p class="pub-authors"><strong>Raghavan SS</strong>, Peternel S, Mully TW, North JP, Pincus LB, LeBoit PE, et al.</p>
-            <p class="pub-journal"><em>Mod Pathol.</em> 2020;33(6):1122-34.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2020</span>
-          <div class="pub-content">
-            <p class="pub-title">PRAME expression in melanocytic proliferations with intermediate histopathologic or spitzoid features.</p>
-            <p class="pub-authors"><strong>Raghavan SS</strong>, Wang JY, Kwok S, Rieger KE, Novoa RA, Brown RA.</p>
-            <p class="pub-journal"><em>J Cutan Pathol.</em> 2020;47(12):1123-31.</p>
-          </div>
-        </div>
-
-        <div class="pub-item animate-on-scroll">
-          <span class="pub-year">2020</span>
-          <div class="pub-content">
-            <p class="pub-title">Diffuse PRAME expression is highly specific for malignant melanoma in the distinction from clear cell sarcoma.</p>
-            <p class="pub-authors"><strong>Raghavan SS</strong>, Wang JY, Toland A, Bangs CD, Rieger KE, Novoa RA, et al.</p>
-            <p class="pub-journal"><em>J Cutan Pathol.</em> 2020;47(12):1226-8.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-more animate-on-scroll">
-        <h3>Book Chapters</h3>
-        <p>Three chapters in <em>Mills &amp; Sternberg's Diagnostic Surgical Pathology</em>, 7th Edition (Lippincott Williams &amp; Wilkins) — covering non-neoplastic GI diseases, melanocytic lesions, and non-melanocytic cutaneous tumors.</p>
-      </div>
-
-      <div class="pub-links animate-on-scroll">
-        <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" class="btn btn-outline" target="_blank" rel="noopener">Full Publication List &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="section section-alt" id="projects">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">Projects & Interests</h2>
-      <div class="projects-grid">
-        <div class="project-card animate-on-scroll">
-          <div class="project-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2 2 3 2 6h4c0-3 2-4 2-6a4 4 0 0 0-4-4z"/><line x1="10" y1="16" x2="14" y2="16"/><line x1="10" y1="19" x2="14" y2="19"/><line x1="11" y1="22" x2="13" y2="22"/></svg>
-          </div>
-          <h3>AI Assistant</h3>
-          <p>A personal AI agent built via OpenClawd that manages email, calendar, smart home, and daily workflows. Built with LLMs, custom tooling, and way too many API integrations.</p>
-          <div class="project-tags">
-            <span>AI/LLM</span>
-            <span>Automation</span>
-            <span>Python</span>
-          </div>
-        </div>
-        <div class="project-card project-card-has-img animate-on-scroll">
-          <img src="smarthome.jpeg" alt="Home Assistant energy dashboard" class="project-card-img">
-          <div class="project-card-body">
-            <div class="project-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div class="credentials-stack reveal">
+            <div>
+              <h3 class="col-heading">Academic Appointments</h3>
+              <div class="cred-cards">
+                <div class="cred-card">
+                  <span class="cred-date">2023 – Present</span>
+                  <h4>Associate Professor of Pathology</h4>
+                  <p><a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" target="_blank" rel="noopener">University of Colorado School of Medicine</a></p>
+                  <p class="cred-detail">Medical Director of Pathology Informatics (2025–present) · Technical Director of Immunohistochemistry (2025–present)</p>
+                </div>
+                <div class="cred-card">
+                  <span class="cred-date">2020 – 2023</span>
+                  <h4>Assistant Professor of Pathology &amp; Dermatology</h4>
+                  <p>University of Virginia School of Medicine</p>
+                  <p class="cred-detail">Program Director / Associate Program Director, Dermatopathology Fellowship; Assistant Program Director, Pathology Residency</p>
+                </div>
+              </div>
             </div>
-            <h3>Smart Home</h3>
-            <p>An extensive Home Assistant setup with Zigbee devices, Frigate NVR for camera AI, solar monitoring, and automations for lighting, climate, security, and everything in between.</p>
-            <div class="project-tags">
-              <span>Home Assistant</span>
-              <span>Zigbee</span>
-              <span>Frigate</span>
+
+            <div>
+              <h3 class="col-heading">Board Certification</h3>
+              <div class="cred-cards">
+                <div class="cred-card">
+                  <span class="cred-date">2020</span>
+                  <h4>Dermatopathology</h4>
+                  <p>American Board of Pathology and Dermatology</p>
+                </div>
+                <div class="cred-card">
+                  <span class="cred-date">2019</span>
+                  <h4>Anatomic Pathology</h4>
+                  <p>American Board of Pathology</p>
+                </div>
+                <div class="cred-card">
+                  <span class="cred-date">2026</span>
+                  <h4>Clinical Informatics <span class="cred-status">Board Eligible</span></h4>
+                  <p>American Board of Pathology</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="project-card animate-on-scroll">
-          <div class="project-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Sports Analytics</h3>
-          <p>NBA betting models, prediction systems, and data pipelines. Python and pandas for data wrangling, scikit-learn for modeling. Because even sports fandom deserves a quantitative approach.</p>
-          <div class="project-tags">
-            <span>Python</span>
-            <span>pandas</span>
-            <span>scikit-learn</span>
-            <span>NBA</span>
-          </div>
+      </div>
+    </section>
+
+    <!-- Beyond the Microscope -->
+    <section class="section section-alt" id="beyond">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Beyond the Microscope</p>
+          <h2 class="section-title">Systems, software &amp; off-duty life</h2>
+          <p class="section-subtitle">Outside clinical sign-out and academic work, I stay hands-on with home infrastructure, practical AI workflows, family life in Colorado, and Arizona sports.</p>
         </div>
-        <div class="project-card animate-on-scroll">
-          <div class="project-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-          </div>
-          <h3>Automation</h3>
-          <p>If it can be automated, it will be. From clinical workflows to home infrastructure — always looking for the next thing to streamline.</p>
-          <div class="project-tags">
-            <span>TypeScript</span>
-            <span>Infrastructure</span>
-            <span>APIs</span>
+
+        <div class="beyond-grid">
+          <article class="beyond-card beyond-card-featured reveal">
+            <div class="beyond-media">
+              <img src="smarthome.jpeg" alt="Home Assistant energy dashboard showing solar generation, grid import and export, gas, and water usage" loading="lazy" decoding="async">
+            </div>
+            <div class="beyond-body">
+              <h3>Home Infrastructure &amp; Smart Home</h3>
+              <p>A local-first Home Assistant setup with Zigbee sensors, Frigate NVR computer vision, solar and utility telemetry, and automated lighting and climate controls.</p>
+              <div class="tag-row">
+                <span>Home Assistant</span>
+                <span>Frigate NVR</span>
+                <span>Zigbee</span>
+                <span>Solar Telemetry</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="beyond-side">
+            <article class="beyond-card reveal">
+              <div class="beyond-body">
+                <h3>Personal AI Workflows &amp; Tooling</h3>
+                <p>Building private, local-first AI agents, Python and TypeScript automations, and custom web apps for daily workflows and family learning—keeping software engineering practical and grounded.</p>
+                <div class="tag-row">
+                  <span>Python</span>
+                  <span>TypeScript</span>
+                  <span>Local LLMs</span>
+                  <span>Automation</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="beyond-card beyond-card-personal reveal">
+              <div class="personal-thumb">
+                <img src="dog.jpeg" alt="Shyam with his dog" loading="lazy" decoding="async">
+              </div>
+              <div class="beyond-body">
+                <h3>Family &amp; Arizona Sports</h3>
+                <p>Most free hours go to my wife, kids, and our dog in Colorado. The rest go to being a stubbornly loyal <strong>Arizona sports fan</strong> (Wildcats, Suns, Cardinals, D-backs) and longtime dynasty fantasy football commissioner.</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">Get in Touch</h2>
-      <p class="section-subtitle animate-on-scroll">Whether it's pathology, tech, or Arizona sports takes — I'm always happy to connect.</p>
-      <div class="contact-links animate-on-scroll">
-        <a href="mailto:shyam@shyrag.dev" class="contact-card">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span>shyam@shyrag.dev</span>
-        </a>
-        <a href="https://github.com/shyrag" class="contact-card" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          <span>github.com/shyrag</span>
-        </a>
-        <a href="https://www.linkedin.com/in/shyam-raghavan-62582759/" class="contact-card" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" class="contact-card" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
-          <span>Faculty Profile</span>
-        </a>
-      </div>
+    <!-- Work With Me & Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Connect</p>
+          <h2 class="section-title">Work With Me</h2>
+          <p class="section-subtitle">Whether it is a challenging case, trainee mentorship, an invited lecture, or pathology informatics collaboration, here is the quickest route.</p>
+        </div>
 
-      <div class="contact-bot animate-on-scroll">
-        <p class="contact-bot-label">Or talk to my AI assistant:</p>
-        <div class="contact-links">
-          <a href="mailto:rafi@shyrag.dev" class="contact-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2 2 3 2 6h4c0-3 2-4 2-6a4 4 0 0 0-4-4z"/><line x1="10" y1="16" x2="14" y2="16"/><line x1="10" y1="19" x2="14" y2="19"/><line x1="11" y1="22" x2="13" y2="22"/></svg>
-            <span>rafi@shyrag.dev</span>
+        <div class="routing-grid">
+          <article class="routing-card reveal">
+            <h3>Diagnostic Consultations</h3>
+            <p>Clinical inquiries and dermatopathology or GI/liver pathology consultation details through CU Anschutz.</p>
+            <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" class="routing-link" target="_blank" rel="noopener">CU Faculty Profile →</a>
+          </article>
+
+          <article class="routing-card reveal">
+            <h3>Trainees &amp; Mentorship</h3>
+            <p>Medical students, residents, and fellows interested in dermatopathology, GI pathology, or informatics scholarship.</p>
+            <a href="mailto:shyam@shyrag.dev?subject=Trainee%20Mentorship%20%2F%20Research%20Inquiry" class="routing-link">Email about mentorship →</a>
+          </article>
+
+          <article class="routing-card reveal">
+            <h3>Speaking &amp; AI Collaborations</h3>
+            <p>Grand Rounds, visiting professorships, pathology AI research, or institutional review of educational tools.</p>
+            <a href="mailto:shyam@shyrag.dev?subject=Speaking%20or%20Collaboration%20Inquiry" class="routing-link">shyam@shyrag.dev →</a>
+          </article>
+        </div>
+
+        <div class="contact-bar reveal" aria-label="Direct contact links">
+          <a href="mailto:shyam@shyrag.dev" class="contact-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>shyam@shyrag.dev</span>
+          </a>
+          <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/38476" class="contact-pill" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 2 2.5 3 6 3s6-1 6-3v-5"/></svg>
+            <span>CU Faculty Profile</span>
+          </a>
+          <a href="https://orcid.org/0000-0002-3816-1542" class="contact-pill" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v5.5M9 7.25h.01M12.5 9.5h2a2.75 2.75 0 0 1 0 5.5h-2v-5.5Z"/></svg>
+            <span>ORCID</span>
+          </a>
+          <a href="https://github.com/shyrag" class="contact-pill" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+            <span>github.com/shyrag</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shyam-raghavan-62582759/" class="contact-pill" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.23 0Z"/></svg>
+            <span>LinkedIn</span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Shyam Raghavan, MD. Built with plain HTML, CSS, and a little JavaScript.</p>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Shyam Raghavan, MD · Aurora, CO</p>
+      <p class="footer-right">
+        <span>Static HTML, CSS &amp; JS</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="#top">Back to top ↑</a>
+      </p>
     </div>
   </footer>
 
