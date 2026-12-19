@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Meadow — Friendly Math Practice</title>
+<meta name="description" content="Gentle, playful math practice with equations, missing numbers, comparisons, sequences, balanced equations, and themed story problems.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#283950;--muted:#66748b;--purple:#7056bd;--purple-deep:#57419d;--sky:#f1f6ff;--green:#d9eee5;--yellow:#ffe7a6;--pink:#f8dce7;--blue:#dce9fb;--line:#dfe6ef}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font-family:Nunito,ui-rounded,system-ui,sans-serif;font-size:17px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}button:disabled{cursor:default;opacity:.5}button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c98e18;outline-offset:5px}button{transition:transform .15s,background .15s}button:active:not(:disabled){transform:translateY(2px)}button svg{flex-shrink:0}h1,h2,p{margin:0}h1{font-weight:900;line-height:1.12;letter-spacing:-1.5px}h2{font-size:23px;font-weight:800;letter-spacing:-.35px}p{color:var(--muted)}.meadow-app{min-height:100dvh;display:flex;flex-direction:column}.app-header{max-width:1220px;width:100%;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:26px 36px}.brand{display:flex;align-items:center;gap:12px;background:transparent;font-size:24px;font-weight:900;letter-spacing:-.7px}.brand-mark{font-size:48px;line-height:1;color:var(--purple)}.header-actions{display:flex;gap:15px;align-items:center}.icon-button{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;min-width:44px;min-height:44px;font-size:14px;color:var(--muted)}.parent-button{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff9;padding:9px 15px;border-radius:13px;font-size:14px;font-weight:700;min-height:44px}.home-screen{flex:1;width:100%;max-width:1050px;margin:0 auto;padding:45px 32px 35px;text-align:center}.home-intro{position:relative}.home-intro h1{font-size:clamp(38px,5vw,59px)}.home-intro p{margin-top:20px;font-size:19px}.tiny-flower{position:absolute;left:13%;top:30px;color:#d8b761;font-size:52px;transform:rotate(-15deg)}.profile-picker{display:flex;justify-content:center;gap:30px;margin:38px 0 28px}.profile-card{border:2px solid transparent;width:310px;border-radius:30px;background:white;display:flex;flex-direction:column;align-items:center;padding:27px 28px 24px;box-shadow:0 7px 0 #dfe6f0;position:relative}.profile-card:hover{border-color:#b7a4e4;transform:translateY(-3px)}.avatar-scene{display:flex;align-items:center;justify-content:center;width:156px;height:148px;border-radius:44% 54% 48% 48%;background:#fce1b7;position:relative}.bunny .avatar-scene{background:#e3dcf8}.avatar{font-size:94px;line-height:1.3;filter:drop-shadow(0 5px 0 #00000008)}.scene-flower{position:absolute;font-size:40px;right:-7px;bottom:0;color:#df9261}.bunny .scene-flower{color:#9e86cc}.profile-name{font-size:31px;font-weight:900;margin-top:16px}.profile-level{font-size:15px;color:var(--muted);margin-top:3px}.profile-go{display:flex;gap:22px;align-items:center;justify-content:center;background:#fff0cb;border-radius:14px;width:100%;font-weight:800;margin-top:23px;padding:12px}.bunny .profile-go{background:#ede5fc}.profile-history{font-size:13px;color:var(--muted);margin-top:12px}.home-footer{font-size:15px;margin-top:35px}.app-footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 20px;color:#65778a;font-size:13px}.sync-status{display:flex;gap:7px;align-items:center}.app-footer>button{background:transparent;padding:9px;display:flex}.learning-screen,.parent-screen{width:100%;max-width:1040px;margin:0 auto;padding:16px 36px 30px;flex:1}.back-button{background:transparent;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--muted);min-height:44px;padding:5px 0}.learner-heading{display:flex;justify-content:space-between;align-items:center;margin:17px 0 28px}.learner-heading h1{font-size:43px}.learner-heading h1 span{color:#d5a749;font-size:32px}.learner-heading p{margin-top:10px}.small-avatar{background:#fff;border-radius:50%;width:78px;height:78px;font-size:50px;display:flex;align-items:center;justify-content:center}.lesson-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:25px}.daily-practice{position:relative;border-radius:25px;background:var(--green);padding:32px;overflow:hidden}.daily-practice p{font-size:16px;margin-top:8px;color:#536f69}.lesson-illustration{display:flex;gap:13px;align-items:center;margin:6px 0 22px}.number-tile{display:flex;align-items:center;justify-content:center;border-radius:12px;background:white;width:58px;height:62px;font-size:38px;font-weight:900;transform:rotate(-8deg);box-shadow:0 4px 0 #bbd8c9}.number-tile.alternate{transform:rotate(8deg);background:#ffe9ad;box-shadow:0 4px 0 #c7d0ac}.math-plus{font-size:31px;font-weight:900;color:#608074}.lesson-flower{color:#7eaa91;font-size:105px;position:absolute;right:12px;top:9px;transform:rotate(14deg)}.primary{background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;gap:15px;padding:14px 24px;border-radius:14px;font-weight:800;min-height:52px;box-shadow:0 4px 0 var(--purple-deep)}.primary:hover:not(:disabled){background:var(--purple-deep)}.daily-practice .primary{margin-top:25px;width:100%}.garden{padding:25px 28px;border-radius:25px;background:#fff}.garden h2{font-size:22px}.garden-bed{display:flex;flex-wrap:wrap;align-items:end;justify-content:center;border-bottom:4px solid #c9dbc8;min-height:125px;padding-bottom:5px;margin:10px 0 18px;gap:7px}.garden-bed span{font-size:39px}.garden-bed .seed{font-size:27px;opacity:.6}.garden p{font-size:15px}.small-note{font-size:13px;color:var(--muted);display:block;margin-top:10px}.explore-title{margin-top:33px;margin-bottom:18px}.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.path-button{display:flex;align-items:center;text-align:left;gap:12px;border-radius:17px;padding:18px 15px;background:#fff}.path-button strong{display:block;font-weight:800;font-size:16px}.path-button small{display:block;color:var(--muted);font-size:13px;margin-top:3px}.path-button>svg{margin-left:auto}.operation-symbol{width:45px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:800;flex-shrink:0}.yellow .operation-symbol{background:var(--yellow)}.pink .operation-symbol{background:var(--pink)}.purple .operation-symbol{background:#e7def8}.green .operation-symbol{background:var(--green)}.blue .operation-symbol{background:var(--blue)}.practice-screen{flex:1;width:100%;max-width:860px;margin:0 auto;padding:0 28px 30px}.practice-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.player-chip{font-weight:800;font-size:17px}.question-count{color:var(--muted);font-size:14px}.practice-progress{display:flex;justify-content:center;gap:8px;margin:16px auto 22px}.practice-progress span{width:40px;height:12px;border-radius:10px;background:#dfe5ef;display:flex;align-items:center;justify-content:center}.practice-progress .current{background:#bea8e9}.practice-progress .finished{background:#5c9579;color:white}.question-panel{max-width:620px;margin:auto;padding:22px 48px 32px;border-radius:28px;background:#fff;box-shadow:0 7px 0 #e0e7f1;border:2px solid transparent}.question-panel.is-correct{border-color:#a9d1bb}.question-heading{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800;color:var(--muted)}.equation{display:flex;align-items:center;justify-content:center;gap:17px;font-size:64px;margin:17px 0}.operator{color:#b18dce}.equals{color:#91a1b6;font-size:42px}.answer-box{width:90px;min-height:94px;border:3px dashed #cec4e6;background:#f7f3ff;border-radius:19px;display:flex;justify-content:center;align-items:center;color:var(--purple);font-size:56px;font-weight:900}.count-answer{margin:0 auto 20px;min-height:70px;width:80px;font-size:45px}.answer-wrong{border-color:#d6aa74}.count-question{text-align:center;font-size:32px;margin:15px 0 20px}.feedback{min-height:55px;display:flex;align-items:center;justify-content:center;text-align:center;margin:12px 0 17px}.feedback p{font-size:15px;max-width:410px}.feedback strong{color:#377455;font-size:24px}.number-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:350px;margin:auto}.number-pad button{background:#eef2f9;min-height:57px;border-radius:13px;font-size:27px;font-weight:800;box-shadow:0 3px 0 #dce3ee}.number-pad button:hover{background:#e4ddf5}.number-pad .pad-special{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center}.check-button{max-width:350px;width:100%;margin:20px auto 0}.continue-button{width:100%;margin:22px auto}.hint-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:21px auto 0}.hint-actions button{display:flex;gap:7px;align-items:center;background:transparent;color:#655084;font-weight:700;font-size:14px;padding:10px 13px}.dot-frame{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:320px;padding:15px;margin:0 auto;border-radius:14px;background:#f4f7fc}.dot{position:relative;display:inline-block;width:23px;height:23px;border-radius:50%;background:#8271b4;flex-shrink:0}.dot-second{background:#d8a842}.dot.crossed{background:#dfd5e9}.dot.crossed:after{content:"";position:absolute;top:10px;left:0;width:24px;height:3px;background:#9e7e8f;transform:rotate(-45deg)}.dot-groups{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;max-width:400px;margin:auto}.dot-group{display:flex;flex-wrap:wrap;gap:4px;border:2px solid #d7cce8;border-radius:12px;padding:8px;max-width:108px}.dot-group .dot{width:14px;height:14px}.complete-screen{max-width:680px;margin:30px auto;text-align:center;flex:1;padding:20px 28px}.grown-flower{font-size:140px;line-height:1.3}.complete-screen h1{font-size:41px;margin-top:10px}.complete-screen>p{margin:22px 0;font-size:18px}.completion-note{padding:18px;background:#e1eee3;border-radius:15px;margin:25px 0;font-size:15px}.complete-screen>.primary{margin:25px auto 18px;width:100%;max-width:330px}.text-button{background:transparent;color:var(--purple);font-weight:700;padding:12px}.parent-screen>h1{font-size:36px;margin:22px 0 15px}.parent-intro{max-width:700px}.parent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-top:30px}.parent-child{padding:27px;border-radius:23px;background:#fff}.parent-name{display:flex;align-items:center;gap:13px}.parent-name>span{font-size:43px}.stat-row{display:flex;justify-content:space-between;gap:12px;margin:22px 0}.stat-row>div{flex:1}.stat-row strong{font-size:25px;font-weight:900;display:block}.stat-row span{font-size:12px;display:block;color:var(--muted);line-height:1.4}.parent-child form{display:flex;flex-direction:column;gap:15px}.parent-child label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700}input,select{background:#f5f7fc;border:1px solid #dbe1eb;border-radius:10px;padding:10px 12px;width:100%;color:var(--ink);min-height:46px}.secondary{border-radius:10px;background:#e9e1f5;color:var(--purple-deep);padding:10px;font-size:15px;font-weight:800}.skill-list{margin-top:24px}.skill-list>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.parent-help{margin:30px 0;padding:25px;border-radius:20px;background:#e6edf8}.parent-help p{font-size:15px;margin-top:12px}.modal-backdrop{position:fixed;inset:0;background:#24324a88;display:flex;align-items:center;justify-content:center;z-index:20;padding:25px;backdrop-filter:blur(4px)}.parent-gate{position:relative;padding:35px;background:#fff;border-radius:25px;width:100%;max-width:390px;text-align:center}.modal-close{position:absolute;right:13px;top:13px;background:transparent;padding:7px}.gate-flower{font-size:55px;color:var(--purple)}.parent-gate h2{font-size:26px;margin:8px}.parent-gate p{font-size:15px;margin:15px 0}.parent-gate input{max-width:100px;text-align:center;font-size:25px;margin:10px auto 22px}.parent-gate .primary{width:100%;font-size:15px}.notice{display:flex;justify-content:center;align-items:center;gap:15px;padding:10px 20px;background:#fff1cd;font-size:14px}.notice>button{background:transparent;display:flex;padding:8px}
+@media(max-width:760px){.app-header{padding:20px 23px}.brand{font-size:21px;gap:8px}.brand-mark{font-size:37px}.header-actions{gap:5px}.icon-button>span{display:none}.parent-button{padding:9px}.parent-button>span{display:none}.home-screen{padding:35px 22px 28px}.home-intro h1{font-size:43px}.tiny-flower{left:0;top:-17px;font-size:32px}.home-intro p{font-size:17px;max-width:300px;margin:17px auto}.profile-picker{gap:17px}.profile-card{width:46%;padding:22px 14px;border-radius:24px}.avatar-scene{width:120px;height:120px}.avatar{font-size:76px}.profile-name{font-size:26px}.profile-go{gap:10px;font-size:16px;padding:12px 8px}.profile-level{font-size:13px}.home-footer{font-size:13px}.lesson-layout{grid-template-columns:1fr 1fr;gap:16px}.learning-screen,.parent-screen{padding:10px 22px 25px}.daily-practice,.garden{padding:24px 20px}.daily-practice h2{font-size:21px}.lesson-flower{font-size:75px;right:0;top:30px}.garden h2{font-size:20px}.garden-bed{min-height:145px}.path-grid{grid-template-columns:repeat(2,1fr)}.parent-grid{grid-template-columns:1fr}.practice-screen{padding:0 18px 23px}.question-panel{padding:20px 32px 27px}.parent-screen>h1{font-size:31px}}
+@media(max-width:450px){.home-intro h1{font-size:37px}.home-screen{padding-top:25px}.profile-card{width:48%;padding:20px 10px}.profile-picker{gap:12px}.avatar-scene{width:105px;height:105px}.avatar{font-size:67px}.scene-flower{font-size:30px}.profile-go{font-size:15px;gap:5px}.profile-name{font-size:25px}.lesson-layout{grid-template-columns:1fr}.garden-bed{min-height:95px}.learner-heading h1{font-size:35px}.path-grid{grid-template-columns:1fr}.path-button{padding:13px 17px}.question-panel{padding:15px 20px 24px;border-radius:22px}.equation{font-size:48px;gap:12px}.answer-box{width:70px;min-height:76px;font-size:43px}.equals{font-size:33px}.feedback{margin:7px 0 13px;min-height:50px}.number-pad{gap:9px}.number-pad button{min-height:53px}.question-heading{font-size:13px}.question-count{font-size:13px}.player-chip{font-size:15px}.practice-top .back-button{font-size:12px}.practice-progress{margin-top:12px;margin-bottom:16px}.complete-screen h1{font-size:32px}.grown-flower{font-size:115px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+.session-length{display:flex;gap:6px;margin-top:18px}.session-length button{background:#ffffff88;border-radius:10px;padding:7px 8px;font-size:12px;font-weight:800;flex:1;min-height:36px}.session-length button[aria-pressed=true]{background:#fff;color:var(--purple-deep);box-shadow:0 2px 0 #afcfbd}.range-picker{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:25px;padding:17px 20px;background:#e8e2f4;border-radius:16px}.range-picker h2{font-size:16px;max-width:240px}.range-picker>div{display:flex;gap:7px;flex-wrap:wrap}.range-picker button{background:white;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:800;color:var(--purple-deep)}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:390px;margin:24px auto}.choice-grid button{background:#edf1fa;border:2px solid transparent;min-height:68px;border-radius:14px;font-weight:900;font-size:24px;box-shadow:0 3px 0 #dce2ef}.choice-grid button.selected{border-color:var(--purple);background:#eee7fa;color:var(--purple-deep)}.choice-grid:has(button:nth-child(3)):not(:has(button:nth-child(4))){grid-template-columns:repeat(3,1fr)}.choice-grid:has(button:nth-child(3)):not(:has(button:nth-child(4))) button{font-size:17px;padding:8px 3px}.story-question{font-size:27px;line-height:1.5;letter-spacing:-.4px;text-align:center;margin:20px 0}.story-answer{display:flex;justify-content:center;margin:22px 0 10px}.puzzle-equation{font-size:42px;gap:12px;flex-wrap:wrap;line-height:1.5;min-height:110px}.puzzle-equation .answer-box{font-size:42px;min-height:76px;width:78px}.puzzle-equation .equals{font-size:30px}.comma{font-size:28px;color:#94a2b3;margin-left:-9px}.comparison-blank{display:inline-flex;align-items:center;justify-content:center;color:var(--purple);background:#eee6fa;border-radius:10px;min-width:45px;min-height:54px;font-size:33px}.question-instruction{text-align:center;font-size:14px}.number-strategy{display:flex;flex-direction:column;gap:8px;text-align:center;font-size:16px;font-weight:700;color:#655084;background:#f3effa;border-radius:12px;padding:15px}.practice-progress{max-width:500px}.practice-progress span{flex:1;max-width:40px;min-width:0}.format-progress{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.format-progress h3{font-size:14px;font-weight:800;margin-bottom:8px}.format-progress>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:12px}.format-progress strong{font-size:12px;font-weight:700;text-align:right;color:#5a6c80}.profile-level{max-width:230px}.daily-practice .number-tile{font-size:32px}
+@media(max-width:760px){.range-picker{align-items:flex-start;flex-direction:column}.range-picker h2{max-width:none}.range-picker>div{width:100%}.range-picker button{flex:1;padding:10px}.story-question{font-size:24px}}
+@media(max-width:450px){.puzzle-equation{font-size:34px;gap:9px}.puzzle-equation .answer-box{width:60px;min-height:65px;font-size:36px}.story-question{font-size:23px;line-height:1.5}.range-picker button{font-size:13px}.session-length button{font-size:13px}.question-heading{gap:10px}.question-heading>span{max-width:230px}}
+/* Public standalone polish */
+.home-link-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:11px;border:1px solid var(--line);background:#fff9;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none}
+.home-link-pill:hover{color:var(--purple-deep);border-color:#b7a4e4}
+.sound-active{color:var(--purple-deep)!important}
+.range-picker button.active-range{background:var(--purple);color:#fff}
+.visual-hint-wrap{margin:16px auto 4px}
+.keyboard-tip{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="meadow-app" id="app"></div>
+
+<script>
+const problemBank = [{"id":"astra-001","operation":"add","a":7,"b":5,"limit":20,"theme":"animals","text":"A pond camera spots 7 ducks on the bank and 5 afloat. How many ducks are in the picture?"},{"id":"astra-002","operation":"add","a":8,"b":6,"limit":20,"theme":"space","text":"A rover logs 8 smooth rocks and 6 jagged rocks. How many rocks enter its log?"},{"id":"astra-003","operation":"add","a":9,"b":4,"limit":20,"theme":"dinosaurs","text":"A fossil trail has 9 clear prints and 4 faint prints. How many prints mark the trail?"},{"id":"astra-004","operation":"add","a":6,"b":5,"limit":20,"theme":"sports","text":"Swimmers hang 6 striped caps beside 5 plain caps. How many caps are drying?"},{"id":"astra-005","operation":"add","a":8,"b":7,"limit":20,"theme":"food","text":"A baker tops a tart with 8 cherries and 7 berries. How many pieces of fruit top the tart?"},{"id":"astra-006","operation":"add","a":11,"b":6,"limit":20,"theme":"adventure","text":"Hikers cross 11 wooden steps and then 6 stone steps. How many steps does their route cross?"},{"id":"astra-007","operation":"add","a":7,"b":9,"limit":20,"theme":"animals","text":"At dusk, 7 bats leave a barn and 9 leave a cave. How many bats fly out altogether?"},{"id":"astra-008","operation":"add","a":12,"b":8,"limit":20,"theme":"space","text":"A sky map shows 12 bright stars. An artist marks 8 dim stars too. How many stars are marked now?"},{"id":"astra-009","operation":"add","a":13,"b":5,"limit":20,"theme":"dinosaurs","text":"A shelf holds 13 horned dinosaur models beside 5 crested models. How many models fill the shelf?"},{"id":"astra-010","operation":"add","a":10,"b":9,"limit":20,"theme":"sports","text":"A climbing route uses 10 blue holds and 9 yellow holds. How many holds does it use?"},{"id":"astra-011","operation":"add","a":17,"b":8,"limit":50,"theme":"food","text":"A cook folds 17 spinach dumplings and 8 mushroom dumplings. How many dumplings are ready to steam?"},{"id":"astra-012","operation":"add","a":24,"b":9,"limit":50,"theme":"adventure","text":"Campers collect 24 dry twigs near camp and 9 along the path. How many twigs do they bring back?"},{"id":"astra-013","operation":"add","a":16,"b":15,"limit":50,"theme":"animals","text":"A shelter has 16 folded blankets. Volunteers deliver 15 clean blankets. How many blankets are available now?"},{"id":"astra-014","operation":"add","a":27,"b":13,"limit":50,"theme":"space","text":"A spaceship sends 27 photos of clouds and 13 of mountains. How many photos reach the station?"},{"id":"astra-015","operation":"add","a":18,"b":19,"limit":50,"theme":"dinosaurs","text":"Museum visitors submit 18 questions about dinosaur tails and 19 about teeth. How many questions await replies?"},{"id":"astra-016","operation":"add","a":32,"b":7,"limit":50,"theme":"sports","text":"A skating show has 32 returning skaters and 7 newcomers. How many skaters are in the show?"},{"id":"astra-017","operation":"add","a":26,"b":14,"limit":50,"theme":"food","text":"A picnic basket holds 26 oat crackers. A cook tucks in 14 rye crackers. How many crackers are packed?"},{"id":"astra-018","operation":"add","a":23,"b":18,"limit":50,"theme":"adventure","text":"A mapmaker labels 23 forest paths and 18 marsh paths. How many paths get labels?"},{"id":"astra-019","operation":"add","a":29,"b":16,"limit":50,"theme":"animals","text":"A wildlife fence has 29 tall posts and 16 short posts. How many posts support the fence?"},{"id":"astra-020","operation":"add","a":34,"b":15,"limit":50,"theme":"space","text":"A launch crew checks 34 switches outside the cabin and 15 inside. How many switches does the crew check?"},{"id":"astra-021","operation":"add","a":38,"b":26,"limit":100,"theme":"dinosaurs","text":"An exhibit uses 38 green tiles for a dinosaur's back and 26 gold tiles for its belly. How many tiles form the dinosaur?"},{"id":"astra-022","operation":"add","a":46,"b":17,"limit":100,"theme":"sports","text":"Cyclists ride 46 kilometres along a canal and 17 through woodland. How many kilometres do they ride?"},{"id":"astra-023","operation":"add","a":57,"b":24,"limit":100,"theme":"food","text":"A kitchen fills 57 jars with plum jam and 24 with peach jam. How many jars are filled?"},{"id":"astra-024","operation":"add","a":48,"b":35,"limit":100,"theme":"adventure","text":"A trail guide contains 48 pages of maps and 35 pages of notes. How many pages do those sections cover?"},{"id":"astra-025","operation":"add","a":62,"b":19,"limit":100,"theme":"animals","text":"Birdwatchers record 62 gulls on a beach and 19 on a pier. How many gulls do they record?"},{"id":"astra-026","operation":"add","a":36,"b":47,"limit":100,"theme":"space","text":"A telescope gathers light for 36 minutes before a break and 47 minutes after. How many minutes does it gather light?"},{"id":"astra-027","operation":"add","a":55,"b":28,"limit":100,"theme":"dinosaurs","text":"Children make a dinosaur mural from 55 paper scales and 28 fabric scales. How many scales decorate the mural?"},{"id":"astra-028","operation":"add","a":64,"b":27,"limit":100,"theme":"sports","text":"A stadium opens 64 seats under the roof and 27 by the track. How many seats become available?"},{"id":"astra-029","operation":"add","a":43,"b":39,"limit":100,"theme":"food","text":"Gardeners harvest 43 purple carrots and 39 orange carrots. How many carrots go to the kitchen?"},{"id":"astra-030","operation":"add","a":72,"b":28,"limit":100,"theme":"adventure","text":"A bridge spans 72 metres of water and 28 metres of sand. What distance does the bridge span?"},{"id":"astra-031","operation":"sub","a":14,"b":6,"limit":20,"theme":"animals","text":"A feeder has 14 seed cakes. Birds finish 6. How many seed cakes remain?"},{"id":"astra-032","operation":"sub","a":17,"b":9,"limit":20,"theme":"space","text":"A pilot must test 17 cabin lights and has tested 9. How many lights still need testing?"},{"id":"astra-033","operation":"sub","a":13,"b":5,"limit":20,"theme":"dinosaurs","text":"A tray holds 13 fossil casts. A curator moves 5 to a display. How many casts stay on the tray?"},{"id":"astra-034","operation":"sub","a":19,"b":7,"limit":20,"theme":"sports","text":"A runner plans 19 laps and finishes 7 before a drink break. How many laps are left?"},{"id":"astra-035","operation":"sub","a":16,"b":9,"limit":20,"theme":"food","text":"A recipe needs 16 apricots. The bowl holds 9. How many more apricots does the cook need?"},{"id":"astra-036","operation":"sub","a":12,"b":8,"limit":20,"theme":"adventure","text":"A trail has 12 markers. Hikers have passed 8. How many markers lie ahead?"},{"id":"astra-037","operation":"sub","a":18,"b":5,"limit":20,"theme":"animals","text":"A heron stands among 18 reeds. Wind bends 5 flat. How many reeds remain upright?"},{"id":"astra-038","operation":"sub","a":20,"b":11,"limit":20,"theme":"space","text":"A capsule has room for 20 sample bags. Astronauts load 11. How many bag spaces are still free?"},{"id":"astra-039","operation":"sub","a":15,"b":4,"limit":20,"theme":"dinosaurs","text":"A clay dinosaur has 15 spikes; a sketch shows 4. How many more spikes does the model have?"},{"id":"astra-040","operation":"sub","a":11,"b":9,"limit":20,"theme":"sports","text":"A relay kit needs 11 ribbons. The coach finds 9 in the cupboard. How many ribbons are missing?"},{"id":"astra-041","operation":"sub","a":34,"b":18,"limit":50,"theme":"food","text":"A bakery sets out 34 rolls. Diners take 18. How many rolls remain on the counter?"},{"id":"astra-042","operation":"sub","a":42,"b":16,"limit":50,"theme":"adventure","text":"A ferry route stretches 42 kilometres. The ferry has travelled 16. How many kilometres remain?"},{"id":"astra-043","operation":"sub","a":31,"b":14,"limit":50,"theme":"animals","text":"An aquarium has 31 fish, including 14 with stripes. How many fish lack stripes?"},{"id":"astra-044","operation":"sub","a":45,"b":27,"limit":50,"theme":"space","text":"An antenna receives 45 signals. Scientists identify 27. How many signals still need identifying?"},{"id":"astra-045","operation":"sub","a":28,"b":19,"limit":50,"theme":"dinosaurs","text":"A puzzle needs 28 dinosaur pieces. A visitor fits 19 in place. How many pieces still need fitting?"},{"id":"astra-046","operation":"sub","a":36,"b":8,"limit":50,"theme":"sports","text":"A club has 36 tennis balls. Players borrow 8 for practice. How many balls stay in storage?"},{"id":"astra-047","operation":"sub","a":50,"b":23,"limit":50,"theme":"food","text":"A jug held 50 spoonfuls of dressing before a cook served 23. How many spoonfuls are left?"},{"id":"astra-048","operation":"sub","a":39,"b":24,"limit":50,"theme":"adventure","text":"The ridge path climbs 39 metres; the creek path climbs 24 metres. How much higher is the ridge climb?"},{"id":"astra-049","operation":"sub","a":47,"b":29,"limit":50,"theme":"animals","text":"A ranger checks 47 nesting boxes and finds 29 occupied. How many boxes are empty?"},{"id":"astra-050","operation":"sub","a":32,"b":17,"limit":50,"theme":"space","text":"A planetarium has 32 tickets available. A school reserves 17. How many tickets are still available?"},{"id":"astra-051","operation":"sub","a":73,"b":38,"limit":100,"theme":"dinosaurs","text":"A museum owns 73 dinosaur drawings. It lends 38 to a gallery. How many drawings stay at the museum?"},{"id":"astra-052","operation":"sub","a":86,"b":49,"limit":100,"theme":"sports","text":"A team hopes to collect 86 fan messages and has received 49. How many more messages would meet the goal?"},{"id":"astra-053","operation":"sub","a":64,"b":27,"limit":100,"theme":"food","text":"A cook peels 27 of the 64 potatoes in a sack. How many potatoes still have skins?"},{"id":"astra-054","operation":"sub","a":91,"b":56,"limit":100,"theme":"adventure","text":"A cave survey marks 91 metres of passage. Daylight reaches 56 metres in. How many surveyed metres lie beyond daylight?"},{"id":"astra-055","operation":"sub","a":82,"b":35,"limit":100,"theme":"animals","text":"A butterfly garden grows 82 flowering plants, including 35 daisies. How many flowering plants are not daisies?"},{"id":"astra-056","operation":"sub","a":100,"b":63,"limit":100,"theme":"space","text":"A lunar map has 100 squares. A rover has explored 63. How many squares await exploration?"},{"id":"astra-057","operation":"sub","a":76,"b":48,"limit":100,"theme":"dinosaurs","text":"A scanner captures 76 fossil images. A researcher tags 48. How many images still need tags?"},{"id":"astra-058","operation":"sub","a":93,"b":67,"limit":100,"theme":"sports","text":"A jumper reaches 93 centimetres in practice after reaching 67 centimetres yesterday. By how many centimetres did the jump improve?"},{"id":"astra-059","operation":"sub","a":70,"b":26,"limit":100,"theme":"food","text":"A garden bed has space for 70 onions. Gardeners plant 26. How many onion spaces remain?"},{"id":"astra-060","operation":"sub","a":88,"b":54,"limit":100,"theme":"adventure","text":"A rope measures 88 metres. A bridge project uses 54 metres. How many metres of rope remain unused?"},{"id":"astra-061","operation":"mul","a":3,"b":4,"limit":20,"theme":"animals","text":"Along a stream, 3 otter rafts each hold 4 resting otters. How many otters are resting?"},{"id":"astra-062","operation":"mul","a":2,"b":7,"limit":20,"theme":"space","text":"Engineers fit 2 solar panels with 7 shiny strips per panel. How many strips do they fit?"},{"id":"astra-063","operation":"mul","a":4,"b":3,"limit":20,"theme":"dinosaurs","text":"A museum stamps 4 clay slabs with 3 claw marks per slab. How many claw marks appear?"},{"id":"astra-064","operation":"mul","a":5,"b":2,"limit":20,"theme":"sports","text":"At skating practice, 5 partners each lace up 2 skates. How many skates do they lace up?"},{"id":"astra-065","operation":"mul","a":3,"b":6,"limit":20,"theme":"food","text":"A cook cuts 3 peppers into 6 strips apiece. How many pepper strips go into the salad?"},{"id":"astra-066","operation":"mul","a":4,"b":5,"limit":20,"theme":"adventure","text":"Campers pitch 4 shelters using 5 pegs per shelter. How many pegs hold the shelters down?"},{"id":"astra-067","operation":"mul","a":6,"b":2,"limit":20,"theme":"animals","text":"A wildlife artist paints 6 moths with 2 eye spots on each moth. How many eye spots does the artist paint?"},{"id":"astra-068","operation":"mul","a":2,"b":9,"limit":20,"theme":"space","text":"A station receives 2 broadcasts lasting 9 minutes each. How many minutes of broadcasts arrive?"},{"id":"astra-069","operation":"mul","a":5,"b":3,"limit":20,"theme":"dinosaurs","text":"A costume maker decorates 5 dinosaur masks with 3 horns apiece. How many horns are needed?"},{"id":"astra-070","operation":"mul","a":2,"b":8,"limit":20,"theme":"sports","text":"A regatta has 2 boats carrying 8 rowers each. How many rowers are aboard?"},{"id":"astra-071","operation":"mul","a":4,"b":7,"limit":50,"theme":"food","text":"A chef fills 4 skewers with 7 mushroom caps per skewer. How many caps does the chef use?"},{"id":"astra-072","operation":"mul","a":6,"b":5,"limit":50,"theme":"adventure","text":"A boardwalk has 6 sections made of 5 planks each. How many planks form the boardwalk?"},{"id":"astra-073","operation":"mul","a":3,"b":8,"limit":50,"theme":"animals","text":"A keeper prepares 3 feeding baskets with 8 willow shoots in each. How many shoots go into the baskets?"},{"id":"astra-074","operation":"mul","a":7,"b":6,"limit":50,"theme":"space","text":"A satellite makes 7 passes, taking 6 ice photos per pass. How many ice photos does it take?"},{"id":"astra-075","operation":"mul","a":5,"b":9,"limit":50,"theme":"dinosaurs","text":"A printer makes 5 sheets of dinosaur stickers with 9 stickers per sheet. How many stickers are printed?"},{"id":"astra-076","operation":"mul","a":8,"b":4,"limit":50,"theme":"sports","text":"A swimmer completes 8 drills of 4 lengths each. How many lengths does the swimmer complete?"},{"id":"astra-077","operation":"mul","a":7,"b":3,"limit":50,"theme":"food","text":"A kitchen serves 7 bowls of soup with 3 croutons per bowl. How many croutons are served?"},{"id":"astra-078","operation":"mul","a":5,"b":8,"limit":50,"theme":"adventure","text":"Explorers walk for 5 days, covering 8 kilometres each day. How many kilometres do they cover?"},{"id":"astra-079","operation":"mul","a":4,"b":9,"limit":50,"theme":"animals","text":"A beekeeper sets out 4 frames with 9 marked cells on each. How many cells are marked?"},{"id":"astra-080","operation":"mul","a":10,"b":5,"limit":50,"theme":"space","text":"A probe sends 10 readings that each need 5 lines in a log. How many lines do the readings fill?"},{"id":"astra-081","operation":"mul","a":7,"b":8,"limit":100,"theme":"dinosaurs","text":"A fossil mural has 7 rows with 8 painted shells per row. How many shells decorate the mural?"},{"id":"astra-082","operation":"mul","a":9,"b":6,"limit":100,"theme":"sports","text":"A tournament schedules 9 sessions with 6 matches per session. How many matches are scheduled?"},{"id":"astra-083","operation":"mul","a":8,"b":9,"limit":100,"theme":"food","text":"A drying rack has 8 shelves with 9 apple rings on each. How many apple rings are drying?"},{"id":"astra-084","operation":"mul","a":10,"b":7,"limit":100,"theme":"adventure","text":"Guides stock 10 trail cabins with 7 rain capes per cabin. How many capes do they stock?"},{"id":"astra-085","operation":"mul","a":6,"b":10,"limit":100,"theme":"animals","text":"Volunteers plant 6 hedges with 10 shrubs per hedge for nesting birds. How many shrubs do they plant?"},{"id":"astra-086","operation":"mul","a":9,"b":7,"limit":100,"theme":"space","text":"An orbiter scans 9 valleys with 7 sweeps per valley. How many sweeps does it make?"},{"id":"astra-087","operation":"mul","a":8,"b":10,"limit":100,"theme":"dinosaurs","text":"A dinosaur parade uses 8 fabric tails with 10 spots sewn onto each tail. How many spots are sewn on?"},{"id":"astra-088","operation":"mul","a":10,"b":9,"limit":100,"theme":"sports","text":"A groundskeeper marks 10 practice lanes with 9 flags per lane. How many flags mark the lanes?"},{"id":"astra-089","operation":"mul","a":7,"b":9,"limit":100,"theme":"food","text":"A gardener sows 7 furrows with 9 bean seeds per furrow. How many seeds go into the ground?"},{"id":"astra-090","operation":"mul","a":8,"b":7,"limit":100,"theme":"adventure","text":"Paddlers carry 8 map cases holding 7 waterproof charts apiece. How many charts do they carry?"},{"id":"astra-091","operation":"div","a":12,"b":3,"limit":20,"theme":"animals","text":"A keeper divides 12 apple wedges equally among 3 feeding stations. How many wedges go to each station?"},{"id":"astra-092","operation":"div","a":18,"b":2,"limit":20,"theme":"space","text":"Astronauts split 18 observation minutes equally between 2 windows. How many minutes do they spend at each window?"},{"id":"astra-093","operation":"div","a":15,"b":5,"limit":20,"theme":"dinosaurs","text":"A curator shares 15 fossil labels equally among 5 cases. How many labels does each case receive?"},{"id":"astra-094","operation":"div","a":20,"b":4,"limit":20,"theme":"sports","text":"A coach assigns 20 players equally to 4 practice courts. How many players practise on each court?"},{"id":"astra-095","operation":"div","a":14,"b":7,"limit":20,"theme":"food","text":"A cook divides 14 fig halves equally among 7 salads. How many halves top each salad?"},{"id":"astra-096","operation":"div","a":16,"b":2,"limit":20,"theme":"adventure","text":"Guides split 16 metres of cord into 2 equal lengths. How long is each length in metres?"},{"id":"astra-097","operation":"div","a":18,"b":6,"limit":20,"theme":"animals","text":"A photographer sorts 18 bird pictures equally across 6 album pages. How many pictures go on each page?"},{"id":"astra-098","operation":"div","a":20,"b":5,"limit":20,"theme":"space","text":"A crew distributes 20 sensor tags equally among 5 landing sites. How many tags does each site receive?"},{"id":"astra-099","operation":"div","a":12,"b":4,"limit":20,"theme":"dinosaurs","text":"An artist shares 12 tubs of clay equally among 4 dinosaur sculptors. How many tubs does each sculptor get?"},{"id":"astra-100","operation":"div","a":10,"b":2,"limit":20,"theme":"sports","text":"A referee shares 10 warm-up bibs equally between 2 squads. How many bibs does each squad get?"},{"id":"astra-101","operation":"div","a":24,"b":6,"limit":50,"theme":"food","text":"A baker packs 24 sesame rings equally into 6 tins. How many rings are in each tin?"},{"id":"astra-102","operation":"div","a":35,"b":5,"limit":50,"theme":"adventure","text":"A guide divides a 35-kilometre trail into 5 equal stages. How many kilometres long is each stage?"},{"id":"astra-103","operation":"div","a":42,"b":7,"limit":50,"theme":"animals","text":"Rangers distribute 42 nesting bundles equally among 7 ponds. How many bundles go to each pond?"},{"id":"astra-104","operation":"div","a":32,"b":4,"limit":50,"theme":"space","text":"A lab splits 32 grams of moon dust equally among 4 dishes. How many grams land in each dish?"},{"id":"astra-105","operation":"div","a":45,"b":9,"limit":50,"theme":"dinosaurs","text":"A workshop divides 45 dinosaur stencils equally among 9 tables. How many stencils does each table get?"},{"id":"astra-106","operation":"div","a":28,"b":7,"limit":50,"theme":"sports","text":"A cycling club shares 28 repair patches equally among 7 riders. How many patches does each rider carry?"},{"id":"astra-107","operation":"div","a":40,"b":8,"limit":50,"theme":"food","text":"A cook pours 40 litres of broth equally into 8 pots. How many litres are in each pot?"},{"id":"astra-108","operation":"div","a":27,"b":3,"limit":50,"theme":"adventure","text":"Hikers share 27 map tiles equally among 3 backpacks. How many tiles go in each backpack?"},{"id":"astra-109","operation":"div","a":48,"b":6,"limit":50,"theme":"animals","text":"A sanctuary spreads 48 bales of bedding equally among 6 barns. How many bales go into each barn?"},{"id":"astra-110","operation":"div","a":30,"b":10,"limit":50,"theme":"space","text":"A telescope team shares 30 viewing slots equally among 10 clubs. How many slots does each club get?"},{"id":"astra-111","operation":"div","a":56,"b":8,"limit":100,"theme":"dinosaurs","text":"A museum sorts 56 dinosaur postcards equally into 8 bundles. How many postcards form each bundle?"},{"id":"astra-112","operation":"div","a":72,"b":9,"limit":100,"theme":"sports","text":"Race organisers share 72 water bottles equally among 9 checkpoints. How many bottles reach each checkpoint?"},{"id":"astra-113","operation":"div","a":63,"b":7,"limit":100,"theme":"food","text":"A chef divides 63 mint leaves equally among 7 pitchers of lemonade. How many leaves flavour each pitcher?"},{"id":"astra-114","operation":"div","a":80,"b":10,"limit":100,"theme":"adventure","text":"A campsite assigns 80 sleeping mats equally to 10 tents. How many mats go in each tent?"},{"id":"astra-115","operation":"div","a":54,"b":6,"limit":100,"theme":"animals","text":"Keepers share 54 bamboo stalks equally among 6 panda habitats. How many stalks go to each habitat?"},{"id":"astra-116","operation":"div","a":90,"b":9,"limit":100,"theme":"space","text":"Engineers divide 90 metres of cable into 9 equal pieces for a satellite. How many metres long is each piece?"},{"id":"astra-117","operation":"div","a":70,"b":10,"limit":100,"theme":"dinosaurs","text":"Volunteers distribute 70 dinosaur badges equally among 10 museum clubs. How many badges reach each club?"},{"id":"astra-118","operation":"div","a":60,"b":6,"limit":100,"theme":"sports","text":"A gymnastics class splits 60 practice minutes equally among 6 routines. How many minutes does each routine get?"},{"id":"astra-119","operation":"div","a":72,"b":8,"limit":100,"theme":"food","text":"A kitchen divides 72 spoonfuls of oats equally among 8 batches of granola. How many spoonfuls go into each batch?"},{"id":"astra-120","operation":"div","a":56,"b":7,"limit":100,"theme":"adventure","text":"A guide splits 56 travellers into 7 equal ferry groups. How many travellers are in each group?"}];
+
+// ============================================================================
+// Core Math Engine (ported directly from Number Meadow lib/math.ts)
+// ============================================================================
+const stages = [
+  { id: "mixed20", label: "Mixed challenges to 20", short: "Daily mix", op: "mixed", max: 20, symbol: "✦", color: "purple" },
+  { id: "mixed50", label: "Mixed challenges to 50", short: "Daily mix", op: "mixed", max: 50, symbol: "✦", color: "purple" },
+  { id: "mixed100", label: "Mixed challenges to 100", short: "Daily mix", op: "mixed", max: 100, symbol: "✦", color: "purple" },
+  { id: "puzzles20", label: "Number puzzles to 20", short: "Number puzzles", op: "puzzle", max: 20, symbol: "?", color: "blue" },
+  { id: "puzzles50", label: "Number puzzles to 50", short: "Number puzzles", op: "puzzle", max: 50, symbol: "?", color: "blue" },
+  { id: "stories20", label: "Story problems to 20", short: "Story adventures", op: "story", max: 20, symbol: "✧", color: "green" },
+  { id: "stories50", label: "Story problems to 50", short: "Story adventures", op: "story", max: 50, symbol: "✧", color: "green" },
+  { id: "stories100", label: "Story problems to 100", short: "Story adventures", op: "story", max: 100, symbol: "✧", color: "green" },
+  { id: "add20", label: "Addition to 20", short: "Addition", op: "add", max: 20, symbol: "+", color: "yellow" },
+  { id: "add50", label: "Addition to 50", short: "Addition", op: "add", max: 50, symbol: "+", color: "yellow" },
+  { id: "add100", label: "Addition to 100", short: "Addition", op: "add", max: 100, symbol: "+", color: "yellow" },
+  { id: "sub20", label: "Subtraction within 20", short: "Subtraction", op: "sub", max: 20, symbol: "−", color: "pink" },
+  { id: "sub50", label: "Subtraction within 50", short: "Subtraction", op: "sub", max: 50, symbol: "−", color: "pink" },
+  { id: "sub100", label: "Subtraction within 100", short: "Subtraction", op: "sub", max: 100, symbol: "−", color: "pink" },
+  { id: "mul2", label: "Groups of 2", short: "Multiplication", op: "mul", max: 2, symbol: "×", color: "purple" },
+  { id: "mul5", label: "Groups of 5", short: "Multiplication", op: "mul", max: 5, symbol: "×", color: "purple" },
+  { id: "mul10", label: "Times tables to 10", short: "Multiplication", op: "mul", max: 10, symbol: "×", color: "purple" },
+  { id: "div2", label: "Sharing in 2s", short: "Division", op: "div", max: 2, symbol: "÷", color: "blue" },
+  { id: "div5", label: "Sharing in 5s", short: "Division", op: "div", max: 5, symbol: "÷", color: "blue" },
+  { id: "div10", label: "Division to 10", short: "Division", op: "div", max: 10, symbol: "÷", color: "blue" },
+  { id: "count5", label: "Counting to 5", short: "Counting", op: "count", max: 5, symbol: "●", color: "green" },
+  { id: "add5", label: "Addition to 5", short: "Addition", op: "add", max: 5, symbol: "+", color: "yellow" },
+  { id: "add10", label: "Addition to 10", short: "Addition", op: "add", max: 10, symbol: "+", color: "yellow" },
+  { id: "sub5", label: "Subtraction within 5", short: "Subtraction", op: "sub", max: 5, symbol: "−", color: "pink" },
+  { id: "sub10", label: "Subtraction within 10", short: "Subtraction", op: "sub", max: 10, symbol: "−", color: "pink" }
+];
+
+const symbols = { add: "+", sub: "−", mul: "×", div: "÷", count: "●" };
+const kindLabels = {
+  equation: "Quick thinking",
+  missing: "Find the missing number",
+  compare: "Which side is bigger?",
+  sequence: "Spot the pattern",
+  balance: "Balance both sides",
+  truefalse: "True or false?",
+  operator: "Choose the missing sign",
+  word: "Story adventure"
+};
+
+const FLOWERS = ["🌼", "🌷", "🌸", "🌻", "🌺", "🪻", "🪷", "🌹"];
+const STORAGE_KEY = "number_meadow_public_v1";
+
+function getStage(id) { return stages.find(s => s.id === id); }
+function operation(q) { return q.op || getStage(q.stage)?.op; }
+function calculate(a, b, op) {
+  if (op === "count") return a;
+  if (op === "add") return a + b;
+  if (op === "sub") return a - b;
+  if (op === "mul") return a * b;
+  return a / b;
+}
+function result(q) {
+  const value = calculate(q.a, q.b, operation(q));
+  if (q.kind === "missing") return q.unknown === "a" ? q.a : q.b;
+  if (q.kind === "compare") return value < q.c ? 0 : value === q.c ? 1 : 2;
+  if (q.kind === "sequence") return q.a + 3 * q.b;
+  if (q.kind === "balance") return q.b + q.c - q.a;
+  if (q.kind === "truefalse") return Number(value === q.c);
+  if (q.kind === "operator") return ["add", "sub", "mul", "div"].indexOf(operation(q));
+  return value;
+}
+function choices(q) {
+  if (q.kind === "compare") return [{ label: "<  Smaller", value: 0 }, { label: "=  Equal", value: 1 }, { label: ">  Bigger", value: 2 }];
+  if (q.kind === "truefalse") return [{ label: "True", value: 1 }, { label: "False", value: 0 }];
+  if (q.kind === "operator") return [{ label: "+", value: 0 }, { label: "−", value: 1 }, { label: "×", value: 2 }, { label: "÷", value: 3 }];
+  return null;
+}
+function story(q) { return problemBank.find(p => p.id === q.bankId)?.text; }
+
+function validQuestion(q) {
+  const s = getStage(q.stage), op = operation(q), kind = q.kind || "equation";
+  if (!s || !Number.isInteger(q.a) || !Number.isInteger(q.b) || !kindLabels[kind]) return false;
+  const mixed = ["mixed", "puzzle", "story"].includes(s.op);
+  const max = mixed || ["add", "sub", "count"].includes(s.op) ? s.max : 100;
+  if (op === "count") return !mixed && s.op === "count" && kind === "equation" && q.a >= 1 && q.a <= s.max && q.b === 0;
+  if (!["add", "sub", "mul", "div"].includes(op)) return false;
+  if (!mixed && op !== s.op) return false;
+  const integerC = Number.isInteger(q.c) && q.c >= 0 && q.c <= max;
+  if (kind === "sequence") return mixed && op === "add" && q.a >= 0 && q.b >= 2 && q.b <= 10 && result(q) <= max;
+  if (kind === "balance") return mixed && op === "add" && integerC && q.a >= 1 && q.b >= 1 && q.b + q.c <= max && result(q) >= 1;
+  const value = calculate(q.a, q.b, op);
+  if (q.a < 0 || q.b < 0 || !Number.isInteger(value) || value < 0 || value > max) return false;
+  if (op === "sub" && q.a > max) return false;
+  if (op === "div" && (q.b === 0 || q.b > 10 || value > 10 || q.a > max)) return false;
+  if (op === "mul" && (q.a > 10 || q.b > (mixed ? 10 : s.max))) return false;
+  if (!mixed && op === "div" && q.b > s.max) return false;
+  if (kind === "missing") return mixed && (q.unknown === "a" || q.unknown === "b");
+  if (kind === "compare" || kind === "truefalse") return mixed && integerC;
+  if (kind === "operator") {
+    return mixed && integerC && value === q.c && ["add", "sub", "mul", "div"].filter(o => calculate(q.a, q.b, o) === q.c).length === 1;
+  }
+  if (kind === "word") {
+    const p = problemBank.find(x => x.id === q.bankId);
+    return mixed && !!p && p.a === q.a && p.b === q.b && p.operation === op && p.limit <= s.max;
+  }
+  return kind === "equation";
+}
+
+function generateQuestion(stage, preferred) {
+  const s = getStage(stage);
+  const pick = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const choose = items => items[pick(0, items.length - 1)];
+  const mixed = ["mixed", "puzzle", "story"].includes(s.op);
+  if (!mixed) {
+    let a, b;
+    if (s.op === "count") { a = pick(1, s.max); b = 0; }
+    else if (s.op === "add") { const total = pick(Math.min(11, s.max), s.max); a = pick(s.max >= 20 ? 3 : 0, s.max >= 20 ? total - 3 : total); b = total - a; }
+    else if (s.op === "sub") { a = pick(Math.min(11, s.max), s.max); b = pick(s.max >= 20 ? 3 : 0, s.max >= 20 ? a - 2 : a); }
+    else if (s.op === "mul") { a = pick(2, 10); b = pick(1, s.max); }
+    else { b = pick(1, s.max); a = b * pick(2, 10); }
+    return { stage, a, b, op: s.op, kind: "equation" };
+  }
+  const kinds = s.op === "puzzle"
+    ? ["missing", "compare", "sequence", "balance", "truefalse", "operator"]
+    : s.op === "story"
+      ? ["word"]
+      : ["equation", "missing", "compare", "sequence", "balance", "truefalse", "operator", "word"];
+  let kind = preferred && kinds.includes(preferred) ? preferred : choose(kinds);
+  const words = problemBank.filter(p => p.limit <= s.max);
+  if (kind === "word" && words.length) {
+    const p = choose(words);
+    return { stage, a: p.a, b: p.b, op: p.operation, kind, bankId: p.id };
+  }
+  if (kind === "word") kind = "equation";
+  if (kind === "sequence") {
+    const b = pick(2, Math.min(10, Math.floor(s.max / 3)));
+    const end = pick(Math.max(11, 3 * b), s.max);
+    return { stage, kind, op: "add", a: end - 3 * b, b };
+  }
+  if (kind === "balance") {
+    const a = pick(3, Math.min(10, s.max - 3));
+    const total = pick(a + 3, s.max);
+    const b = pick(3, total - 3);
+    return { stage, kind, op: "add", a, b, c: total - b };
+  }
+  const facts = op => {
+    let a, b;
+    if (op === "add") { const total = pick(11, s.max); a = pick(3, total - 3); b = total - a; }
+    else if (op === "sub") { a = pick(11, s.max); b = pick(3, a - 2); }
+    else if (op === "mul") { b = choose([2, 3, 4, 5, 10]); a = pick(2, Math.min(10, Math.floor(s.max / b))); }
+    else { b = pick(2, 10); a = b * pick(2, Math.min(10, Math.floor(s.max / b))); }
+    return { stage, a, b, op, kind };
+  };
+  let q = facts(choose(["add", "add", "sub", "sub", "mul", "div"]));
+  const value = calculate(q.a, q.b, operation(q));
+  if (kind === "missing") return { ...q, unknown: choose(["a", "b"]) };
+  if (kind === "compare") return { ...q, c: Math.max(0, Math.min(s.max, value + choose([-3, -1, 0, 1, 3]))) };
+  if (kind === "truefalse") return { ...q, c: Math.max(0, Math.min(s.max, value + choose([-2, 0, 0, 2]))) };
+  if (kind === "operator") {
+    for (let i = 0; i < 20; i++) {
+      q = facts(choose(["add", "sub", "mul", "div"]));
+      q.c = calculate(q.a, q.b, operation(q));
+      if (validQuestion(q)) return q;
+    }
+    return { stage, kind, op: "add", a: 8, b: 3, c: 11 };
+  }
+  return q;
+}
+
+function practiceSession(stage, history, length = 10) {
+  const s = getStage(stage);
+  const kinds = s.op === "mixed" ? ["missing", "word", "compare", "equation", "sequence", "balance", "operator", "truefalse"] : [];
+  const recent = history.slice(-40);
+  kinds.sort((a, b) =>
+    recent.filter(q => (q.kind || "equation") === b && (!q.firstTry || q.helped)).length -
+    recent.filter(q => (q.kind || "equation") === a && (!q.firstTry || q.helped)).length
+  );
+  const used = new Set(history.slice(-12).map(q => JSON.stringify([q.kind, q.op, q.a, q.b, q.c, q.unknown, q.bankId])));
+  const questions = [];
+  for (let i = 0; i < length; i++) {
+    let q = generateQuestion(stage, kinds.length ? kinds[i % kinds.length] : undefined);
+    for (let retry = 0; retry < 30; retry++) {
+      const key = JSON.stringify([q.kind, q.op, q.a, q.b, q.c, q.unknown, q.bankId]);
+      if (!used.has(key)) { used.add(key); break; }
+      q = generateQuestion(stage, kinds.length ? kinds[i % kinds.length] : undefined);
+    }
+    questions.push(q);
+  }
+  return questions;
+}
+
+function promptText(q) {
+  const op = operation(q), label = symbols[op], value = calculate(q.a, q.b, op);
+  if (op === "count") return "How many dots can you count?";
+  if (q.kind === "word") return story(q) || "Find the answer.";
+  if (q.kind === "missing") return `${q.unknown === "a" ? "Blank" : q.a} ${label} ${q.unknown === "b" ? "blank" : q.b} equals ${value}. Find the missing number.`;
+  if (q.kind === "sequence") return `${q.a}, ${q.a + q.b}, ${q.a + 2 * q.b}. What comes next?`;
+  if (q.kind === "balance") return `${q.a} plus blank equals ${q.b} plus ${q.c}. What is the missing number?`;
+  if (q.kind === "compare") return `Is ${q.a} ${label} ${q.b} smaller than, equal to, or bigger than ${q.c}?`;
+  if (q.kind === "truefalse") return `${q.a} ${label} ${q.b} equals ${q.c}. True or false?`;
+  if (q.kind === "operator") return `${q.a} blank ${q.b} equals ${q.c}. Choose the missing sign.`;
+  return `${q.a} ${op === "add" ? "plus" : op === "sub" ? "take away" : op === "mul" ? "times" : "divided by"} ${q.b}`;
+}
+
+function hintText(q) {
+  if (q.kind === "sequence") return "Look at how much the numbers change each time. Make that same jump once more.";
+  if (q.kind === "balance") return "Work out the right side first. What must you add on the left to make the same total?";
+  if (q.kind === "compare") return "Work out the side with the sign, then compare the two numbers.";
+  if (q.kind === "truefalse") return "Solve the left side first. Does it match the number on the right?";
+  if (q.kind === "operator") return "Try the signs one at a time. Which one makes the whole sentence true?";
+  if (q.kind === "missing") return "Try working backwards from the total. You can use the opposite operation to find the missing number.";
+  const op = operation(q);
+  if (op === "count") return "Touch each dot and say one number. What number do you reach?";
+  if (op === "add") return `Try making a ten first, or start at ${Math.max(q.a, q.b)} and count on.`;
+  if (op === "sub") return `Start at ${q.a}. Take away a friendly chunk first, then the rest of ${q.b}.`;
+  if (op === "mul") return `Think of ${q.a} equal groups with ${q.b} in each. Add the groups or skip-count.`;
+  return `Share ${q.a} equally into ${q.b} groups. Each group needs the same amount.`;
+}
+
+function summarize(items) {
+  const first = items.filter(a => a.firstTry && !a.helped).length;
+  return { total: items.length, first, accuracy: items.length ? Math.round((first / items.length) * 100) : null };
+}
+
+// ============================================================================
+// Persistent Local State (Generic Public Profiles)
+// ============================================================================
+const DEFAULT_DATA = {
+  players: [
+    { id: "fox", name: "Fox", avatar: "🦊", theme: "fox", stage: "mixed20" },
+    { id: "bunny", name: "Bunny", avatar: "🐰", theme: "bunny", stage: "mixed20" }
+  ],
+  attempts: [],
+  sessionLength: 10,
+  readAloud: false
+};
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    return {
+      players: Array.isArray(parsed.players) && parsed.players.length ? parsed.players : structuredClone(DEFAULT_DATA.players),
+      attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+      sessionLength: [5, 10, 15].includes(parsed.sessionLength) ? parsed.sessionLength : 10,
+      readAloud: !!parsed.readAloud
+    };
+  } catch (e) {
+    return structuredClone(DEFAULT_DATA);
+  }
+}
+
+function saveData() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+let data = loadData();
+let ui = {
+  view: "home", // home | hub | practice | complete | settings
+  playerId: null,
+  session: [],
+  index: 0,
+  input: "",
+  selectedChoice: null,
+  status: "idle", // idle | wrong | correct
+  triedWrong: false,
+  showHint: false,
+  sessionStage: "mixed20",
+  sessionResults: []
+};
+
+function currentPlayer() { return data.players.find(p => p.id === ui.playerId) || data.players[0]; }
+function playerAttempts(pid) { return data.attempts.filter(a => a.child === pid); }
+function speak(text) {
+  if (!data.readAloud || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+// ============================================================================
+// Actions
+// ============================================================================
+function startPractice(stageId) {
+  const player = currentPlayer();
+  const hist = playerAttempts(player.id);
+  ui.sessionStage = stageId || player.stage;
+  ui.session = practiceSession(ui.sessionStage, hist, data.sessionLength);
+  ui.index = 0;
+  ui.input = "";
+  ui.selectedChoice = null;
+  ui.status = "idle";
+  ui.triedWrong = false;
+  ui.showHint = false;
+  ui.sessionResults = [];
+  ui.view = "practice";
+  render();
+  if (ui.session[0]) speak(promptText(ui.session[0]));
+}
+
+function submitAnswer() {
+  const q = ui.session[ui.index];
+  if (!q || ui.status === "correct") return;
+  const ch = choices(q);
+  let val;
+  if (ch) {
+    if (ui.selectedChoice === null) return;
+    val = ui.selectedChoice;
+  } else {
+    if (ui.input === "") return;
+    val = Number(ui.input);
+  }
+  const expected = result(q);
+  if (val === expected) {
+    ui.status = "correct";
+    const attempt = {
+      id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      child: currentPlayer().id,
+      ...q,
+      answer: val,
+      firstTry: !ui.triedWrong,
+      helped: ui.showHint,
+      createdAt: new Date().toISOString()
+    };
+    data.attempts.push(attempt);
+    ui.sessionResults.push(attempt);
+    saveData();
+    speak("Nice work!");
+  } else {
+    ui.status = "wrong";
+    ui.triedWrong = true;
+    speak("Good try! Let's look closely and try again.");
+  }
+  render();
+}
+
+function nextQuestion() {
+  if (ui.index + 1 >= ui.session.length) {
+    ui.view = "complete";
+    render();
+    return;
+  }
+  ui.index += 1;
+  ui.input = "";
+  ui.selectedChoice = null;
+  ui.status = "idle";
+  ui.triedWrong = false;
+  ui.showHint = false;
+  render();
+  if (ui.session[ui.index]) speak(promptText(ui.session[ui.index]));
+}
+
+// ============================================================================
+// Visual Hint Helpers (never reveals hidden operand for missing/balance!)
+// ============================================================================
+function renderVisualHint(q) {
+  const kind = q.kind || "equation";
+  const op = operation(q);
+  if (kind === "missing" || kind === "balance" || kind === "sequence" || kind === "operator") {
+    return `<div class="number-strategy"><span>💡 ${esc(hintText(q))}</span></div>`;
+  }
+  if (op === "count" || (op === "add" && q.a <= 20 && q.b <= 20 && (q.a + q.b) <= 30 && kind === "equation")) {
+    let dots = "";
+    for (let i = 0; i < q.a; i++) dots += `<span class="dot"></span>`;
+    for (let i = 0; i < q.b; i++) dots += `<span class="dot dot-second"></span>`;
+    return `<div class="dot-frame">${dots}</div><div class="number-strategy" style="margin-top:10px"><span>💡 ${esc(hintText(q))}</span></div>`;
+  }
+  if (op === "sub" && q.a <= 25 && kind === "equation") {
+    let dots = "";
+    const keep = q.a - q.b;
+    for (let i = 0; i < keep; i++) dots += `<span class="dot"></span>`;
+    for (let i = 0; i < q.b; i++) dots += `<span class="dot crossed"></span>`;
+    return `<div class="dot-frame">${dots}</div><div class="number-strategy" style="margin-top:10px"><span>💡 ${esc(hintText(q))}</span></div>`;
+  }
+  if (op === "mul" && q.a <= 6 && q.b <= 6 && kind === "equation") {
+    let groups = "";
+    for (let g = 0; g < q.a; g++) {
+      let inner = "";
+      for (let d = 0; d < q.b; d++) inner += `<span class="dot"></span>`;
+      groups += `<div class="dot-group">${inner}</div>`;
+    }
+    return `<div class="dot-groups">${groups}</div><div class="number-strategy" style="margin-top:10px"><span>💡 ${esc(hintText(q))}</span></div>`;
+  }
+  return `<div class="number-strategy"><span>💡 ${esc(hintText(q))}</span></div>`;
+}
+
+// ============================================================================
+// Renderers
+// ============================================================================
+function renderHeader() {
+  return `
+    <header class="app-header">
+      <button class="brand" data-action="home" title="Return to Number Meadow home">
+        <span class="brand-mark">✿</span>
+        <span>Number Meadow</span>
+      </button>
+      <div class="header-actions">
+        <a class="home-link-pill" href="index.html#links">← shyrag.dev</a>
+        <button class="icon-button ${data.readAloud ? "sound-active" : ""}" data-action="toggle-sound" aria-pressed="${data.readAloud}" title="Toggle read-aloud">
+          <span>${data.readAloud ? "🔊 Sound on" : "🔇 Sound off"}</span>
+        </button>
+        <button class="parent-button" data-action="settings">
+          <span>⚙️ Settings &amp; Progress</span>
+        </button>
+      </div>
+    </header>
+  `;
+}
+
+function renderHome() {
+  const cards = data.players.map(p => {
+    const atts = playerAttempts(p.id);
+    const flowers = Math.floor(atts.length / 5);
+    const st = getStage(p.stage);
+    return `
+      <button class="profile-card ${p.theme === "bunny" ? "bunny" : ""}" data-action="pick-player" data-player="${esc(p.id)}">
+        <div class="avatar-scene">
+          <span class="avatar">${esc(p.avatar)}</span>
+          <span class="scene-flower">✿</span>
+        </div>
+        <div class="profile-name">${esc(p.name)}</div>
+        <div class="profile-level">${esc(st ? st.label : p.stage)}</div>
+        <div class="profile-go"><span>Play now</span><span>→</span></div>
+        <div class="profile-history">${atts.length} solved · ${flowers} ${flowers === 1 ? "flower" : "flowers"} grown</div>
+      </button>
+    `;
+  }).join("");
+
+  return `
+    <main class="home-screen">
+      <div class="home-intro">
+        <span class="tiny-flower" aria-hidden="true">✿</span>
+        <h1>Welcome to Number Meadow</h1>
+        <p>Pick a meadow friend to grow flowers with gentle math puzzles and story adventures.</p>
+      </div>
+      <div class="profile-picker">${cards}</div>
+      <p class="home-footer">Progress saves right in this browser — no account needed. Edit player names anytime in Settings.</p>
+    </main>
+  `;
+}
+
+function renderHub() {
+  const p = currentPlayer();
+  const atts = playerAttempts(p.id);
+  const flowerCount = Math.floor(atts.length / 5);
+  const seeds = atts.length % 5;
+  const st = getStage(p.stage) || stages[0];
+  const curMax = st.max >= 100 ? 100 : st.max >= 50 ? 50 : 20;
+
+  let gardenHtml = "";
+  const shownFlowers = Math.min(flowerCount, 24);
+  for (let i = 0; i < shownFlowers; i++) {
+    gardenHtml += `<span>${FLOWERS[i % FLOWERS.length]}</span>`;
+  }
+  for (let i = 0; i < seeds; i++) {
+    gardenHtml += `<span class="seed">🌱</span>`;
+  }
+  if (!gardenHtml) gardenHtml = `<span class="seed">🌱</span>`;
+
+  const explorePaths = [
+    { id: `puzzles${curMax === 100 ? 50 : curMax}`, title: "Number puzzles", desc: "Missing numbers, patterns & balance", symbol: "?", color: "blue" },
+    { id: `stories${curMax}`, title: "Story adventures", desc: "Themed word problems", symbol: "✧", color: "green" },
+    { id: `add${curMax}`, title: "Addition", desc: `Sums up to ${curMax}`, symbol: "+", color: "yellow" },
+    { id: `sub${curMax}`, title: "Subtraction", desc: `Within ${curMax}`, symbol: "−", color: "pink" },
+    { id: curMax >= 50 ? "mul10" : "mul5", title: "Multiplication", desc: curMax >= 50 ? "Times tables to 10" : "Groups of 5", symbol: "×", color: "purple" },
+    { id: curMax >= 50 ? "div10" : "div5", title: "Division", desc: curMax >= 50 ? "Division to 10" : "Sharing in 5s", symbol: "÷", color: "blue" }
+  ];
+
+  const lenButtons = [5, 10, 15].map(n =>
+    `<button type="button" data-action="set-len" data-len="${n}" aria-pressed="${data.sessionLength === n}">${n} questions</button>`
+  ).join("");
+
+  const rangeButtons = [20, 50, 100].map(m =>
+    `<button type="button" class="${curMax === m ? "active-range" : ""}" data-action="set-range" data-max="${m}">Up to ${m}</button>`
+  ).join("");
+
+  return `
+    <main class="learning-screen">
+      <button class="back-button" data-action="home">← Switch player</button>
+      <div class="learner-heading">
+        <div>
+          <h1>Hi, ${esc(p.name)}! <span>✿</span></h1>
+          <p>Ready to grow your meadow today?</p>
+        </div>
+        <div class="small-avatar">${esc(p.avatar)}</div>
+      </div>
+
+      <div class="lesson-layout">
+        <div class="daily-practice">
+          <span class="lesson-flower" aria-hidden="true">✿</span>
+          <div class="lesson-illustration">
+            <span class="number-tile">7</span>
+            <span class="math-plus">+</span>
+            <span class="number-tile alternate">5</span>
+          </div>
+          <h2>${esc(st.label)}</h2>
+          <p>A mix of all 8 formats: equations, puzzles, comparisons, patterns &amp; stories.</p>
+          <div class="session-length">${lenButtons}</div>
+          <button class="primary" data-action="start" data-stage="${esc(st.id)}">Start Practice →</button>
+        </div>
+
+        <div class="garden">
+          <h2>${esc(p.name)}'s Flower Garden</h2>
+          <div class="garden-bed">${gardenHtml}</div>
+          <p><strong>${flowerCount}</strong> ${flowerCount === 1 ? "flower" : "flowers"} grown · <strong>${5 - seeds}</strong> more ${5 - seeds === 1 ? "answer" : "answers"} to bloom the next flower!</p>
+          <span class="small-note">${atts.length} total problems solved in this browser.</span>
+        </div>
+      </div>
+
+      <div class="range-picker">
+        <h2>Challenge Range</h2>
+        <div>${rangeButtons}</div>
+      </div>
+
+      <h2 class="explore-title">Explore by Topic</h2>
+      <div class="path-grid">
+        ${explorePaths.map(ep => `
+          <button class="path-button ${ep.color}" data-action="start" data-stage="${esc(ep.id)}">
+            <span class="operation-symbol">${ep.symbol}</span>
+            <div>
+              <strong>${esc(ep.title)}</strong>
+              <small>${esc(ep.desc)}</small>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+    </main>
+  `;
+}
+
+function renderQuestionDisplay(q) {
+  const kind = q.kind || "equation";
+  const op = operation(q);
+  const sym = symbols[op];
+  const val = calculate(q.a, q.b, op);
+  const ansBox = `<span class="answer-box ${ui.status === "wrong" ? "answer-wrong" : ""}">${ui.input === "" ? "?" : esc(ui.input)}</span>`;
+
+  if (op === "count") {
+    let dots = "";
+    for (let i = 0; i < q.a; i++) dots += `<span class="dot"></span>`;
+    return `
+      <div class="count-question">How many dots?</div>
+      <div class="dot-frame" style="margin-bottom:16px">${dots}</div>
+      <div class="answer-box count-answer ${ui.status === "wrong" ? "answer-wrong" : ""}">${ui.input === "" ? "?" : esc(ui.input)}</div>
+    `;
+  }
+  if (kind === "word") {
+    return `
+      <div class="story-question">${esc(story(q) || "Find the answer.")}</div>
+      <div class="story-answer">${ansBox}</div>
+    `;
+  }
+  if (kind === "missing") {
+    const left = q.unknown === "a" ? ansBox : `<span>${q.a}</span>`;
+    const right = q.unknown === "b" ? ansBox : `<span>${q.b}</span>`;
+    return `<div class="equation puzzle-equation">${left}<span class="operator">${sym}</span>${right}<span class="equals">=</span><span>${val}</span></div>`;
+  }
+  if (kind === "sequence") {
+    return `<div class="equation puzzle-equation"><span>${q.a}</span><span class="comma">,</span><span>${q.a + q.b}</span><span class="comma">,</span><span>${q.a + 2 * q.b}</span><span class="comma">,</span>${ansBox}</div>`;
+  }
+  if (kind === "balance") {
+    return `<div class="equation puzzle-equation"><span>${q.a}</span><span class="operator">+</span>${ansBox}<span class="equals">=</span><span>${q.b}</span><span class="operator">+</span><span>${q.c}</span></div>`;
+  }
+  if (kind === "compare") {
+    const chTxt = ui.selectedChoice === 0 ? "<" : ui.selectedChoice === 1 ? "=" : ui.selectedChoice === 2 ? ">" : "?";
+    return `<div class="equation puzzle-equation"><span>${q.a}</span><span class="operator">${sym}</span><span>${q.b}</span><span class="comparison-blank">${chTxt}</span><span>${q.c}</span></div>`;
+  }
+  if (kind === "truefalse") {
+    return `<div class="equation puzzle-equation"><span>${q.a}</span><span class="operator">${sym}</span><span>${q.b}</span><span class="equals">=</span><span>${q.c}</span></div>`;
+  }
+  if (kind === "operator") {
+    const chTxt = ui.selectedChoice !== null ? ["+", "−", "×", "÷"][ui.selectedChoice] : "?";
+    return `<div class="equation puzzle-equation"><span>${q.a}</span><span class="comparison-blank">${chTxt}</span><span>${q.b}</span><span class="equals">=</span><span>${q.c}</span></div>`;
+  }
+  return `<div class="equation"><span>${q.a}</span><span class="operator">${sym}</span><span>${q.b}</span><span class="equals">=</span>${ansBox}</div>`;
+}
+
+function renderPractice() {
+  const p = currentPlayer();
+  const q = ui.session[ui.index];
+  if (!q) return renderHub();
+  const ch = choices(q);
+  const kind = q.kind || "equation";
+
+  const progDots = ui.session.map((_, i) => {
+    const cls = i < ui.index ? "finished" : i === ui.index ? "current" : "";
+    return `<span class="${cls}"></span>`;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (ui.status === "correct") {
+    feedbackHtml = `<strong>Nice work! 🌟</strong>`;
+  } else if (ui.status === "wrong") {
+    feedbackHtml = `<p>Good try! Look closely and try again, or tap <strong>Show hint</strong>.</p>`;
+  }
+
+  let controlsHtml = "";
+  if (ui.status === "correct") {
+    controlsHtml = `<button class="primary continue-button" data-action="next">${ui.index + 1 >= ui.session.length ? "Finish & See Garden ✿" : "Next Question →"}</button>`;
+  } else if (ch) {
+    controlsHtml = `
+      <div class="choice-grid">
+        ${ch.map(c => `<button type="button" class="${ui.selectedChoice === c.value ? "selected" : ""}" data-action="choose" data-val="${c.value}">${esc(c.label)}</button>`).join("")}
+      </div>
+      <button class="primary check-button" data-action="check" ${ui.selectedChoice === null ? "disabled" : ""}>Check Answer</button>
+    `;
+  } else {
+    controlsHtml = `
+      <div class="number-pad">
+        ${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-action="digit" data-digit="${n}">${n}</button>`).join("")}
+        <button type="button" class="pad-special" data-action="clear">Clear</button>
+        <button type="button" data-action="digit" data-digit="0">0</button>
+        <button type="button" class="pad-special" data-action="backspace">⌫</button>
+      </div>
+      <button class="primary check-button" data-action="check" ${ui.input === "" ? "disabled" : ""}>Check Answer</button>
+      <div class="keyboard-tip">Tip: You can also type numbers and press Enter.</div>
+    `;
+  }
+
+  return `
+    <main class="practice-screen">
+      <div class="practice-top">
+        <button class="back-button" data-action="hub">← Back</button>
+        <span class="player-chip">${esc(p.avatar)} ${esc(p.name)}</span>
+        <span class="question-count">Question ${ui.index + 1} of ${ui.session.length}</span>
+      </div>
+      <div class="practice-progress">${progDots}</div>
+
+      <div class="question-panel ${ui.status === "correct" ? "is-correct" : ""}">
+        <div class="question-heading">
+          <span>${esc(kindLabels[kind] || "Math practice")}</span>
+          <span>${esc(getStage(ui.sessionStage)?.short || "")}</span>
+        </div>
+
+        ${renderQuestionDisplay(q)}
+
+        ${ui.showHint ? `<div class="visual-hint-wrap">${renderVisualHint(q)}</div>` : ""}
+
+        <div class="feedback">${feedbackHtml}</div>
+
+        ${controlsHtml}
+
+        ${ui.status !== "correct" ? `
+          <div class="hint-actions">
+            <button type="button" data-action="hint">💡 ${ui.showHint ? "Hide hint" : "Show hint"}</button>
+            ${"speechSynthesis" in window ? `<button type="button" data-action="read-now">🔊 Read aloud</button>` : ""}
+          </div>
+        ` : ""}
+      </div>
+    </main>
+  `;
+}
+
+function renderComplete() {
+  const p = currentPlayer();
+  const s = summarize(ui.sessionResults);
+  const totalFlowers = Math.floor(playerAttempts(p.id).length / 5);
+  const flower = FLOWERS[Math.max(0, totalFlowers - 1) % FLOWERS.length];
+
+  return `
+    <main class="complete-screen">
+      <div class="grown-flower">${flower}</div>
+      <h1>Great job, ${esc(p.name)}!</h1>
+      <p>You finished all ${s.total} questions${s.accuracy !== null ? ` (${s.first} of ${s.total} on the first try without a hint)` : ""}.</p>
+      <div class="completion-note">
+        Your garden now has <strong>${totalFlowers}</strong> blooming ${totalFlowers === 1 ? "flower" : "flowers"}!
+      </div>
+      <button class="primary" data-action="start" data-stage="${esc(ui.sessionStage)}">Play Another Round →</button>
+      <button class="text-button" data-action="hub">Back to ${esc(p.name)}'s Meadow</button>
+    </main>
+  `;
+}
+
+function renderSettings() {
+  const stageOptions = stages.slice(0, 20).map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
+  const cards = data.players.map(p => {
+    const atts = playerAttempts(p.id);
+    const s = summarize(atts);
+    const flowers = Math.floor(atts.length / 5);
+    const byKind = Object.keys(kindLabels).map(k => {
+      const items = atts.filter(a => (a.kind || "equation") === k);
+      if (!items.length) return "";
+      const ks = summarize(items);
+      return `<div><span>${esc(kindLabels[k])}</span><strong>${ks.first}/${ks.total} first try (${ks.accuracy}%)</strong></div>`;
+    }).filter(Boolean).join("");
+
+    return `
+      <div class="parent-child">
+        <div class="parent-name">
+          <span>${esc(p.avatar)}</span>
+          <div>
+            <h2>${esc(p.name)}</h2>
+            <p>${esc(getStage(p.stage)?.label || p.stage)}</p>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div><strong>${s.total}</strong><span>Problems solved</span></div>
+          <div><strong>${s.accuracy !== null ? s.accuracy + "%" : "—"}</strong><span>First-try accuracy</span></div>
+          <div><strong>${flowers}</strong><span>Flowers grown</span></div>
+        </div>
+        <form data-player-form="${esc(p.id)}">
+          <label>
+            Player name
+            <input type="text" name="name" value="${esc(p.name)}" maxlength="24" required>
+          </label>
+          <label>
+            Default practice stage
+            <select name="stage">${stageOptions.replace(`value="${p.stage}"`, `value="${p.stage}" selected`)}</select>
+          </label>
+          <button type="submit" class="secondary">Save Player Settings</button>
+        </form>
+        ${byKind ? `<div class="format-progress"><h3>Breakdown by Format</h3>${byKind}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <main class="parent-screen">
+      <button class="back-button" data-action="home">← Back to Home</button>
+      <h1>Settings &amp; Progress</h1>
+      <p class="parent-intro">All progress is stored locally in your browser (no login or server required). Customize player names and challenge levels below.</p>
+      <div class="parent-grid">${cards}</div>
+      <div class="parent-help">
+        <h2>Local Data</h2>
+        <p>Want a fresh start on this device? You can clear all locally saved attempts below.</p>
+        <button type="button" class="secondary" style="margin-top:14px" data-action="reset-all">Reset Local Progress</button>
+      </div>
+    </main>
+  `;
+}
+
+function render() {
+  const root = document.getElementById("app");
+  let body = "";
+  if (ui.view === "home") body = renderHome();
+  else if (ui.view === "hub") body = renderHub();
+  else if (ui.view === "practice") body = renderPractice();
+  else if (ui.view === "complete") body = renderComplete();
+  else if (ui.view === "settings") body = renderSettings();
+
+  root.innerHTML = renderHeader() + body + `<footer class="app-footer"><span class="sync-status">✿ Saved locally in this browser</span></footer>`;
+}
+
+// ============================================================================
+// Event Delegation & Keyboard Support
+// ============================================================================
+document.getElementById("app").addEventListener("click", e => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const act = btn.dataset.action;
+  if (act === "home") { ui.view = "home"; render(); }
+  else if (act === "settings") { ui.view = "settings"; render(); }
+  else if (act === "toggle-sound") { data.readAloud = !data.readAloud; saveData(); render(); }
+  else if (act === "pick-player") { ui.playerId = btn.dataset.player; ui.view = "hub"; render(); }
+  else if (act === "hub") { ui.view = "hub"; render(); }
+  else if (act === "set-len") { data.sessionLength = Number(btn.dataset.len); saveData(); render(); }
+  else if (act === "set-range") {
+    const p = currentPlayer();
+    p.stage = `mixed${btn.dataset.max}`;
+    saveData();
+    render();
+  }
+  else if (act === "start") { startPractice(btn.dataset.stage); }
+  else if (act === "digit") {
+    if (ui.input.length < 3) { ui.input += btn.dataset.digit; ui.status = "idle"; render(); }
+  }
+  else if (act === "backspace") { ui.input = ui.input.slice(0, -1); ui.status = "idle"; render(); }
+  else if (act === "clear") { ui.input = ""; ui.status = "idle"; render(); }
+  else if (act === "choose") { ui.selectedChoice = Number(btn.dataset.val); ui.status = "idle"; render(); }
+  else if (act === "check") { submitAnswer(); }
+  else if (act === "next") { nextQuestion(); }
+  else if (act === "hint") { ui.showHint = !ui.showHint; render(); }
+  else if (act === "read-now") {
+    const q = ui.session[ui.index];
+    if (q && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(promptText(q));
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+  }
+  else if (act === "reset-all") {
+    if (confirm("Clear all locally saved Number Meadow progress in this browser?")) {
+      data = structuredClone(DEFAULT_DATA);
+      saveData();
+      ui.view = "home";
+      render();
+    }
+  }
+});
+
+document.getElementById("app").addEventListener("submit", e => {
+  const form = e.target.closest("[data-player-form]");
+  if (!form) return;
+  e.preventDefault();
+  const pid = form.dataset.playerForm;
+  const p = data.players.find(x => x.id === pid);
+  if (!p) return;
+  const fd = new FormData(form);
+  const name = String(fd.get("name") || "").trim();
+  const stage = String(fd.get("stage") || "mixed20");
+  if (name) p.name = name;
+  if (getStage(stage)) p.stage = stage;
+  saveData();
+  render();
+});
+
+document.addEventListener("keydown", e => {
+  if (ui.view !== "practice") return;
+  const q = ui.session[ui.index];
+  if (!q) return;
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (ui.status === "correct") nextQuestion();
+    else submitAnswer();
+    return;
+  }
+  if (choices(q) || ui.status === "correct") return;
+  if (/^[0-9]$/.test(e.key) && ui.input.length < 3) {
+    ui.input += e.key;
+    ui.status = "idle";
+    render();
+  } else if (e.key === "Backspace") {
+    ui.input = ui.input.slice(0, -1);
+    ui.status = "idle";
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

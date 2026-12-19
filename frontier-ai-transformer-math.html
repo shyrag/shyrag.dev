@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontier AI, Transformer Math & Computational ML: The Deep Technical Field Guide</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME SYSTEM (Default Dark Mode, Zero External CDNs)
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-code: #0f172a;
+      --text: #334155;
+      --text-strong: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-border: rgba(79, 70, 229, 0.35);
+
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --emerald-border: rgba(5, 150, 105, 0.35);
+
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --amber-border: rgba(217, 119, 6, 0.35);
+
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --rose-border: rgba(225, 29, 72, 0.35);
+
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.1);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html.dark {
+      --bg: #080c14;
+      --surface: #111827;
+      --surface-alt: #1a2333;
+      --surface-code: #050810;
+      --text: #cbd5e1;
+      --text-strong: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.38);
+
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.38);
+
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.38);
+
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --rose-border: rgba(251, 113, 133, 0.38);
+
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--font-sans); background: var(--bg); color: var(--text); }
+    body { line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* Top Reading Progress Bar */
+    .top-progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--border); z-index: 100; }
+    .top-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--emerald), var(--amber)); transition: width 0.1s linear; }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none; position: sticky; top: 3px; z-index: 60;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; align-items: center; justify-content: space-between;
+    }
+    .mobile-header-left { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text-strong); border-radius: 8px; padding: 7px 10px;
+      cursor: pointer; font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .mobile-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 70; backdrop-filter: blur(2px);
+    }
+    .mobile-backdrop.open { display: block; }
+
+    /* Main Shell */
+    .layout { display: flex; max-width: 1460px; margin: 0 auto; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; width: 296px; flex-shrink: 0;
+      background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 80;
+    }
+    .sidebar-header {
+      padding: 18px 18px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      color: #fff; font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-weight: 800; font-size: 14px; color: var(--text-strong); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+    .sidebar-progress { padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .progress-bar-bg { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fg { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; transition: width 0.15s; }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 10px 18px; }
+    .nav-part-label {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+      padding: 12px 10px 5px;
+    }
+    .nav-link {
+      display: block; padding: 7px 10px; margin-bottom: 2px; border-radius: 8px;
+      font-size: 12.8px; color: var(--text-muted); text-decoration: none;
+      border-left: 3px solid transparent; transition: all 0.15s;
+    }
+    .nav-link:hover { background: var(--surface-alt); color: var(--text-strong); }
+    .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+    .sidebar-footer { padding: 12px 18px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+
+    /* Main Content */
+    .main { flex: 1; min-width: 0; max-width: 980px; margin: 0 auto; padding: 44px 48px 96px; }
+    .hero { padding-bottom: 36px; border-bottom: 1px solid var(--border); margin-bottom: 52px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.15;
+      color: var(--text-strong); letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--emerald), var(--amber));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: 15.5px; color: var(--text-muted); max-width: 780px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .hero-tag {
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* Part Banner */
+    .part-banner {
+      margin: 56px 0 32px; padding: 16px 20px; border-radius: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .part-banner.part-2 { border-left-color: var(--emerald); }
+    .part-banner.part-3 { border-left-color: var(--amber); }
+    .part-banner-title { font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: var(--text-strong); letter-spacing: 0.05em; text-transform: uppercase; }
+    .part-banner-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* Sections */
+    section.module { scroll-margin-top: 72px; margin-bottom: 68px; }
+    .sec-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    section.module h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; color: var(--text-strong); letter-spacing: -0.015em; margin-bottom: 12px; line-height: 1.25; }
+    section.module > p { color: var(--text-muted); margin-bottom: 20px; font-size: 15px; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .card h3 { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+    .card-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .mini-card.alt { background: var(--surface-alt); }
+    .mini-label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
+    .mini-title { font-size: 15px; font-weight: 700; color: var(--text-strong); margin-bottom: 6px; }
+    .mini-body { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* Styled Math Equations (Pure HTML/CSS) */
+    .math-block {
+      font-family: var(--font-mono); font-size: 13.5px; line-height: 1.7;
+      background: var(--surface-code); color: #e2e8f0;
+      padding: 14px 18px; border-radius: 12px; border: 1px solid #1e293b;
+      overflow-x: auto; margin: 12px 0;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .math-inline { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-strong); background: var(--surface-alt); padding: 1px 5px; border-radius: 5px; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.25; }
+    .frac .num { border-bottom: 1px solid #94a3b8; padding: 0 5px 2px; }
+    .frac .den { padding: 2px 5px 0; }
+    .m-accent { color: #a5b4fc; font-weight: 700; }
+    .m-emerald { color: #6ee7b7; font-weight: 700; }
+    .m-amber { color: #fcd34d; font-weight: 700; }
+    .m-rose { color: #fda4af; font-weight: 700; }
+    .m-cyan { color: #67e8f9; font-weight: 700; }
+
+    /* Controls & Buttons */
+    .seg-group {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--surface-alt); padding: 4px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s;
+    }
+    .seg-btn:hover { color: var(--text-strong); }
+    .seg-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+
+    .chip-btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; transition: all 0.15s;
+    }
+    .chip-btn:hover { border-color: var(--accent); }
+    .chip-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    select.select-input {
+      background: var(--surface-alt); color: var(--text-strong);
+      border: 1px solid var(--border-strong); border-radius: 8px;
+      padding: 7px 12px; font-size: 12.5px; font-family: var(--font-sans);
+      font-weight: 600; outline: none; cursor: pointer;
+    }
+    select.select-input:focus { border-color: var(--accent); }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px; }
+    .search-input {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text-strong); font-size: 14px; font-family: var(--font-sans);
+      outline: none; margin-bottom: 14px;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; text-align: left; }
+    th {
+      background: var(--surface-alt); color: var(--text-muted); font-size: 10.5px;
+      text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;
+      padding: 11px 12px; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-muted { background: var(--surface-alt); color: var(--text-muted); }
+
+    /* Bars */
+    .bar-track { height: 9px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Stacked VRAM Bar */
+    .stacked-bar { display: flex; height: 28px; border-radius: 10px; overflow: hidden; background: var(--surface-alt); border: 1px solid var(--border); margin: 14px 0; }
+    .stacked-seg { height: 100%; transition: width 0.35s ease; }
+
+    /* Transformer Block Flow Diagram */
+    .tf-flow { display: flex; flex-direction: column; gap: 6px; }
+    .tf-node {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface-alt);
+      color: var(--text-strong); cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tf-node:hover { border-color: var(--accent-border); }
+    .tf-node.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .tf-arrow { text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); line-height: 1; }
+    .tf-loop-box {
+      border: 1.5px dashed var(--accent-border); border-radius: 12px;
+      padding: 12px; background: rgba(129, 140, 248, 0.04);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tf-loop-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+
+    /* Attention 8x8 Heatmap */
+    .attn-grid-wrap { overflow-x: auto; }
+    .attn-matrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 440px; }
+    .attn-matrix th {
+      background: transparent; border: none; padding: 4px; text-align: center;
+      font-family: var(--font-mono); font-size: 11px; text-transform: none; color: var(--text-muted);
+    }
+    .attn-matrix td.row-label {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      padding: 5px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+      border: 1px solid transparent; transition: all 0.15s;
+    }
+    .attn-matrix td.row-label:hover { background: var(--surface-alt); }
+    .attn-matrix td.row-label.selected { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .attn-cell {
+      text-align: center; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 7px 3px; border-radius: 6px; cursor: pointer; transition: transform 0.1s;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .attn-cell:hover { transform: scale(1.06); z-index: 2; }
+    .attn-cell.masked { background: var(--surface-alt) !important; color: var(--text-muted) !important; opacity: 0.4; }
+
+    /* Stage & Expert Cards */
+    .stage-btn { text-align: left; padding: 14px; border-radius: 12px; cursor: pointer; background: var(--surface-alt); border: 2px solid var(--border); transition: all 0.15s; }
+    .stage-btn:hover { border-color: var(--accent-border); }
+    .stage-btn.active { background: var(--accent-soft); border-color: var(--accent); }
+
+    .expert-card { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); transition: all 0.2s; opacity: 0.52; }
+    .expert-card.active { opacity: 1; border-color: var(--emerald); background: var(--emerald-soft); transform: translateY(-2px); }
+
+    /* Toggle Switch */
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      font-size: 12.5px; font-weight: 600; color: var(--text-strong);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; user-select: none;
+    }
+    .toggle-pill input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Utility */
+    .mono { font-family: var(--font-mono); }
+    .text-strong { color: var(--text-strong); }
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+
+    @media (max-width: 1024px) {
+      .mobile-header { display: flex; }
+      .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform 0.22s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 28px 18px 72px; }
+    }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Reading Progress Bar -->
+  <div class="top-progress-track">
+    <div id="top-progress" class="top-progress-fill"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div class="mobile-header-left">
+      <button id="mobile-menu-btn" class="icon-btn" aria-label="Open menu">☰</button>
+      <span class="brand-title">Transformer Math & AI Guide</span>
+    </div>
+    <button id="theme-toggle-mobile" class="icon-btn" aria-label="Toggle theme"><span class="theme-icon">☀️</span></button>
+  </header>
+
+  <div id="mobile-backdrop" class="mobile-backdrop"></div>
+
+  <div class="layout">
+    <!-- Sticky Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge">Σ</div>
+          <div>
+            <div class="brand-title">Frontier AI & Math</div>
+            <div class="brand-sub">Deep Technical Field Guide</div>
+          </div>
+        </div>
+        <button id="theme-toggle-desktop" class="icon-btn" title="Toggle Dark/Light Mode"><span class="theme-icon">☀️</span></button>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-meta">
+          <span>Reading Progress</span>
+          <span id="progress-pct" class="mono text-accent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="sidebar-progress" class="progress-bar-fg"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-part-label">Part I: Transformer Math & Arch</div>
+        <a href="#sec-1" class="nav-link">1. Linear Algebra, Embeddings & RoPE</a>
+        <a href="#sec-2" class="nav-link">2. What Is a Transformer? (Blueprint)</a>
+        <a href="#sec-3" class="nav-link">3. Attention, Softmax & KV Cache</a>
+
+        <div class="nav-part-label">Part II: Computational ML Engine</div>
+        <a href="#sec-4" class="nav-link">4. Regression & 3-Way Parameters</a>
+        <a href="#sec-5" class="nav-link">5. Temperature & 5-Step Decoding</a>
+        <a href="#sec-6" class="nav-link">6. Loss, Backprop & Compute Graph</a>
+        <a href="#sec-7" class="nav-link">7. Optimizers, LR & VRAM Economics</a>
+
+        <div class="nav-part-label">Part III: Frontier LLM Training</div>
+        <a href="#sec-8" class="nav-link">8. 4-Stage Pipeline & Thinking RL</a>
+        <a href="#sec-9" class="nav-link">9. $100M+ Costs, MoE & Rubric RL</a>
+        <a href="#sec-10" class="nav-link">10. Master Glossary (46 Terms)</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        100% self-contained & offline-ready.<br/>Pure HTML, CSS, SVG & Vanilla JS.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- Hero -->
+      <header class="hero">
+        <div class="pill">Interactive Technical Reference • 3 Parts • 10 Modules • 8 Simulators</div>
+        <h1>Frontier AI, <span>Transformer Math</span> & Computational ML</h1>
+        <p>
+          From raw dot products and Rotary Position Embeddings (RoPE) to Scaled Dot-Product Attention, Softmax saturation, 5-step decoding, AdamW VRAM math, and $100M+ frontier RL pipelines (Carbon, Neon, Hydrogen, Opus).
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">🧩 Transformer Block Inspector</span>
+          <span class="hero-tag">🔥 8×8 Attention & Softmax Lab</span>
+          <span class="hero-tag">🎛️ 5-Step Decoding Simulator</span>
+          <span class="hero-tag">📉 Loss & LR Dynamics</span>
+          <span class="hero-tag">💾 VRAM Calculator</span>
+          <span class="hero-tag">⚡ MoE & Rubric RL</span>
+        </div>
+      </header>
+
+      <!-- =================================================================== -->
+      <!-- PART I: TRANSFORMER MATH & ARCHITECTURE                             -->
+      <!-- =================================================================== -->
+      <div class="part-banner">
+        <div class="part-banner-title">Part I — Transformer Math & Architecture</div>
+        <div class="part-banner-sub">Linear Algebra, RoPE, Decoder-Only Blueprint, Q/K/V Attention & KV Cache</div>
+      </div>
+
+      <!-- SECTION 1: LINEAR ALGEBRA BEHIND LLMS -->
+      <section id="sec-1" class="module">
+        <div class="sec-kicker">Section 01</div>
+        <h2>The Linear Algebra Behind LLMs (Vectors, Embeddings & RoPE)</h2>
+        <p>
+          A Large Language Model never reads English letters or words—it operates exclusively on high-dimensional floating-point tensors. Every capability of a frontier model emerges from chaining matrix multiplications (<span class="math-inline">XW + b</span>) with non-linearities.
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mini-label text-accent">1. Tokenization → Embedding Lookup</div>
+            <div class="mini-title">Turning Text into Geometry</div>
+            <div class="mini-body">
+              Text is split into subword <strong>Token IDs</strong> (integers in <span class="math-inline">0 … V-1</span>, where <span class="math-inline">V ≈ 128,000</span>). Each ID indexes a row in the learned Embedding Matrix <span class="math-inline">E ∈ ℝ<sup>V × d<sub>model</sub></sup></span>, returning a dense vector <span class="math-inline">x ∈ ℝ<sup>d<sub>model</sub></sup></span> (e.g., 4,096 to 16,384 numbers) where semantic meaning is encoded as direction in space.
+            </div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label text-emerald">2. Dot Product as Semantic Similarity</div>
+            <div class="mini-title">Why GPUs Love GEMMs</div>
+            <div class="math-block" style="margin:8px 0;padding:10px 12px;font-size:12.5px;">
+              <span class="m-emerald">a · b</span> = Σ<sub>i=1..d</sub> a<sub>i</sub>b<sub>i</sub> = ‖a‖ ‖b‖ cos(θ)
+            </div>
+            <div class="mini-body">
+              Two vectors pointing in the same direction (<span class="math-inline">θ ≈ 0°</span>) yield a large positive dot product; orthogonal vectors yield <span class="math-inline">0</span>. Stacking vectors into matrices turns thousands of dot products into one <strong>GEMM</strong> (<span class="math-inline">C = A × B</span>) executed in parallel on GPU Tensor Cores.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mini-label text-amber">3. Rotary Position Embeddings (RoPE)</div>
+            <div class="mini-title">Relative Distance via 2D Rotation</div>
+            <div class="mini-body">
+              Self-attention is naturally <strong>permutation-invariant</strong> (it treats a sentence like a bag of words). Modern LLMs (Gemini, Llama, Claude) inject position using <strong>RoPE</strong>: they pair up dimensions of Query (<span class="math-inline">q</span>) and Key (<span class="math-inline">k</span>) into 2D planes and rotate them by angle <span class="math-inline">mθ</span> (where <span class="math-inline">m</span> is token position).
+            </div>
+            <div class="math-block" style="margin:10px 0 6px;padding:10px 12px;font-size:12px;">
+              (R<sub>m</sub>q) · (R<sub>n</sub>k) = q<sup>T</sup> <span class="m-amber">R<sub>n−m</sub></span> k
+            </div>
+            <div class="mini-body">
+              Because rotation matrices satisfy <span class="math-inline">R<sub>m</sub><sup>T</sup>R<sub>n</sub> = R<sub>n−m</sub></span>, the attention dot product depends <strong>purely on relative distance (m − n)</strong>, enabling clean extrapolation to 1M+ token contexts.
+            </div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label text-rose">4. The Residual Stream & Pre-Norm RMSNorm</div>
+            <div class="mini-title">The Gradient Highway</div>
+            <div class="math-block" style="margin:8px 0;padding:10px 12px;font-size:12px;">
+              x<sub>l+1</sub> = x<sub>l</sub> + Sublayer(<span class="m-rose">RMSNorm(x<sub>l</sub>)</span>)
+            </div>
+            <div class="mini-body">
+              Each layer <em>adds</em> its output to the running residual stream <span class="math-inline">x<sub>l</sub></span> rather than overwriting it. During backprop, gradients flow unimpeded straight down the <span class="math-inline">+ x<sub>l</sub></span> highway across 100+ layers without vanishing. Modern LLMs use <strong>Pre-Norm RMSNorm</strong> (normalizing only by root-mean-square, skipping mean-centering) because it is faster and far more stable than classic Post-Norm LayerNorm.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHAT IS A TRANSFORMER? + SIMULATOR 1 -->
+      <section id="sec-2" class="module">
+        <div class="sec-kicker">Section 02</div>
+        <h2>What Is a Transformer? (Block-by-Block Blueprint)</h2>
+        <p>
+          A modern frontier LLM is a <strong>Decoder-Only Transformer</strong>. Tokens enter as integers, get embedded into the residual stream, pass through <span class="math-inline">N</span> identical layers (each alternating <em>token-mixing</em> via Causal Self-Attention and <em>feature-processing</em> via SwiGLU MLP or Sparse MoE), and exit through the LM Head to predict the next token.
+        </p>
+
+        <!-- INTERACTIVE SIMULATOR 1: TRANSFORMER BLOCK INSPECTOR -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 1: Transformer Block Inspector</h3>
+              <div class="card-sub">Click any block in the architecture flow to inspect its exact math, tensor shapes, intuition, and hardware bottleneck.</div>
+            </div>
+            <span class="badge badge-accent">Decoder-Only Architecture</span>
+          </div>
+
+          <div class="grid-2" style="align-items:start;margin-bottom:0;">
+            <!-- Left: Clickable Flow Diagram -->
+            <div class="tf-flow" id="tf-flow-nodes">
+              <button class="tf-node active" data-block="embed">
+                <span><strong>1. Tokenization & Embedding</strong></span>
+                <span class="badge badge-muted">[B, T] → [B, T, d]</span>
+              </button>
+              <div class="tf-arrow">↓</div>
+              <div class="tf-loop-box">
+                <div class="tf-loop-label">Repeat N Layers (e.g., N = 80–120+)</div>
+                <button class="tf-node" data-block="rmsnorm">
+                  <span><strong>2. Pre-RMSNorm</strong></span>
+                  <span class="badge badge-muted">[B, T, d]</span>
+                </button>
+                <div class="tf-arrow">↓</div>
+                <button class="tf-node" data-block="rope">
+                  <span><strong>3. Q, K, V Projections + RoPE</strong></span>
+                  <span class="badge badge-muted">[B, H, T, d_k]</span>
+                </button>
+                <div class="tf-arrow">↓</div>
+                <button class="tf-node" data-block="attn">
+                  <span><strong>4. Causal Self-Attention (GQA)</strong></span>
+                  <span class="badge badge-accent">Token Mixing</span>
+                </button>
+                <div class="tf-arrow">↓</div>
+                <button class="tf-node" data-block="resid">
+                  <span><strong>5. Residual Add (+ x<sub>l</sub>)</strong></span>
+                  <span class="badge badge-emerald">Gradient Highway</span>
+                </button>
+                <div class="tf-arrow">↓</div>
+                <button class="tf-node" data-block="mlp">
+                  <span><strong>6. Pre-RMSNorm → SwiGLU MLP / MoE</strong></span>
+                  <span class="badge badge-amber">Knowledge Store</span>
+                </button>
+              </div>
+              <div class="tf-arrow">↓</div>
+              <button class="tf-node" data-block="lmhead">
+                <span><strong>7. Final RMSNorm → LM Head → Softmax</strong></span>
+                <span class="badge badge-rose">[B, T, V]</span>
+              </button>
+            </div>
+
+            <!-- Right: Dynamic Inspector Panel -->
+            <div id="tf-inspector" class="mini-card alt" style="min-height:360px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INSIDE ATTENTION & SOFTMAX + SIMULATOR 2 -->
+      <section id="sec-3" class="module">
+        <div class="sec-kicker">Section 03</div>
+        <h2>Inside Attention & Softmax (Q, K, V, √d<sub>k</sub>, Causal Mask & KV Cache)</h2>
+        <p>
+          Self-attention is the mechanism that allows every token to dynamically gather context from earlier tokens in the sequence. Its core equation is the single most famous formula in modern AI:
+        </p>
+
+        <div class="math-block" style="justify-content:center;font-size:15px;">
+          Attention(<span class="m-accent">Q</span>, <span class="m-emerald">K</span>, <span class="m-amber">V</span>) = Softmax(
+          <span class="frac"><span class="num"><span class="m-accent">Q</span><span class="m-emerald">K</span><sup>T</sup></span><span class="den"><span class="m-rose">√d<sub>k</sub></span></span></span>
+          + <span class="m-cyan">M</span> ) <span class="m-amber">V</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <div class="mini-label text-accent">Q = X W<sub>Q</sub> (Query)</div>
+            <div class="mini-title">"What am I looking for?"</div>
+            <div class="mini-body">Each token projects its residual vector into a Query—e.g., the pronoun <em>"it"</em> asks: <em>"Which earlier noun am I referring to?"</em></div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label text-emerald">K = X W<sub>K</sub> (Key)</div>
+            <div class="mini-title">"What do I contain?"</div>
+            <div class="mini-body">Every token advertises a Key—e.g., <em>"animal"</em> advertises: <em>"I am a singular animate noun."</em> High <span class="math-inline">q · k</span> means a strong match.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label text-amber">V = X W<sub>V</sub> (Value)</div>
+            <div class="mini-title">"What info do I pass?"</div>
+            <div class="mini-body">Once Softmax turns match scores into weights summing to 1.0, the output is a weighted blend of Value vectors—copying <em>"animal"</em>'s features into <em>"it"</em>.</div>
+          </div>
+        </div>
+
+        <!-- Crucial Math Deep Dives -->
+        <div class="grid-2">
+          <div class="mini-card" style="border-color:var(--rose-border);">
+            <div class="mini-label text-rose">Why Divide by √d<sub>k</sub>? (Exact Variance Math)</div>
+            <div class="mini-body">
+              Suppose each element of <span class="math-inline">q</span> and <span class="math-inline">k</span> is independent with mean <span class="math-inline">0</span> and variance <span class="math-inline">1</span>. Their dot product <span class="math-inline">Σ<sub>i=1..d<sub>k</sub></sub> q<sub>i</sub>k<sub>i</sub></span> has mean <span class="math-inline">0</span> and <strong>variance = d<sub>k</sub></strong> (standard deviation = <span class="math-inline">√d<sub>k</sub></span>). For <span class="math-inline">d<sub>k</sub> = 128</span>, dot products swing by <span class="math-inline">±11.3</span>! Without dividing by <span class="math-inline">√d<sub>k</sub></span>, Softmax saturates into near-one-hot <span class="math-inline">[0, 1, 0]</span> vectors where its derivative <span class="math-inline">p(1-p) → 0</span>, causing <strong>vanishing gradients</strong>.
+            </div>
+          </div>
+          <div class="mini-card" style="border-color:var(--accent-border);">
+            <div class="mini-label text-accent">Two Softmaxes in Every LLM</div>
+            <div class="mini-body">
+              <ul style="margin-left:16px;">
+                <li><strong>1. Attention Softmax:</strong> Runs inside <em>every head of every layer</em> across sequence positions <span class="math-inline">1 … T</span>. Its job is to blend Value vectors.</li>
+                <li style="margin-top:6px;"><strong>2. Output Softmax:</strong> Runs <em>once at the very end</em> across the entire vocabulary <span class="math-inline">V ≈ 128k</span>. Its job is to pick the next token (and is where Temperature & Top-p apply).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-card alt">
+            <div class="mini-label text-accent">Causal Mask (M)</div>
+            <div class="mini-body">Adds <span class="math-inline">-∞</span> to all future positions (<span class="math-inline">j &gt; i</span>) before Softmax. Since <span class="math-inline">exp(-∞) = 0</span>, token <span class="math-inline">i</span> can never peek at future tokens during parallel training.</div>
+          </div>
+          <div class="mini-card alt">
+            <div class="mini-label text-emerald">MHA vs. GQA</div>
+            <div class="mini-body"><strong>Multi-Head Attention</strong> runs 32–128 heads in parallel. <strong>Grouped-Query Attention (GQA)</strong> shares 1 K/V head across 4–8 Q heads, slashing KV Cache memory by 4–8× with almost zero quality loss.</div>
+          </div>
+          <div class="mini-card alt">
+            <div class="mini-label text-amber">KV Caching</div>
+            <div class="mini-body">During generation, past <span class="math-inline">K</span> and <span class="math-inline">V</span> tensors are cached in GPU HBM instead of recomputed—dropping per-token compute from <span class="math-inline">O(T²)</span> to <span class="math-inline">O(T)</span>, making decoding memory-bandwidth-bound.</div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 2: LIVE ATTENTION & SOFTMAX MATRIX EXPLORER -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 2: Live Attention & Softmax Matrix Explorer</h3>
+              <div class="card-sub">Sentence: <code>["The", "animal", "didn't", "cross", "because", "it", "was", "tired"]</code> — Click any Query row to inspect its exact math.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-accent" id="attn-entropy-badge">Row Entropy: 0.00 bits</span>
+              <span class="badge badge-emerald" id="attn-sat-badge">Healthy Gradients</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;">
+            <select id="attn-head-select" class="select-input">
+              <option value="coref">Head 1: Coreference (Pronoun → Noun)</option>
+              <option value="local">Head 2: Local Syntax (Previous Token)</option>
+              <option value="semantic">Head 3: Action / Semantic Link</option>
+            </select>
+            <label class="toggle-pill">
+              <input id="attn-causal-toggle" type="checkbox" checked />
+              <span>Causal Mask (Decoder)</span>
+            </label>
+            <label class="toggle-pill">
+              <input id="attn-scale-toggle" type="checkbox" checked />
+              <span>Scale by 1/√d<sub>k</sub></span>
+            </label>
+            <div style="display:flex;align-items:center;gap:8px;min-width:190px;flex:1;">
+              <span class="mini-label" style="margin:0;white-space:nowrap;">d<sub>k</sub> = <strong id="attn-dk-val" class="text-accent">64</strong></span>
+              <input id="attn-dk-slider" type="range" min="0" max="3" step="1" value="1" />
+            </div>
+          </div>
+
+          <!-- 8x8 Heatmap -->
+          <div class="attn-grid-wrap" style="margin-bottom:18px;">
+            <table class="attn-matrix" id="attn-heatmap"></table>
+          </div>
+
+          <!-- Step-by-Step Math Table for Selected Query Row -->
+          <div class="mini-label text-accent" id="attn-row-title" style="margin-bottom:8px;">Selected Query Token: "it" (Row 5)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Key Token (j)</th>
+                  <th>Raw Dot (q·k)</th>
+                  <th>Scaled (÷√d<sub>k</sub>)</th>
+                  <th>Mask (M)</th>
+                  <th style="width:220px;">Final Softmax Weight %</th>
+                </tr>
+              </thead>
+              <tbody id="attn-detail-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PART II: COMPUTATIONAL ML ENGINE                                    -->
+      <!-- =================================================================== -->
+      <div class="part-banner part-2">
+        <div class="part-banner-title">Part II — The Computational ML Engine</div>
+        <div class="part-banner-sub">Regression, 3-Way Parameters, 5-Step Decoding, Loss, Backprop & VRAM</div>
+      </div>
+
+      <!-- SECTION 4: REGRESSION, LOGITS & 3-WAY PARAMETER TAXONOMY -->
+      <section id="sec-4" class="module">
+        <div class="sec-kicker">Section 04</div>
+        <h2>Regression, Logits & The 3-Way Parameter Taxonomy</h2>
+        <p>
+          Classic Linear Regression (<span class="math-inline">y = Wx + b</span>) and Logistic Regression (<span class="math-inline">p = Softmax(Wx + b)</span>) never went away—the final <strong>LM Head</strong> of a Transformer is literally a giant 128,000-class Logistic Regression layer operating on top of learned Transformer features.
+        </p>
+
+        <div class="card">
+          <h3>The 3-Way Parameter Taxonomy (Never Confuse These Three)</h3>
+          <div class="table-wrap mt-3">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Examples</th>
+                  <th>When Modified?</th>
+                  <th>Computational Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="text-accent">1. Learned Parameters (Weights)</strong></td>
+                  <td class="mono">E, W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>, W<sub>O</sub>, MLP, γ</td>
+                  <td><span class="badge badge-accent">Training Only</span></td>
+                  <td>Frozen during inference. Billions of floats updated via backpropagation to store world knowledge & reasoning circuits.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-emerald">2. Inference / Decoding Params</strong></td>
+                  <td class="mono">Temp, Top-k, Top-p, Min-p, Penalties</td>
+                  <td><span class="badge badge-emerald">Per API Request</span></td>
+                  <td>Never touch weights. Mathematically reshape the final logit vector right before sampling the next token.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-amber">3. Training Hyperparameters</strong></td>
+                  <td class="mono">LR (η), Warmup, Batch, λ, Clip, LoRA r/α</td>
+                  <td><span class="badge badge-amber">Before Training</span></td>
+                  <td>Chosen by ML engineers to control optimization speed, stability, regularization, and GPU memory efficiency.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TEMPERATURE, OUTPUT SOFTMAX & 5-STEP DECODING + SIMULATOR 3 -->
+      <section id="sec-5" class="module">
+        <div class="sec-kicker">Section 05</div>
+        <h2>Temperature, Output Softmax & The 5-Step Decoding Pipeline</h2>
+        <p>
+          Every time an LLM generates a token, the inference engine runs an exact 5-step pipeline on the LM Head's raw logits <span class="math-inline">z</span>:
+          <strong>(1) Raw Logits</strong> → <strong>(2) Presence & Frequency Penalties</strong> (<span class="math-inline">z'<sub>i</sub> = z<sub>i</sub> − α<sub>pres</sub>𝟙[c<sub>i</sub>≥1] − α<sub>freq</sub>c<sub>i</sub></span>) → <strong>(3) Temperature Scaling</strong> (<span class="math-inline">z'<sub>i</sub> / T</span>) → <strong>(4) Numerically Stable Softmax</strong> (subtracting <span class="math-inline">max(z'/T)</span> via the Log-Sum-Exp trick to prevent <span class="math-inline">exp(89)=Inf</span> overflow) → <strong>(5) Truncation (Top-k, Top-p, Min-p) & Renormalization</strong>.
+        </p>
+
+        <div class="grid-3">
+          <div class="mini-card alt">
+            <div class="mini-label text-accent">T &lt; 1 (Sharpening)</div>
+            <div class="mini-body">Dividing by <span class="math-inline">0.25</span> multiplies logit gaps by 4× before <span class="math-inline">exp()</span>. The #1 token crushes runners-up.</div>
+          </div>
+          <div class="mini-card alt">
+            <div class="mini-label text-emerald">T = 0 (Greedy) & Rank Invariance</div>
+            <div class="mini-body"><span class="math-inline">T=0</span> skips division and picks <span class="math-inline">argmax(z')</span>. Any <span class="math-inline">T&gt;0</span> <strong>never changes rank order</strong>—only probability gaps.</div>
+          </div>
+          <div class="mini-card alt">
+            <div class="mini-label text-amber">T &gt; 1 (Flattening)</div>
+            <div class="mini-body">Compresses logit gaps toward <span class="math-inline">0</span>, pushing probabilities toward uniform for higher creativity/entropy.</div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 3: 5-STEP DECODING PIPELINE -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 3: 5-Step Decoding Pipeline</h3>
+              <div class="card-sub">Prompt: <em>"The system is very fast, very reliable, and very ___"</em> (Prior counts: <code>"very"×3</code>, <code>"fast"×1</code>, <code>"reliable"×1</code>)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-accent" id="sm-entropy-badge">Entropy: 0.00 bits</span>
+              <span class="badge badge-emerald" id="sm-active-badge">Active: 0 / 8</span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Temperature (T)</span><span id="sm-temp-val" class="mono text-accent" style="font-weight:700;">1.00</span></div>
+              <input id="sm-temp" type="range" min="0.0" max="2.0" step="0.05" value="1.0" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Top-k</span><span id="sm-topk-val" class="mono text-emerald" style="font-weight:700;">8</span></div>
+              <input id="sm-topk" type="range" min="1" max="8" step="1" value="8" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Top-p (Nucleus)</span><span id="sm-topp-val" class="mono text-emerald" style="font-weight:700;">0.95</span></div>
+              <input id="sm-topp" type="range" min="0.1" max="1.0" step="0.05" value="0.95" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Min-p</span><span id="sm-minp-val" class="mono text-rose" style="font-weight:700;">0.05</span></div>
+              <input id="sm-minp" type="range" min="0.0" max="0.5" step="0.01" value="0.05" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Frequency Penalty</span><span id="sm-freq-val" class="mono text-amber" style="font-weight:700;">0.00</span></div>
+              <input id="sm-freq" type="range" min="0.0" max="2.0" step="0.1" value="0.0" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Presence Penalty</span><span id="sm-pres-val" class="mono text-amber" style="font-weight:700;">0.00</span></div>
+              <input id="sm-pres" type="range" min="0.0" max="2.0" step="0.1" value="0.0" class="mt-2" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token (Count)</th>
+                  <th>Raw z</th>
+                  <th>Penalized z'</th>
+                  <th>Scaled z'/T</th>
+                  <th style="width:200px;">Final Sampling %</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="softmax-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: LOSS FUNCTIONS, BACKPROP & COMPUTE GRAPH + SIMULATOR 4 -->
+      <section id="sec-6" class="module">
+        <div class="sec-kicker">Section 06</div>
+        <h2>Loss Functions, Backpropagation & The Compute Graph</h2>
+        <p>
+          Training turns prediction error into a single scalar loss: <strong>MSE</strong> <span class="math-inline">(y − ŷ)²</span> for regression, <strong>Cross-Entropy</strong> <span class="math-inline">-ln(p<sub>target</sub>)</span> for LLMs (where <strong>Perplexity</strong> = <span class="math-inline">e<sup>Loss</sup></span>), and <strong>KL Divergence</strong> <span class="math-inline">Σ P ln(P/Q)</span> for distillation and RL policy anchoring. Each step executes a 4-stage compute graph: <strong>Forward Pass</strong> (cache activations) → <strong>Loss Scalar</strong> → <strong>Backward Pass</strong> (chain rule autograd, ~2× forward FLOPs) → <strong>Optimizer Step</strong>.
+        </p>
+
+        <!-- INTERACTIVE SIMULATOR 4: LOSS, PERPLEXITY & GRADIENT EXPLORER -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 4: Loss, Perplexity & Gradient Magnitude Explorer</h3>
+              <div class="card-sub">Slide predicted probability <code>P(target)</code> to see why Cross-Entropy delivers huge corrective gradients when confidently wrong.</div>
+            </div>
+            <div class="seg-group">
+              <button id="loss-ce-btn" class="seg-btn active">Cross-Entropy (-ln p)</button>
+              <button id="loss-mse-btn" class="seg-btn">MSE (1 - p)²</button>
+            </div>
+          </div>
+
+          <div class="flex-between" style="margin-bottom:6px;">
+            <span class="mini-label" style="margin:0;">Predicted Probability P(target)</span>
+            <span id="loss-p-val" class="mono text-accent" style="font-weight:800;font-size:15px;">0.25</span>
+          </div>
+          <input id="loss-p-slider" type="range" min="0.01" max="0.99" step="0.01" value="0.25" />
+
+          <div class="grid-2 mt-4" style="align-items:center;margin-bottom:0;">
+            <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <svg viewBox="0 0 420 205" style="width:100%;height:auto;display:block;">
+                <line x1="40" y1="20" x2="40" y2="178" stroke="var(--border-strong)" />
+                <line x1="40" y1="178" x2="400" y2="178" stroke="var(--border-strong)" />
+                <text x="34" y="24" text-anchor="end" fill="var(--text-muted)" font-size="10" font-family="monospace">5.0</text>
+                <text x="34" y="100" text-anchor="end" fill="var(--text-muted)" font-size="10" font-family="monospace">2.5</text>
+                <text x="34" y="181" text-anchor="end" fill="var(--text-muted)" font-size="10" font-family="monospace">0.0</text>
+                <text x="45" y="194" fill="var(--text-muted)" font-size="10" font-family="monospace">p=0.01</text>
+                <text x="220" y="194" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="monospace">p=0.50</text>
+                <text x="395" y="194" text-anchor="end" fill="var(--text-muted)" font-size="10" font-family="monospace">p=0.99</text>
+                <path id="loss-curve-path" fill="none" stroke="var(--accent)" stroke-width="3" />
+                <line id="loss-cursor-x" x1="130" y1="20" x2="130" y2="178" stroke="var(--rose)" stroke-dasharray="4" stroke-width="1.5" />
+                <circle id="loss-dot" cx="130" cy="135" r="6" fill="var(--rose)" stroke="#fff" stroke-width="2" />
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="mini-card alt flex-between"><span class="mini-label" style="margin:0;">Scalar Loss</span><span id="loss-val" class="mono text-strong" style="font-size:18px;font-weight:800;">1.386</span></div>
+              <div class="mini-card alt flex-between"><span class="mini-label" style="margin:0;">Perplexity (e<sup>Loss</sup>)</span><span id="loss-ppl" class="mono text-accent" style="font-size:18px;font-weight:800;">4.00</span></div>
+              <div class="mini-card alt flex-between"><span class="mini-label" style="margin:0;">Gradient |∂L/∂p|</span><span id="loss-grad" class="mono text-rose" style="font-size:18px;font-weight:800;">4.00</span></div>
+              <div id="loss-note" class="mini-body" style="font-size:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: OPTIMIZERS, TRAINING HYPERPARAMETERS & VRAM + SIMULATOR 5 -->
+      <section id="sec-7" class="module">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Optimizers, Training Hyperparameters & VRAM Economics</h2>
+        <p>
+          <strong>AdamW</strong> maintains FP32 1st-moment (<span class="math-inline">m<sub>t</sub></span>) and 2nd-moment (<span class="math-inline">v<sub>t</sub></span>) estimates plus decoupled weight decay (<span class="math-inline">λ</span>) for every parameter. Mixed precision (<strong>BF16</strong> for range stability, <strong>FP8</strong> for 2× H100/B200 Tensor Core throughput, <strong>INT4</strong> for inference) balances speed against numerical precision.
+        </p>
+
+        <div class="card">
+          <h3>Training Hyperparameter Reference</h3>
+          <div class="table-wrap mt-3">
+            <table>
+              <thead><tr><th>Hyperparameter</th><th>Role</th><th>Typical Range</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Learning Rate (η)</strong></td><td>Step size multiplying AdamW updates.</td><td class="mono">1e-4 – 4e-4 (Pre-train)</td></tr>
+                <tr><td><strong>Warmup + Cosine Decay</strong></td><td>Linearly ramps η while AdamW variance stabilizes, then decays smoothly.</td><td class="mono">2–10% Warmup → 0.1η</td></tr>
+                <tr><td><strong>Global Batch Size</strong></td><td>Micro-batch × Grad Accum × Data-Parallel GPUs; reduces gradient noise.</td><td class="mono">4M – 16M tokens/step</td></tr>
+                <tr><td><strong>Weight Decay (λ) & Grad Clip</strong></td><td>Decoupled L2 shrinkage + caps global gradient L2 norm to stop loss spikes.</td><td class="mono">λ=0.1 • clip=1.0</td></tr>
+                <tr><td><strong>Dropout & LoRA (r, α)</strong></td><td>Dropout=0.0 in 1-epoch pre-training; LoRA freezes base W and trains ΔW=(α/r)BA.</td><td class="mono">r=8–64 • α=2r</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 5A: LR & LOSS DYNAMICS -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 5A: Learning Rate & Loss Dynamics Visualizer</h3>
+              <div class="card-sub">Adjust Peak LR and Warmup % to trigger Ideal Convergence, Stagnation, or a Loss Spike.</div>
+            </div>
+            <span class="badge badge-emerald" id="lr-status-badge">OPTIMAL CONVERGENCE</span>
+          </div>
+          <div class="grid-2">
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Peak Learning Rate (η)</span><span id="lr-val" class="mono text-accent" style="font-weight:700;">3.0e-4</span></div>
+              <input id="lr-slider" type="range" min="1" max="100" step="1" value="48" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Warmup Steps (%)</span><span id="lr-warmup-val" class="mono text-emerald" style="font-weight:700;">8%</span></div>
+              <input id="lr-warmup-slider" type="range" min="0" max="30" step="1" value="8" class="mt-2" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div class="mini-label">LR Schedule (Warmup + Cosine)</div>
+              <svg viewBox="0 0 380 140" style="width:100%;height:auto;display:block;">
+                <line x1="30" y1="15" x2="30" y2="120" stroke="var(--border-strong)" />
+                <line x1="30" y1="120" x2="365" y2="120" stroke="var(--border-strong)" />
+                <path id="lr-sched-path" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div class="mini-label">Resulting Training Loss</div>
+              <svg viewBox="0 0 380 140" style="width:100%;height:auto;display:block;">
+                <line x1="30" y1="15" x2="30" y2="120" stroke="var(--border-strong)" />
+                <line x1="30" y1="120" x2="365" y2="120" stroke="var(--border-strong)" />
+                <path id="lr-loss-path" fill="none" stroke="var(--emerald)" stroke-width="2.5" />
+              </svg>
+            </div>
+          </div>
+          <div id="lr-note" class="mini-body mt-3" style="font-size:12.5px;"></div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 5B: TRAINING VRAM CALCULATOR -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 5B: Training VRAM Calculator (1B – 405B)</h3>
+              <div class="card-sub">Inspect exact GPU memory required for Weights, Gradients, AdamW States, and Activations.</div>
+            </div>
+            <span class="badge badge-rose" id="vram-ratio-badge">Training vs Inference: 8.0x</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="mini-card alt">
+              <div class="flex-between"><span class="mini-label" style="margin:0;">Model Size</span><span id="vram-size-val" class="mono text-accent" style="font-weight:800;">70B Params</span></div>
+              <input id="vram-size-slider" type="range" min="1" max="405" step="1" value="70" class="mt-2" />
+            </div>
+            <div class="mini-card alt">
+              <div class="mini-label">Training Precision</div>
+              <div class="seg-group mt-2" id="vram-prec-btns">
+                <button data-prec="fp32" class="seg-btn">FP32</button>
+                <button data-prec="bf16" class="seg-btn active">BF16 Mixed</button>
+                <button data-prec="fp8" class="seg-btn">FP8 Mixed</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stacked-bar">
+            <div id="vram-bar-w" class="stacked-seg" style="background:var(--accent);"></div>
+            <div id="vram-bar-g" class="stacked-seg" style="background:var(--emerald);"></div>
+            <div id="vram-bar-o" class="stacked-seg" style="background:var(--amber);"></div>
+            <div id="vram-bar-a" class="stacked-seg" style="background:var(--rose);"></div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:0;">
+            <div class="mini-card alt"><div class="mini-label text-accent">Weights</div><div id="vram-w-gb" class="mono text-strong" style="font-size:18px;font-weight:800;">140 GB</div></div>
+            <div class="mini-card alt"><div class="mini-label text-emerald">Gradients</div><div id="vram-g-gb" class="mono text-strong" style="font-size:18px;font-weight:800;">140 GB</div></div>
+            <div class="mini-card alt"><div class="mini-label text-amber">AdamW States</div><div id="vram-o-gb" class="mono text-strong" style="font-size:18px;font-weight:800;">840 GB</div></div>
+            <div class="mini-card alt"><div class="mini-label text-rose">Activations (Est.)</div><div id="vram-a-gb" class="mono text-strong" style="font-size:18px;font-weight:800;">210 GB</div></div>
+          </div>
+          <div class="flex-between mt-3" style="padding:10px 14px;background:var(--surface-alt);border-radius:10px;border:1px solid var(--accent-border);">
+            <span class="mini-label" style="margin:0;">Total Estimated Training VRAM</span>
+            <span id="vram-tot-gb" class="mono text-accent" style="font-size:16px;font-weight:800;">1,330 GB (~17× H100 80GB)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PART III: FRONTIER LLM TRAINING & SCALING                           -->
+      <!-- =================================================================== -->
+      <div class="part-banner part-3">
+        <div class="part-banner-title">Part III — Frontier LLM Training & Scaling</div>
+        <div class="part-banner-sub">4-Stage Pipeline, Thinking Budgets, $100M+ Economics, MoE, Fast-Distill & Rubric RL</div>
+      </div>
+
+      <!-- SECTION 8: 4-STAGE PIPELINE, THINKING BUDGETS & LONG-HORIZON RL + SIMULATOR 6 -->
+      <section id="sec-8" class="module">
+        <div class="sec-kicker">Section 08</div>
+        <h2>The 4-Stage Frontier Pipeline, Thinking Budgets & Long-Horizon RL</h2>
+        <p>
+          Frontier families share one massive pre-trained base model, then branch through Mid-Training, Post-Training RL (where models learn to allocate <strong>Test-Time Compute</strong> and recover from errors over 50–200+ turns), and Distillation/Adaptation.
+        </p>
+
+        <!-- 4-Stage Pipeline Explorer -->
+        <div class="card">
+          <div class="card-header">
+            <h3>4-Stage Pipeline Explorer</h3>
+            <span class="card-sub">Click any stage to inspect compute share, cost & data mix</span>
+          </div>
+          <div class="grid-4" id="pipeline-buttons" style="margin-bottom:14px;">
+            <button data-stage="0" class="stage-btn active"><div class="mini-label text-accent" style="margin-bottom:2px;">Stage 01</div><div class="mini-title" style="margin:0;">Pre-Training</div></button>
+            <button data-stage="1" class="stage-btn"><div class="mini-label" style="margin-bottom:2px;">Stage 02</div><div class="mini-title" style="margin:0;">Mid-Training</div></button>
+            <button data-stage="2" class="stage-btn"><div class="mini-label" style="margin-bottom:2px;">Stage 03</div><div class="mini-title" style="margin:0;">Post-Train RL</div></button>
+            <button data-stage="3" class="stage-btn"><div class="mini-label" style="margin-bottom:2px;">Stage 04</div><div class="mini-title" style="margin:0;">Adaptation</div></button>
+          </div>
+          <div id="pipeline-detail" class="grid-3" style="margin-bottom:0;"></div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 6A: THINKING BUDGET VS ACCURACY -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 6A: Test-Time Compute (Thinking Budget vs. Accuracy)</h3>
+              <div class="card-sub">Drag the slider to allocate more thinking tokens and watch logarithmic scaling on hard tasks.</div>
+            </div>
+            <span class="badge badge-accent" id="budget-label">4,096 tok</span>
+          </div>
+          <input id="budget-slider" type="range" min="0" max="100" value="45" />
+          <div class="grid-2 mt-4" style="align-items:center;margin-bottom:0;">
+            <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <svg viewBox="0 0 460 190" style="width:100%;height:auto;display:block;">
+                <line x1="40" y1="20" x2="440" y2="20" stroke="var(--border)" stroke-dasharray="4" />
+                <line x1="40" y1="100" x2="440" y2="100" stroke="var(--border)" stroke-dasharray="4" />
+                <line x1="40" y1="175" x2="440" y2="175" stroke="var(--border-strong)" />
+                <path d="M 40 48 Q 140 24, 440 20" fill="none" stroke="var(--emerald)" stroke-width="2.5" />
+                <path d="M 40 130 Q 190 65, 440 34" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+                <path d="M 40 165 Q 220 125, 440 54" fill="none" stroke="var(--amber)" stroke-width="2.5" />
+                <line id="budget-cursor" x1="220" y1="15" x2="220" y2="175" stroke="var(--accent)" stroke-dasharray="3" stroke-width="1.5" />
+                <circle id="dot-easy" cx="220" cy="30" r="5" fill="var(--emerald)" stroke="#fff" stroke-width="1.5" />
+                <circle id="dot-hard" cx="220" cy="75" r="5" fill="var(--accent)" stroke="#fff" stroke-width="1.5" />
+                <circle id="dot-frontier" cx="220" cy="120" r="5" fill="var(--amber)" stroke="#fff" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="mini-card alt flex-between"><span class="text-emerald" style="font-weight:600;font-size:13px;">Routine Coding</span><span id="acc-easy" class="mono text-emerald" style="font-weight:800;">94%</span></div>
+              <div class="mini-card alt flex-between"><span class="text-accent" style="font-weight:600;font-size:13px;">Multi-File SWE</span><span id="acc-hard" class="mono text-accent" style="font-weight:800;">68%</span></div>
+              <div class="mini-card alt flex-between"><span class="text-amber" style="font-weight:600;font-size:13px;">Olympiad / Proofs</span><span id="acc-frontier" class="mono text-amber" style="font-weight:800;">41%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 6B: LONG-HORIZON AGENT TRAJECTORY -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 6B: Long-Horizon Agent Trajectory (RL vs. SFT)</h3>
+              <div class="card-sub">Compare how an RL-trained agent recovers from a failing test vs. an SFT-only model cascading into failure.</div>
+            </div>
+            <div class="seg-group">
+              <button id="traj-rl-btn" class="seg-btn active">RL Agent (Recovers)</button>
+              <button id="traj-sft-btn" class="seg-btn">SFT Only (Fails)</button>
+            </div>
+          </div>
+          <div id="trajectory-steps" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: $100M+ ECONOMICS, UPGRADES, MoE, FAST-DISTILL & RUBRIC RL + SIMULATORS 7 & 8 -->
+      <section id="sec-9" class="module">
+        <div class="sec-kicker">Section 09</div>
+        <h2>$100M+ Economics, Release Upgrades, MoE, Fast-Distill & Rubric RL</h2>
+        <p>
+          Headline pre-training costs ($100M+) reflect only the final successful run; total R&D is ~3.5× higher. Labs maximize ROI by reusing base weights for Point Upgrades (Opus 5 → 5.5), using <strong>Sparse MoE</strong> to cut active FLOPs, applying <strong>Fast-Distill</strong> to create rapid siblings (Carbon → Hydrogen), and grading with <strong>Rubric-Backed RL</strong> to stop reward hacking.
+        </p>
+
+        <!-- $100M+ Cost Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Frontier Training Cost Trajectory (2020 – 2028)</h3>
+              <div class="card-sub">Toggle Final Run Compute Only vs. Total Program R&D Cost (~3.5×).</div>
+            </div>
+            <div class="seg-group">
+              <button id="cost-final-btn" class="seg-btn active">Final Run Compute</button>
+              <button id="cost-total-btn" class="seg-btn">Total R&D (~3.5×)</button>
+            </div>
+          </div>
+          <div id="cost-chart" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+
+        <!-- Upgrade Matrix -->
+        <div class="card">
+          <h3>Full Generation vs. Point Upgrade vs. Sibling Tier</h3>
+          <div class="table-wrap mt-3">
+            <table>
+              <thead>
+                <tr><th>Component</th><th>Full Gen (Gemini 3→4)</th><th>Point Upgrade (Opus 5→5.5)</th><th>Sibling (Carbon→Neon→Hydrogen)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Base Weights</strong></td><td><span class="badge badge-rose">From Scratch</span></td><td><span class="badge badge-emerald">Reused / Mid-Trained</span></td><td><span class="badge badge-emerald">Inherited / Distilled</span></td></tr>
+                <tr><td><strong>Primary Upgrade</strong></td><td>New MoE arch & hardware</td><td>Harder RL prompts & rubrics</td><td>Speed, latency & price</td></tr>
+                <tr><td><strong>Cost & Timeline</strong></td><td class="mono text-rose">$100M+ • 6–12 mo</td><td class="mono text-amber">$10M–$35M • 2–4 mo</td><td class="mono text-emerald">$2M–$15M • 3–8 wks</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 7: MoE TOKEN ROUTER -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 7: MoE Token Router (Top-2 of 8 Experts)</h3>
+              <div class="card-sub">Click a token to watch the Router activate only 2 of 8 experts—saving 75% of MLP FLOPs.</div>
+            </div>
+            <span class="badge badge-emerald">Active: 25% of Params</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" id="moe-tokens">
+            <button data-token="def" class="chip-btn active">"def"</button>
+            <button data-token="biopsy" class="chip-btn">"biopsy"</button>
+            <button data-token="integral" class="chip-btn">"∫"</button>
+            <button data-token="bonjour" class="chip-btn">"Bonjour"</button>
+            <button data-token="select" class="chip-btn">"SELECT"</button>
+          </div>
+          <div id="moe-experts-grid" class="grid-4"></div>
+        </div>
+
+        <!-- Teacher vs Fast-Distilled Student -->
+        <div class="grid-2">
+          <div class="mini-card" style="border-color:var(--amber-border);background:var(--amber-soft);">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="mini-label text-amber" style="margin:0;">Teacher (Carbon)</span>
+              <span class="badge badge-amber">1,420 thinking tok • 14.2s</span>
+            </div>
+            <div class="mono" style="font-size:11.8px;line-height:1.55;">
+              &lt;think&gt; Could a mutex work? Wait, JS yields across await. Tracing concurrent get(key) calls... Call A misses, calls fetch(). Call B misses, duplicate fetch()! Better: store the in-flight Promise in a Map and delete in finally() on rejection. &lt;/think&gt;
+            </div>
+          </div>
+          <div class="mini-card" style="border-color:var(--emerald-border);background:var(--emerald-soft);">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="mini-label text-emerald" style="margin:0;">Fast-Distilled Student (Hydrogen)</span>
+              <span class="badge badge-emerald">95 thinking tok • 0.6s</span>
+            </div>
+            <div class="mono" style="font-size:11.8px;line-height:1.55;">
+              &lt;think&gt; Concurrent cache misses cause duplicate fetches. Fix: cache in-flight Promise in Map&lt;key, Promise&gt;; delete in finally() to prevent poisoned cache. &lt;/think&gt;
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 8: RUBRIC-BACKED RL GRADER -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive Simulator 8: Binary Unit-Test RL vs. Rubric-Backed RL</h3>
+              <div class="card-sub">Toggle candidate outputs to see how multi-dimension rubrics catch reward hacking.</div>
+            </div>
+            <div class="seg-group" id="rubric-tabs">
+              <button data-cand="hacker" class="seg-btn rubric-btn active">1. Reward Hacker</button>
+              <button data-cand="rambler" class="seg-btn rubric-btn">2. Verbose Rambler</button>
+              <button data-cand="engineer" class="seg-btn rubric-btn">3. Disciplined Engineer</button>
+            </div>
+          </div>
+          <div id="rubric-display"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: SEARCHABLE MASTER GLOSSARY (46 TERMS) -->
+      <section id="sec-10" class="module">
+        <div class="sec-kicker">Section 10</div>
+        <h2>Searchable Master Glossary (46 Terms)</h2>
+        <input id="glossary-search" type="text" class="search-input" placeholder="Search 46 terms (e.g., RoPE, Attention, KV Cache, GQA, Softmax, Temperature, Min-p, AdamW, MoE, Rubric RL)..." />
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" id="glossary-cats">
+          <button data-cat="All" class="chip-btn active">All (46)</button>
+          <button data-cat="Transformer Math" class="chip-btn">Transformer Math</button>
+          <button data-cat="Computational ML" class="chip-btn">Computational ML</button>
+          <button data-cat="Frontier Training" class="chip-btn">Frontier Training</button>
+        </div>
+        <div id="glossary-grid" class="grid-2"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SELF-CONTAINED VANILLA JS ENGINE (ZERO EXTERNAL DEPENDENCIES)           -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      // 1. THEME TOGGLE (Default Dark)
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('frontier_tf_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+      else htmlEl.classList.add('dark');
+
+      function syncThemeIcons() {
+        const isDark = htmlEl.classList.contains('dark');
+        document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+      }
+      syncThemeIcons();
+      function toggleTheme() {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('frontier_tf_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        syncThemeIcons();
+      }
+      document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+      // 2. MOBILE SIDEBAR & SCROLL PROGRESS
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      function closeDrawer() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+      backdrop.addEventListener('click', closeDrawer);
+      document.querySelectorAll('#sidebar-nav a').forEach(a => a.addEventListener('click', closeDrawer));
+
+      const sections = Array.from(document.querySelectorAll('section.module'));
+      const navLinks = Array.from(document.querySelectorAll('#sidebar-nav a'));
+      function onScroll() {
+        const st = window.scrollY;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = dh > 0 ? Math.min(100, Math.max(0, Math.round((st / dh) * 100))) : 0;
+        document.getElementById('top-progress').style.width = pct + '%';
+        document.getElementById('sidebar-progress').style.width = pct + '%';
+        document.getElementById('progress-pct').textContent = pct + '%';
+        let activeId = sections[0].id;
+        for (const s of sections) { if (s.getBoundingClientRect().top <= 150) activeId = s.id; }
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + activeId));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 3. SIMULATOR 1: TRANSFORMER BLOCK INSPECTOR
+      const tfBlocks = {
+        embed: {
+          title: '1. Tokenization & Embedding Lookup',
+          formula: 'x<sub>0</sub> = E[token_id] ∈ ℝ<sup>d<sub>model</sub></sup>',
+          shapes: '[B, T] (int) → [B, T, d<sub>model</sub>] (float)',
+          what: 'Converts discrete subword integers into dense continuous vectors by indexing rows of the learned Embedding Matrix E. Semantically similar words start out near each other in vector space.',
+          profile: 'Memory-lookup (lightweight gather from HBM; negligible FLOPs).'
+        },
+        rmsnorm: {
+          title: '2. Pre-RMSNorm (Root Mean Square Norm)',
+          formula: 'RMSNorm(x) = (x / √(mean(x²) + ε)) ⊙ γ',
+          shapes: '[B, T, d<sub>model</sub>] → [B, T, d<sub>model</sub>]',
+          what: 'Rescales each token vector so its root-mean-square magnitude is ~1 before entering Attention or MLP, preventing activation explosion across 100+ layers.',
+          profile: 'Memory-bandwidth-bound elementwise reduction (fused into Triton/CUDA kernels).'
+        },
+        rope: {
+          title: '3. Q, K, V Projections + RoPE',
+          formula: 'Q = R<sub>m</sub>(XW<sub>Q</sub>),  K = R<sub>n</sub>(XW<sub>K</sub>),  V = XW<sub>V</sub>',
+          shapes: '[B, T, d<sub>model</sub>] → [B, H, T, d<sub>k</sub>]',
+          what: 'Projects each token into Query, Key, and Value subspaces, then rotates 2D pairs of Q and K by position angle mθ so dot products encode relative distance (m − n).',
+          profile: 'Compute-bound GEMM (projections) + elementwise sin/cos rotation.'
+        },
+        attn: {
+          title: '4. Multi-Head Causal Self-Attention (GQA)',
+          formula: 'Attn(Q,K,V) = Softmax((QK<sup>T</sup>)/√d<sub>k</sub> + M) · V',
+          shapes: '[B, H, T, d<sub>k</sub>] → [B, T, d<sub>model</sub>]',
+          what: 'The ONLY layer where tokens communicate with each other. Each token blends Value vectors from earlier tokens based on Query-Key dot-product similarity.',
+          profile: 'Compute-bound during Prefill (FlashAttention); Memory-bandwidth-bound during Decoding (reading KV Cache).'
+        },
+        resid: {
+          title: '5. Residual Connection (+ x_l)',
+          formula: 'x<sub>l+1</sub> = x<sub>l</sub> + Sublayer(RMSNorm(x<sub>l</sub>))',
+          shapes: '[B, T, d<sub>model</sub>] → [B, T, d<sub>model</sub>]',
+          what: 'Adds the sublayer output onto the running residual stream. Acts as a direct gradient highway during backpropagation so early layers still learn cleanly.',
+          profile: 'Memory-bandwidth-bound elementwise vector addition.'
+        },
+        mlp: {
+          title: '6. SwiGLU MLP / Sparse MoE',
+          formula: 'MLP(x) = (SiLU(xW<sub>gate</sub>) ⊙ xW<sub>up</sub>) W<sub>down</sub>',
+          shapes: '[B, T, d<sub>model</sub>] → [B, T, d<sub>ff</sub>] → [B, T, d<sub>model</sub>]',
+          what: 'Processes each token independently in a higher-dimensional space (d_ff ≈ 2.7–4× d_model). Acts as the model’s key-value factual memory bank. In MoE, only Top-K experts run.',
+          profile: 'Heavily Compute-bound GEMM (~2/3 of total Transformer parameters & FLOPs).'
+        },
+        lmhead: {
+          title: '7. Final RMSNorm → LM Head → Output Softmax',
+          formula: 'P(next) = Softmax(RMSNorm(x<sub>N</sub>) W<sub>unembed</sub> / T)',
+          shapes: '[B, T, d<sub>model</sub>] → [B, T, V] (V ≈ 128k)',
+          what: 'Projects the final hidden state into raw logits across the entire vocabulary, then applies Temperature, Penalties, Softmax, and Top-p/Min-p to sample the next token.',
+          profile: 'Large Compute-bound GEMM over vocabulary size V + Softmax reduction.'
+        }
+      };
+
+      function renderTfInspector(key) {
+        const b = tfBlocks[key];
+        document.getElementById('tf-inspector').innerHTML = `
+          <div class="mini-label text-accent">Selected Component</div>
+          <div class="mini-title" style="font-size:17px;margin-bottom:10px;">${b.title}</div>
+          <div class="mini-label">1. Exact Mathematical Formula</div>
+          <div class="math-block" style="margin:6px 0 12px;padding:10px 12px;font-size:12.5px;">${b.formula}</div>
+          <div class="mini-label">2. Input → Output Tensor Shapes</div>
+          <div class="mono text-emerald" style="font-size:12.5px;font-weight:700;margin-bottom:12px;">${b.shapes}</div>
+          <div class="mini-label">3. What It Actually Computes</div>
+          <div class="mini-body" style="margin-bottom:12px;">${b.what}</div>
+          <div class="mini-label">4. Computational Profile</div>
+          <div class="mini-body text-strong">${b.profile}</div>
+        `;
+        document.querySelectorAll('#tf-flow-nodes .tf-node').forEach(n => n.classList.toggle('active', n.dataset.block === key));
+      }
+      document.querySelectorAll('#tf-flow-nodes .tf-node').forEach(n => n.addEventListener('click', () => renderTfInspector(n.dataset.block)));
+      renderTfInspector('embed');
+
+      // 4. SIMULATOR 2: LIVE ATTENTION & SOFTMAX MATRIX EXPLORER
+      const attnTokens = ['The', 'animal', "didn't", 'cross', 'because', 'it', 'was', 'tired'];
+      const dkOptions = [16, 64, 128, 256];
+      let selectedQueryRow = 5; // "it"
+
+      // Base normalized dot products (mean ~0, std ~1) scaled by sqrt(d_k) internally to show true variance growth
+      const headBaseScores = {
+        coref: [
+          [1.6, 0.2, 0.1, 0.0, -0.2, 0.1, 0.0, 0.0],
+          [0.9, 1.8, 0.1, 0.3, -0.1, 0.6, 0.1, 0.2],
+          [0.1, 0.8, 1.5, 0.6, 0.1, 0.2, 0.2, 0.1],
+          [0.1, 1.1, 0.9, 1.6, 0.2, 0.3, 0.1, 0.2],
+          [0.0, 0.3, 0.4, 0.9, 1.4, 0.2, 0.1, 0.3],
+          [0.2, 2.3, 0.1, 0.3, 0.2, 0.8, 0.2, 0.4], // "it" -> strongly attends to "animal"
+          [0.1, 0.8, 0.2, 0.2, 0.1, 1.7, 1.2, 0.5],
+          [0.1, 1.9, 0.1, 0.4, 0.3, 1.6, 0.6, 1.1]  // "tired" -> "animal" & "it"
+        ],
+        local: [
+          [2.0, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          [1.9, 0.8, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0],
+          [0.2, 1.9, 0.7, 0.2, 0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.3, 2.0, 0.7, 0.2, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.2, 2.0, 0.7, 0.2, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.3, 2.1, 0.6, 0.2, 0.0],
+          [0.0, 0.0, 0.0, 0.0, 0.2, 2.1, 0.6, 0.2],
+          [0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 2.1, 0.6]
+        ],
+        semantic: [
+          [1.5, 0.8, 0.1, 0.2, 0.0, 0.1, 0.0, 0.1],
+          [0.6, 1.7, 0.2, 0.9, 0.1, 0.4, 0.1, 0.8],
+          [0.1, 0.5, 1.4, 1.8, 0.3, 0.1, 0.2, 0.4],
+          [0.1, 1.4, 1.2, 1.5, 0.6, 0.2, 0.1, 0.9],
+          [0.0, 0.4, 0.8, 1.6, 1.1, 0.4, 0.3, 1.2],
+          [0.1, 1.5, 0.3, 1.1, 0.9, 0.7, 0.5, 1.4],
+          [0.1, 0.6, 0.4, 0.7, 0.6, 1.1, 1.0, 1.7],
+          [0.1, 1.2, 0.5, 1.9, 1.4, 0.9, 0.8, 1.0]
+        ]
+      };
+
+      function renderAttentionExplorer() {
+        const headKey = document.getElementById('attn-head-select').value;
+        const causal = document.getElementById('attn-causal-toggle').checked;
+        const useScale = document.getElementById('attn-scale-toggle').checked;
+        const dk = dkOptions[parseInt(document.getElementById('attn-dk-slider').value, 10)];
+        document.getElementById('attn-dk-val').textContent = dk;
+
+        const sqrtDk = Math.sqrt(dk);
+        const baseMat = headBaseScores[headKey];
+
+        // Compute full 8x8 softmax matrix
+        const probsMat = [];
+        const rawMat = [];
+        const scaledMat = [];
+
+        for (let i = 0; i < 8; i++) {
+          const rawRow = baseMat[i].map(v => v * sqrtDk);
+          const scaledRow = rawRow.map(v => useScale ? v / sqrtDk : v);
+          const maskedRow = scaledRow.map((v, j) => (causal && j > i) ? -Infinity : v);
+          const maxV = Math.max(...maskedRow.filter(x => x !== -Infinity));
+          const exps = maskedRow.map(v => v === -Infinity ? 0 : Math.exp(v - maxV));
+          const sumE = exps.reduce((a, b) => a + b, 0);
+          const probs = exps.map(e => sumE > 0 ? e / sumE : 0);
+          rawMat.push(rawRow);
+          scaledMat.push(scaledRow);
+          probsMat.push(probs);
+        }
+
+        // Render 8x8 Heatmap
+        const tbl = document.getElementById('attn-heatmap');
+        let html = '<thead><tr><th>Q \\ K</th>' + attnTokens.map(t => `<th>${t}</th>`).join('') + '</tr></thead><tbody>';
+        for (let i = 0; i < 8; i++) {
+          html += `<tr><td class="row-label ${i === selectedQueryRow ? 'selected' : ''}" data-row="${i}">${i}: ${attnTokens[i]}</td>`;
+          for (let j = 0; j < 8; j++) {
+            const isMasked = causal && j > i;
+            const p = probsMat[i][j];
+            const pct = Math.round(p * 100);
+            const alpha = Math.min(0.92, Math.max(0.06, p * 1.15));
+            const bg = `rgba(129, 140, 248, ${alpha.toFixed(2)})`;
+            const fg = p > 0.42 ? '#ffffff' : 'var(--text-strong)';
+            html += `<td class="attn-cell ${isMasked ? 'masked' : ''}" data-row="${i}" style="background:${bg};color:${fg};">${isMasked ? '-∞' : pct + '%'}</td>`;
+          }
+          html += '</tr>';
+        }
+        html += '</tbody>';
+        tbl.innerHTML = html;
+
+        tbl.querySelectorAll('[data-row]').forEach(el => {
+          el.addEventListener('click', () => {
+            selectedQueryRow = parseInt(el.dataset.row, 10);
+            renderAttentionExplorer();
+          });
+        });
+
+        // Render Step-by-Step Math Table for Selected Query Row
+        const r = selectedQueryRow;
+        document.getElementById('attn-row-title').textContent = `Selected Query Token: "${attnTokens[r]}" (Row ${r})`;
+        const pRow = probsMat[r];
+        const entropy = -pRow.reduce((a, p) => a + (p > 1e-9 ? p * Math.log2(p) : 0), 0);
+        const maxP = Math.max(...pRow);
+        document.getElementById('attn-entropy-badge').textContent = `Row Entropy: ${entropy.toFixed(2)} bits`;
+        const satBadge = document.getElementById('attn-sat-badge');
+        if (!useScale && maxP > 0.97) {
+          satBadge.className = 'badge badge-rose';
+          satBadge.textContent = '⚠ Softmax Saturated! (Vanishing Gradients)';
+        } else {
+          satBadge.className = 'badge badge-emerald';
+          satBadge.textContent = 'Healthy Gradients';
+        }
+
+        document.getElementById('attn-detail-tbody').innerHTML = attnTokens.map((tok, j) => {
+          const isMasked = causal && j > r;
+          const pct = (probsMat[r][j] * 100).toFixed(1);
+          return `
+            <tr style="${isMasked ? 'opacity:0.42;' : ''}">
+              <td class="mono text-strong" style="font-weight:700;">${j}: "${tok}"</td>
+              <td class="mono">${rawMat[r][j].toFixed(2)}</td>
+              <td class="mono ${!useScale ? 'text-rose' : 'text-emerald'}">${useScale ? scaledMat[r][j].toFixed(2) : rawMat[r][j].toFixed(2) + ' (unscaled)'}</td>
+              <td class="mono">${isMasked ? '<span class="badge badge-rose">-∞</span>' : '<span class="badge badge-muted">+0</span>'}</td>
+              <td>
+                <div class="flex-between" style="font-size:11.5px;margin-bottom:3px;"><span class="mono" style="font-weight:700;">${pct}%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${isMasked ? 'var(--text-muted)' : 'var(--accent)'};"></div></div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      ['attn-head-select', 'attn-causal-toggle', 'attn-scale-toggle', 'attn-dk-slider'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderAttentionExplorer);
+      });
+      renderAttentionExplorer();
+
+      // 5. SIMULATOR 3: 5-STEP DECODING PIPELINE
+      const decodeTokens = [
+        { word: '"scalable"', logit: 6.4, count: 0 },
+        { word: '"fast"', logit: 5.8, count: 1 },
+        { word: '"efficient"', logit: 5.5, count: 0 },
+        { word: '"reliable"', logit: 4.9, count: 1 },
+        { word: '"very"', logit: 4.4, count: 3 },
+        { word: '"secure"', logit: 4.1, count: 0 },
+        { word: '"simple"', logit: 3.2, count: 0 },
+        { word: '"banana"', logit: -0.8, count: 0 }
+      ];
+      function renderDecoding() {
+        const T = parseFloat(document.getElementById('sm-temp').value);
+        const topK = parseInt(document.getElementById('sm-topk').value, 10);
+        const topP = parseFloat(document.getElementById('sm-topp').value);
+        const minP = parseFloat(document.getElementById('sm-minp').value);
+        const freqPen = parseFloat(document.getElementById('sm-freq').value);
+        const presPen = parseFloat(document.getElementById('sm-pres').value);
+
+        document.getElementById('sm-temp-val').textContent = T === 0 ? '0.00 (Greedy)' : T.toFixed(2);
+        document.getElementById('sm-topk-val').textContent = topK;
+        document.getElementById('sm-topp-val').textContent = topP.toFixed(2);
+        document.getElementById('sm-minp-val').textContent = minP.toFixed(2);
+        document.getElementById('sm-freq-val').textContent = freqPen.toFixed(2);
+        document.getElementById('sm-pres-val').textContent = presPen.toFixed(2);
+
+        const items = decodeTokens.map((t, idx) => ({
+          ...t, idx,
+          penalized: t.logit - (t.count >= 1 ? presPen : 0) - (freqPen * t.count)
+        }));
+
+        if (T === 0) {
+          let best = 0;
+          items.forEach((it, i) => { if (it.penalized > items[best].penalized) best = i; });
+          items.forEach((it, i) => { it.scaledStr = 'argmax'; it.rawProb = i === best ? 1 : 0; });
+        } else {
+          const sc = items.map(it => it.penalized / T);
+          const mx = Math.max(...sc);
+          const ex = sc.map(s => Math.exp(s - mx));
+          const sm = ex.reduce((a, b) => a + b, 0);
+          items.forEach((it, i) => { it.scaledStr = sc[i].toFixed(2); it.rawProb = ex[i] / sm; });
+        }
+
+        const sorted = [...items].sort((a, b) => b.rawProb - a.rawProb);
+        const pMax = sorted[0].rawProb;
+        let cumP = 0, activeCount = 0;
+        sorted.forEach((it, rank) => {
+          const passK = rank < topK;
+          const passMinP = it.rawProb >= (minP * pMax) - 1e-12;
+          const passTopP = rank === 0 || cumP < topP - 1e-12;
+          cumP += it.rawProb;
+          if (T === 0) { it.kept = it.rawProb === 1; it.reason = it.kept ? 'GREEDY' : 'MASKED'; }
+          else if (passK && passMinP && passTopP) { it.kept = true; it.reason = 'ACTIVE'; }
+          else { it.kept = false; it.reason = !passK ? 'CUT: Top-k' : (!passMinP ? 'CUT: Min-p' : 'CUT: Top-p'); }
+          if (it.kept) activeCount++;
+        });
+        const sumKept = items.reduce((a, it) => a + (it.kept ? it.rawProb : 0), 0);
+        items.forEach(it => it.finalProb = (it.kept && sumKept > 0) ? it.rawProb / sumKept : 0);
+        const ent = -items.reduce((a, it) => a + (it.finalProb > 1e-9 ? it.finalProb * Math.log2(it.finalProb) : 0), 0);
+        document.getElementById('sm-entropy-badge').textContent = `Entropy: ${ent.toFixed(2)} bits`;
+        document.getElementById('sm-active-badge').textContent = `Active: ${activeCount} / 8`;
+
+        document.getElementById('softmax-tbody').innerHTML = items.map(it => {
+          const pct = (it.finalProb * 100).toFixed(1);
+          return `
+            <tr style="${it.kept ? '' : 'opacity:0.42;'}">
+              <td class="mono text-strong" style="font-weight:700;">${it.word} ${it.count ? `<span class="badge badge-amber" style="font-size:10px;">×${it.count}</span>` : ''}</td>
+              <td class="mono">${it.logit.toFixed(1)}</td>
+              <td class="mono ${it.penalized < it.logit ? 'text-amber' : ''}">${it.penalized.toFixed(2)}</td>
+              <td class="mono">${it.scaledStr}</td>
+              <td>
+                <div class="flex-between" style="font-size:11.5px;margin-bottom:3px;"><span class="mono" style="font-weight:700;">${pct}%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${it.kept ? 'var(--accent)' : 'var(--text-muted)'};"></div></div>
+              </td>
+              <td><span class="badge ${it.kept ? 'badge-emerald' : 'badge-rose'}">${it.reason}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+      ['sm-temp', 'sm-topk', 'sm-topp', 'sm-minp', 'sm-freq', 'sm-pres'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderDecoding);
+      });
+      renderDecoding();
+
+      // 6. SIMULATOR 4: LOSS, PERPLEXITY & GRADIENT EXPLORER
+      let lossMode = 'ce';
+      function renderLoss() {
+        const p = parseFloat(document.getElementById('loss-p-slider').value);
+        document.getElementById('loss-p-val').textContent = p.toFixed(2);
+        const pts = [];
+        for (let i = 1; i <= 99; i++) {
+          const px = i / 100;
+          const val = lossMode === 'ce' ? -Math.log(px) : Math.pow(1 - px, 2);
+          const x = 40 + px * 360;
+          const y = 178 - Math.min(5, val) * (158 / 5);
+          pts.push(`${i === 1 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
+        document.getElementById('loss-curve-path').setAttribute('d', pts.join(' '));
+        const loss = lossMode === 'ce' ? -Math.log(p) : Math.pow(1 - p, 2);
+        const grad = lossMode === 'ce' ? 1 / p : 2 * (1 - p);
+        const cx = 40 + p * 360;
+        const cy = 178 - Math.min(5, loss) * (158 / 5);
+        document.getElementById('loss-cursor-x').setAttribute('x1', cx);
+        document.getElementById('loss-cursor-x').setAttribute('x2', cx);
+        document.getElementById('loss-dot').setAttribute('cx', cx);
+        document.getElementById('loss-dot').setAttribute('cy', cy);
+        document.getElementById('loss-val').textContent = loss.toFixed(3);
+        document.getElementById('loss-ppl').textContent = lossMode === 'ce' ? Math.exp(loss).toFixed(2) : 'N/A (MSE)';
+        document.getElementById('loss-grad').textContent = grad.toFixed(2);
+        document.getElementById('loss-note').textContent = lossMode === 'ce'
+          ? `At p=${p.toFixed(2)}, Cross-Entropy gradient is ${grad.toFixed(2)}—delivering a massive corrective signal when confidently wrong.`
+          : `At p=${p.toFixed(2)}, MSE gradient is only ${grad.toFixed(2)}—too weak for 128k-class language modeling.`;
+      }
+      document.getElementById('loss-ce-btn').addEventListener('click', () => {
+        lossMode = 'ce';
+        document.getElementById('loss-ce-btn').classList.add('active');
+        document.getElementById('loss-mse-btn').classList.remove('active');
+        renderLoss();
+      });
+      document.getElementById('loss-mse-btn').addEventListener('click', () => {
+        lossMode = 'mse';
+        document.getElementById('loss-mse-btn').classList.add('active');
+        document.getElementById('loss-ce-btn').classList.remove('active');
+        renderLoss();
+      });
+      document.getElementById('loss-p-slider').addEventListener('input', renderLoss);
+      renderLoss();
+
+      // 7. SIMULATOR 5A: LR & LOSS DYNAMICS
+      function renderLR() {
+        const t = (Number(document.getElementById('lr-slider').value) - 1) / 99;
+        const lr = 1e-5 * Math.pow(500, t);
+        const warmupPct = Number(document.getElementById('lr-warmup-slider').value);
+        document.getElementById('lr-val').textContent = lr.toExponential(1);
+        document.getElementById('lr-warmup-val').textContent = warmupPct + '%';
+
+        const N = 60, wFrac = warmupPct / 100;
+        const schedPts = [], lossPts = [];
+        const isHigh = lr > 1.2e-3 || (lr > 6e-4 && warmupPct < 3);
+        const isLow = lr < 8e-5;
+
+        for (let i = 0; i <= N; i++) {
+          const f = i / N;
+          const mult = (wFrac > 0 && f < wFrac) ? (f / wFrac) : (0.1 + 0.45 * (1 + Math.cos(Math.PI * (f - wFrac) / Math.max(0.01, 1 - wFrac))));
+          schedPts.push(`${i === 0 ? 'M' : 'L'} ${(30 + f * 335).toFixed(1)} ${(120 - mult * 100).toFixed(1)}`);
+
+          let nl;
+          if (isHigh) nl = f < 0.25 ? (0.95 - f * 1.4) : Math.min(1, 0.6 + Math.pow(f - 0.25, 1.5) * 1.8 + Math.sin(f * 38) * 0.08);
+          else if (isLow) nl = 0.95 - 0.28 * (1 - Math.exp(-2.5 * f));
+          else nl = Math.max(0.08, 0.95 * Math.exp(-3.8 * f) + 0.08);
+          lossPts.push(`${i === 0 ? 'M' : 'L'} ${(30 + f * 335).toFixed(1)} ${(120 - nl * 100).toFixed(1)}`);
+        }
+        document.getElementById('lr-sched-path').setAttribute('d', schedPts.join(' '));
+        const lp = document.getElementById('lr-loss-path');
+        lp.setAttribute('d', lossPts.join(' '));
+        const badge = document.getElementById('lr-status-badge');
+        const note = document.getElementById('lr-note');
+        if (isHigh) {
+          lp.setAttribute('stroke', 'var(--rose)'); badge.className = 'badge badge-rose'; badge.textContent = 'LOSS SPIKE / DIVERGENCE';
+          note.textContent = 'Peak LR is too high (or Warmup too short). Gradients overshoot the valley and diverge.';
+        } else if (isLow) {
+          lp.setAttribute('stroke', 'var(--amber)'); badge.className = 'badge badge-amber'; badge.textContent = 'SLOW / STAGNATING';
+          note.textContent = 'Learning rate is too conservative—wasting GPU-hours and underfitting.';
+        } else {
+          lp.setAttribute('stroke', 'var(--emerald)'); badge.className = 'badge badge-emerald'; badge.textContent = 'OPTIMAL CONVERGENCE';
+          note.textContent = 'Ideal regime: warmup stabilizes AdamW variance early, cosine decay settles weights into a flat minimum.';
+        }
+      }
+      document.getElementById('lr-slider').addEventListener('input', renderLR);
+      document.getElementById('lr-warmup-slider').addEventListener('input', renderLR);
+      renderLR();
+
+      // 8. SIMULATOR 5B: VRAM CALCULATOR
+      let vramPrec = 'bf16';
+      function renderVRAM() {
+        const B = Number(document.getElementById('vram-size-slider').value);
+        document.getElementById('vram-size-val').textContent = B + 'B Params';
+        const wBytes = vramPrec === 'fp32' ? 4 : (vramPrec === 'bf16' ? 2 : 1);
+        const gBytes = vramPrec === 'fp32' ? 4 : 2;
+        const oBytes = vramPrec === 'fp32' ? 8 : 12; // FP32 master (4) + m (4) + v (4) for mixed precision
+        const aBytes = 3; // Est. activation checkpointing overhead per param
+
+        const wGB = B * wBytes, gGB = B * gBytes, oGB = B * oBytes, aGB = B * aBytes;
+        const tot = wGB + gGB + oGB + aGB;
+        const ratio = (tot / (B * 2)).toFixed(1);
+        document.getElementById('vram-ratio-badge').textContent = `Training vs BF16 Inference: ${ratio}×`;
+        document.getElementById('vram-bar-w').style.width = (wGB / tot * 100) + '%';
+        document.getElementById('vram-bar-g').style.width = (gGB / tot * 100) + '%';
+        document.getElementById('vram-bar-o').style.width = (oGB / tot * 100) + '%';
+        document.getElementById('vram-bar-a').style.width = (aGB / tot * 100) + '%';
+        document.getElementById('vram-w-gb').textContent = wGB.toLocaleString() + ' GB';
+        document.getElementById('vram-g-gb').textContent = gGB.toLocaleString() + ' GB';
+        document.getElementById('vram-o-gb').textContent = oGB.toLocaleString() + ' GB';
+        document.getElementById('vram-a-gb').textContent = aGB.toLocaleString() + ' GB';
+        document.getElementById('vram-tot-gb').textContent = `${tot.toLocaleString()} GB (~${Math.ceil(tot / 80)}× H100 80GB)`;
+      }
+      document.getElementById('vram-size-slider').addEventListener('input', renderVRAM);
+      document.querySelectorAll('#vram-prec-btns button').forEach(b => b.addEventListener('click', () => {
+        vramPrec = b.dataset.prec;
+        document.querySelectorAll('#vram-prec-btns button').forEach(x => x.classList.toggle('active', x === b));
+        renderVRAM();
+      }));
+      renderVRAM();
+
+      // 9. SECTION 8: 4-STAGE PIPELINE & SIMULATOR 6
+      const stages = [
+        { share: '70–85% of FLOPs', cost: '$80M – $150M+', data: '15T–50T+ tokens of web, code, math, multimodal data. Sets the knowledge cutoff.' },
+        { share: '5–10% of FLOPs', cost: '$5M – $15M', data: 'LR annealing on ultra-clean synthetic data & long-context extension to 1M+ tokens.' },
+        { share: '10–25% of FLOPs', cost: '$15M – $50M+', data: 'SFT + Large-Scale RL (GRPO/RLVR) in Docker sandboxes; teaches thinking & recovery.' },
+        { share: '2–5% of FLOPs', cost: '$2M – $15M', data: 'Fast-Distill, logit distillation, and active-parameter tuning into Neon & Hydrogen.' }
+      ];
+      function renderStage(idx) {
+        const s = stages[idx];
+        document.getElementById('pipeline-detail').innerHTML = `
+          <div class="mini-card alt"><div class="mini-label text-accent">Compute Share</div><div class="mono text-strong" style="font-weight:800;">${s.share}</div></div>
+          <div class="mini-card alt"><div class="mini-label text-amber">Est. Cost</div><div class="mono text-strong" style="font-weight:800;">${s.cost}</div></div>
+          <div class="mini-card alt"><div class="mini-label text-emerald">Data & Outcome</div><div class="mini-body">${s.data}</div></div>
+        `;
+        document.querySelectorAll('#pipeline-buttons .stage-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.stage) === idx));
+      }
+      document.querySelectorAll('#pipeline-buttons .stage-btn').forEach(b => b.addEventListener('click', () => renderStage(Number(b.dataset.stage))));
+      renderStage(0);
+
+      function renderBudget() {
+        const v = Number(document.getElementById('budget-slider').value) / 100;
+        const tok = Math.round(256 * Math.pow(256, v));
+        document.getElementById('budget-label').textContent = tok.toLocaleString() + ' tok';
+        const x = 40 + v * 400;
+        const quad = (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
+        const yE = quad(48, 24, 20, v), yH = quad(130, 65, 34, v), yF = quad(165, 125, 54, v);
+        document.getElementById('budget-cursor').setAttribute('x1', x);
+        document.getElementById('budget-cursor').setAttribute('x2', x);
+        document.getElementById('dot-easy').setAttribute('cx', x); document.getElementById('dot-easy').setAttribute('cy', yE);
+        document.getElementById('dot-hard').setAttribute('cx', x); document.getElementById('dot-hard').setAttribute('cy', yH);
+        document.getElementById('dot-frontier').setAttribute('cx', x); document.getElementById('dot-frontier').setAttribute('cy', yF);
+        const toAcc = y => Math.round(Math.max(0, Math.min(100, ((175 - y) / 155) * 100)));
+        document.getElementById('acc-easy').textContent = toAcc(yE) + '%';
+        document.getElementById('acc-hard').textContent = toAcc(yH) + '%';
+        document.getElementById('acc-frontier').textContent = toAcc(yF) + '%';
+      }
+      document.getElementById('budget-slider').addEventListener('input', renderBudget);
+      renderBudget();
+
+      const trajs = {
+        rl: [
+          ['Turn 1 — Explore', 'Runs grep & reads auth.py; identifies missing token expiry check.', 'badge-accent'],
+          ['Turn 2 — Patch & Fail', 'Applies fix, runs pytest → 2 edge-case tests fail on timezone UTC offset.', 'badge-amber'],
+          ['Turn 3 — Backtrack & Verify', 'Reads stack trace, converts naive datetime to UTC, re-runs full suite → 100% PASS.', 'badge-emerald']
+        ],
+        sft: [
+          ['Turn 1 — Guess', 'Skims prompt and immediately writes a plausible-looking patch without running tests.', 'badge-amber'],
+          ['Turn 2 — Error Cascade', 'Test fails on UTC offset; model hallucinates a non-existent library flag.', 'badge-rose'],
+          ['Turn 3 — Failure Loop', 'Repeats the same broken edit twice and claims the bug is fixed.', 'badge-rose']
+        ]
+      };
+      function renderTraj(mode) {
+        document.getElementById('trajectory-steps').innerHTML = trajs[mode].map(([t, d, cls]) => `
+          <div class="mini-card alt flex-between" style="flex-wrap:wrap;">
+            <div><span class="badge ${cls}" style="margin-right:8px;">${t}</span><span class="mini-body">${d}</span></div>
+          </div>
+        `).join('');
+        document.getElementById('traj-rl-btn').classList.toggle('active', mode === 'rl');
+        document.getElementById('traj-sft-btn').classList.toggle('active', mode === 'sft');
+      }
+      document.getElementById('traj-rl-btn').addEventListener('click', () => renderTraj('rl'));
+      document.getElementById('traj-sft-btn').addEventListener('click', () => renderTraj('sft'));
+      renderTraj('rl');
+
+      // 10. SECTION 9: COST CHART, MoE ROUTER & RUBRIC GRADER
+      const costItems = [
+        { name: '2020 — GPT-3 Era', finalM: 5, totalM: 18, col: 'var(--text-muted)' },
+        { name: '2023 — GPT-4 / Gemini 1', finalM: 60, totalM: 210, col: 'var(--accent)' },
+        { name: '2025–2026 — Gemini 4 / Opus 5', finalM: 180, totalM: 630, col: 'var(--emerald)' },
+        { name: '2027–2028 — Next-Gen Frontier', finalM: 800, totalM: 2800, col: 'var(--amber)' }
+      ];
+      function renderCost(mode) {
+        const maxV = mode === 'final' ? 850 : 3000;
+        document.getElementById('cost-chart').innerHTML = costItems.map(c => {
+          const v = mode === 'final' ? c.finalM : c.totalM;
+          const pct = Math.max(4, Math.round((v / maxV) * 100));
+          const lbl = v >= 1000 ? `$${(v / 1000).toFixed(1)}B+` : `$${v}M`;
+          return `<div><div class="flex-between" style="font-size:12.5px;margin-bottom:4px;"><span class="text-strong" style="font-weight:600;">${c.name}</span><span class="mono text-strong" style="font-weight:700;">${lbl}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c.col};"></div></div></div>`;
+        }).join('');
+        document.getElementById('cost-final-btn').classList.toggle('active', mode === 'final');
+        document.getElementById('cost-total-btn').classList.toggle('active', mode === 'total');
+      }
+      document.getElementById('cost-final-btn').addEventListener('click', () => renderCost('final'));
+      document.getElementById('cost-total-btn').addEventListener('click', () => renderCost('total'));
+      renderCost('final');
+
+      const experts = ['E1: Python', 'E2: Logic', 'E3: Medicine', 'E4: Math', 'E5: Multiling.', 'E6: SQL/Data', 'E7: Proofs', 'E8: Prose'];
+      const routes = {
+        def: [0.54, 0.28, 0.02, 0.03, 0.02, 0.06, 0.03, 0.02],
+        biopsy: [0.02, 0.04, 0.68, 0.02, 0.03, 0.02, 0.03, 0.16],
+        integral: [0.03, 0.05, 0.01, 0.56, 0.02, 0.02, 0.29, 0.02],
+        bonjour: [0.02, 0.03, 0.02, 0.01, 0.64, 0.02, 0.02, 0.24],
+        select: [0.14, 0.09, 0.01, 0.02, 0.02, 0.66, 0.02, 0.04]
+      };
+      function renderMoE(key) {
+        const probs = routes[key];
+        const top2 = new Set(probs.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p).slice(0, 2).map(x => x.i));
+        document.getElementById('moe-experts-grid').innerHTML = experts.map((name, i) => {
+          const act = top2.has(i), pct = Math.round(probs[i] * 100);
+          return `<div class="expert-card ${act ? 'active' : ''}"><div class="flex-between" style="font-size:12px;font-weight:700;margin-bottom:6px;"><span class="${act ? 'text-emerald' : 'text-muted'}">${name}</span><span class="mono">${pct}%</span></div><div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${pct}%;background:${act ? 'var(--emerald)' : 'var(--text-muted)'};"></div></div><div class="mono mt-2" style="font-size:10px;font-weight:700;color:${act ? 'var(--emerald)' : 'var(--text-muted)'};">${act ? '● ACTIVE' : '○ IDLE'}</div></div>`;
+        }).join('');
+        document.querySelectorAll('#moe-tokens button').forEach(b => b.classList.toggle('active', b.dataset.token === key));
+      }
+      document.querySelectorAll('#moe-tokens button').forEach(b => b.addEventListener('click', () => renderMoE(b.dataset.token)));
+      renderMoE('def');
+
+      const rubricCands = {
+        hacker: {
+          desc: 'Hardcodes `if (input == 42) return 100;` and wraps everything in a silent `try/catch`.',
+          bin: '1.0 / 1.0 (PASS — Fooled!)', binCls: 'text-emerald', rub: '-4 / 10', rubCls: 'text-rose',
+          items: [['Passes visible tests', '+2', true, false], ['Handles edge cases', '+3', false, false], ['Clean architecture', '+3', false, false], ['PENALTY: Hardcoded shortcut', '-6', true, true]]
+        },
+        rambler: {
+          desc: 'Writes 400 lines of over-engineered boilerplate; passes tests but leaves dead code.',
+          bin: '1.0 / 1.0 (PASS)', binCls: 'text-emerald', rub: '+5 / 10', rubCls: 'text-amber',
+          items: [['Passes visible tests', '+2', true, false], ['Handles edge cases', '+3', true, false], ['Clean architecture', '+3', false, false], ['PENALTY: Hardcoded shortcut', '-6', false, true]]
+        },
+        engineer: {
+          desc: 'Clean O(n) solution, handles null/empty inputs, preserves tests, documents trade-offs.',
+          bin: '1.0 / 1.0 (PASS)', binCls: 'text-emerald', rub: '+10 / 10', rubCls: 'text-emerald',
+          items: [['Passes visible tests', '+2', true, false], ['Handles edge cases', '+3', true, false], ['Clean architecture', '+3', true, false], ['Honest reporting', '+2', true, false]]
+        }
+      };
+      function renderRubric(k) {
+        const c = rubricCands[k];
+        document.getElementById('rubric-display').innerHTML = `
+          <div class="mini-card alt" style="margin-bottom:12px;"><strong class="text-strong">Behavior:</strong> <span class="mini-body">${c.desc}</span></div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="mini-card alt"><div class="mini-label">Binary Unit-Test RL</div><div class="mono ${c.binCls}" style="font-size:16px;font-weight:800;">${c.bin}</div></div>
+            <div class="mini-card alt" style="border-color:var(--accent-border);"><div class="mini-label text-accent">Rubric-Backed RL</div><div class="mono ${c.rubCls}" style="font-size:16px;font-weight:800;">${c.rub}</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${c.items.map(([lbl, w, met, pen]) => `<div class="mini-card alt flex-between" style="padding:9px 14px;"><span style="font-size:13px;${pen && met ? 'color:var(--rose);font-weight:700;' : ''}">${lbl}</span><span class="mono" style="font-weight:700;color:${met ? (pen ? 'var(--rose)' : 'var(--emerald)') : 'var(--text-muted)'};">${met ? w : '0'}</span></div>`).join('')}
+          </div>
+        `;
+        document.querySelectorAll('.rubric-btn').forEach(b => b.classList.toggle('active', b.dataset.cand === k));
+      }
+      document.querySelectorAll('.rubric-btn').forEach(b => b.addEventListener('click', () => renderRubric(b.dataset.cand)));
+      renderRubric('hacker');
+
+      // 11. SECTION 10: 46-TERM SEARCHABLE & FILTERABLE MASTER GLOSSARY
+      const glossary = [
+        ['Tokenization', 'Transformer Math', 'Splitting text into subword integer IDs before embedding lookup.'],
+        ['Embedding Matrix (E)', 'Transformer Math', 'Learned [V, d_model] lookup table mapping token IDs to dense semantic vectors.'],
+        ['Dot Product', 'Transformer Math', 'a · b = Σ a_i b_i = ||a|| ||b|| cos(θ); measures directional similarity between vectors.'],
+        ['RoPE (Rotary Position Embeddings)', 'Transformer Math', 'Rotates 2D subspaces of Q and K by angle mθ so attention scores depend purely on relative distance (m - n).'],
+        ['Residual Stream', 'Transformer Math', 'Running sum x_{l+1} = x_l + Sublayer(x_l) acting as a gradient highway across 100+ layers.'],
+        ['RMSNorm', 'Transformer Math', 'Root Mean Square Normalization; stabilizes activations faster than LayerNorm by skipping mean-centering.'],
+        ['Pre-Norm vs. Post-Norm', 'Transformer Math', 'Modern LLMs apply RMSNorm before Attention/MLP (Pre-Norm) for far greater training stability.'],
+        ['Query, Key, Value (Q, K, V)', 'Transformer Math', 'Linear projections of tokens: Q asks what to look for, K advertises content, V carries info to blend.'],
+        ['Scaled Dot-Product Attention', 'Transformer Math', 'Softmax((QK^T)/√d_k + M)V; core token-mixing operation of every Transformer.'],
+        ['√d_k Scaling', 'Transformer Math', 'Divides dot products by √d_k so variance stays 1.0 instead of growing to d_k and saturating Softmax.'],
+        ['Softmax Saturation', 'Transformer Math', 'When large logits push Softmax to near-one-hot [0, 1, 0], making derivatives p(1-p) vanish.'],
+        ['Causal Mask (M)', 'Transformer Math', 'Adds -∞ to future positions (j > i) before Softmax so decoder models cannot peek ahead.'],
+        ['Multi-Head Attention (MHA)', 'Transformer Math', 'Runs multiple independent attention heads in parallel to track syntax, coreference, and semantics simultaneously.'],
+        ['Grouped-Query Attention (GQA)', 'Transformer Math', 'Shares K/V heads across groups of Q heads to slash KV Cache memory by 4–8×.'],
+        ['KV Cache', 'Transformer Math', 'Stores past K and V tensors in GPU HBM during generation, dropping per-token compute from O(T²) to O(T).'],
+        ['SwiGLU MLP', 'Transformer Math', 'Gated feed-forward block (SiLU(xW_gate) ⊙ xW_up)W_down that stores factual knowledge per token.'],
+        ['LM Head (Unembedding)', 'Transformer Math', 'Final linear projection mapping hidden states [B, T, d_model] to vocabulary logits [B, T, V].'],
+        ['Linear & Logistic Regression', 'Computational ML', 'Foundational y = Wx + b and Softmax(Wx + b) operations that generalize directly into the LM Head.'],
+        ['GEMM', 'Computational ML', 'General Matrix Multiply (C = A × B); >95% of Transformer training FLOPs on GPU Tensor Cores.'],
+        ['Arithmetic Intensity', 'Computational ML', 'FLOPs per byte loaded. Training/Prefill are compute-bound; autoregressive decoding is memory-bandwidth-bound.'],
+        ['Logits', 'Computational ML', 'Raw, unbounded real-valued scores output by the LM Head before Softmax.'],
+        ['Output Softmax', 'Computational ML', 'Converts final vocabulary logits into a probability distribution summing to 1.0.'],
+        ['Log-Sum-Exp Trick', 'Computational ML', 'Subtracting max(z) before exp() to prevent FP16/BF16 overflow to Inf/NaN.'],
+        ['Temperature (T)', 'Computational ML', 'Divides logits before Softmax; T<1 sharpens, T>1 flattens, T=0 is greedy argmax; never changes rank order.'],
+        ['Top-k Sampling', 'Computational ML', 'Hard-caps sampling to only the k highest-probability tokens.'],
+        ['Top-p (Nucleus Sampling)', 'Computational ML', 'Keeps the smallest top set of tokens whose cumulative probability reaches p.'],
+        ['Min-p Sampling', 'Computational ML', 'Dynamic truncation keeping tokens with P_i ≥ min_p × P_max; scales gracefully with confidence.'],
+        ['Presence Penalty', 'Computational ML', 'Subtracts a flat constant from any token that appeared at least once, encouraging new topics.'],
+        ['Frequency Penalty', 'Computational ML', 'Subtracts a penalty proportional to a token’s prior occurrence count to suppress repetition.'],
+        ['Shannon Entropy', 'Computational ML', 'H = -Σ p_i log2(p_i); measures uncertainty/flatness of a probability distribution.'],
+        ['MSE (L2 Loss)', 'Computational ML', 'Mean Squared Error (y - ŷ)²; standard loss for continuous regression.'],
+        ['Cross-Entropy Loss', 'Computational ML', '-ln(p_target); standard LLM loss delivering huge gradients when confidently wrong.'],
+        ['Perplexity', 'Computational ML', 'exp(Cross-Entropy Loss); effective number of equally likely tokens the model is choosing among.'],
+        ['KL Divergence', 'Computational ML', 'Measures distance between two probability distributions; used in distillation and RL anchoring.'],
+        ['Backpropagation', 'Computational ML', 'Reverse-mode autograd using the chain rule to compute ∂L/∂W for every weight.'],
+        ['AdamW', 'Computational ML', 'Standard LLM optimizer tracking FP32 momentum (m_t) & variance (v_t) with decoupled weight decay.'],
+        ['Cosine LR Schedule', 'Computational ML', 'Linear warmup followed by smooth cosine decay of learning rate η.'],
+        ['Gradient Clipping', 'Computational ML', 'Caps global gradient L2 norm (e.g., 1.0) to prevent bad batches from causing loss spikes.'],
+        ['BF16 / FP8 / INT4', 'Computational ML', 'Precision formats trading dynamic range and memory: BF16/FP8 for training, INT4 for fast inference.'],
+        ['LoRA (r & α)', 'Computational ML', 'Freezes base weights and trains low-rank adapters ΔW = (α/r)BA for cheap fine-tuning.'],
+        ['MoE (Mixture-of-Experts)', 'Frontier Training', 'Sparse architecture where a Router activates only Top-K experts per token, decoupling capacity from FLOPs.'],
+        ['Test-Time Compute', 'Frontier Training', 'Allocating extra thinking tokens at inference to boost accuracy logarithmically on hard tasks.'],
+        ['RLVR & GRPO', 'Frontier Training', 'Reinforcement Learning with Verifiable Rewards & Group Relative Policy Optimization for reasoning.'],
+        ['Fast-Distill', 'Frontier Training', 'Compresses verbose teacher thinking traces (Carbon) into rapid, direct student models (Hydrogen).'],
+        ['Rubric-Backed RL', 'Frontier Training', 'Grades outputs against weighted positive criteria and negative penalties to eliminate reward hacking.'],
+        ['Chinchilla Scaling', 'Frontier Training', 'Training-optimal rule (~20 tok/param); modern labs over-train smaller models for faster inference.']
+      ];
+
+      let activeCat = 'All';
+      function renderGlossary() {
+        const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+        const filtered = glossary.filter(([t, c, d]) =>
+          (activeCat === 'All' || c === activeCat) &&
+          (t.toLowerCase().includes(q) || d.toLowerCase().includes(q) || c.toLowerCase().includes(q))
+        );
+        document.getElementById('glossary-grid').innerHTML = filtered.length
+          ? filtered.map(([t, c, d]) => `
+              <div class="mini-card">
+                <div class="flex-between" style="margin-bottom:4px;">
+                  <span class="mono text-accent" style="font-weight:700;font-size:13px;">${t}</span>
+                  <span class="badge badge-muted" style="font-size:9.5px;">${c}</span>
+                </div>
+                <div class="mini-body">${d}</div>
+              </div>
+            `).join('')
+          : `<div class="mini-card" style="grid-column:1/-1;text-align:center;">No glossary terms match "${q}".</div>`;
+      }
+      document.getElementById('glossary-search').addEventListener('input', renderGlossary);
+      document.querySelectorAll('#glossary-cats button').forEach(b => b.addEventListener('click', () => {
+        activeCat = b.dataset.cat;
+        document.querySelectorAll('#glossary-cats button').forEach(x => x.classList.toggle('active', x === b));
+        renderGlossary();
+      }));
+      renderGlossary();
+    })();
+  </script>
+</body>
+</html>

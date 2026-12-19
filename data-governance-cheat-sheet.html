@@ -1,0 +1,382 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Data Governance Cheat Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column, sticky band with question chips + a "hide answers" toggle; each of the four governance questions keeps its own color everywhere. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18212b; --muted:#566371; --line:#d8dee5;
+  --lead:#2356a8; --mot:#a5630a; --chg:#0d776a; --res:#ad3445;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --surface:#161f28; --ink:#e5eaef; --muted:#9caab7; --line:#2a3642;
+  --lead:#86adf0; --mot:#efb25a; --chg:#5fcab6; --res:#ef8d9a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#161f28; --ink:#e5eaef; --muted:#9caab7; --line:#2a3642;
+  --lead:#86adf0; --mot:#efb25a; --chg:#5fcab6; --res:#ef8d9a; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(118px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.01em;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--lead);outline-offset:2px}
+
+/* sticky band */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.band{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:10px}
+.band h1{font-size:1.08rem;margin-right:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .8rem var(--f-body);text-decoration:none;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.toggle{font:700 .8rem var(--f-body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.toggle[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+
+main{padding-block:22px 64px;display:flex;flex-direction:column;gap:30px}
+
+/* sorting rule */
+.sort{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.sort h2{font-size:1.25rem;margin-bottom:4px}
+.sort p.lede{color:var(--muted);margin-bottom:14px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.buckets{grid-template-columns:minmax(0,1fr)}}
+.buckets.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.buckets.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.buckets.four{grid-template-columns:minmax(0,1fr)}}
+.bucket{border-top:4px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface));border-radius:0 0 10px 10px;padding:12px 14px;min-width:0}
+.bucket b{font-family:var(--f-display);font-size:1.05rem;color:var(--c);display:block}
+.bucket .q{font-style:italic;margin:2px 0 6px}
+.bucket .who{font-size:.9rem;color:var(--muted)}
+
+/* sections */
+section.part{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+section.part > header.sh{position:static;background:none;border:0;display:flex;flex-direction:column;gap:2px}
+section.part > header.sh h2{font-size:1.55rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:1.08rem}
+.card h3 small{font:400 .82rem var(--f-body);color:var(--muted);margin-left:6px}
+ul.tight{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
+ol.steps{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:3px}
+ol.steps li::marker{font-family:var(--f-mono);color:var(--c)}
+.mn{font-family:var(--f-mono);font-size:.86rem;background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:6px;padding:6px 10px;align-self:flex-start}
+.trap{border:1.5px dashed var(--res);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.trap::before{content:"Trap";display:block;font:500 .7rem var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--res);margin-bottom:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th{text-align:left;font:500 .7rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:0 8px 6px 0;vertical-align:bottom}
+td{border-top:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+.pos{color:var(--chg);font-weight:700}.neg{color:var(--res);font-weight:700}
+.timeline{display:flex;flex-direction:column;gap:0;border-left:2px solid color-mix(in srgb,var(--c) 40%,transparent);margin-left:6px}
+.timeline div{position:relative;padding:4px 0 8px 16px}
+.timeline div::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.timeline b{color:var(--c)}
+
+/* scenarios */
+.scen{display:flex;flex-direction:column;gap:0}
+.scen div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:9px 0}
+.scen div:first-child{border-top:0}
+.scen div span:last-child{font-weight:700}
+@media (max-width:560px){.scen div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* hide-answers mode */
+body.quiz .k{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .15s}
+body.quiz .k.shown{filter:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.quiz .k{transition:none}}
+.foot{color:var(--muted);font-size:.85rem}
+</style>
+
+
+<header>
+  <div class="wrap band">
+    <h1>Data Governance Cheat Sheet</h1>
+    <nav class="chips" aria-label="Sections">
+      <a class="chip" style="--c:var(--lead)" href="#who">Who decides</a>
+      <a class="chip" style="--c:var(--mot)" href="#quality">Is it good</a>
+      <a class="chip" style="--c:var(--res)" href="#privacy">Who may see it</a>
+      <a class="chip" style="--c:var(--chg)" href="#life">How long</a>
+      <a class="chip" style="--c:var(--ink)" href="#scenarios">Scenarios</a>
+    </nav>
+    <button class="toggle" id="quizToggle" aria-pressed="false">Hide answers</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="sort">
+    <h2>Four questions every governance item answers</h2>
+    <p class="lede">Domain IV is "Data Governance and Data Analytics", 15% of the exam. Governance questions almost always come down to one of these four.</p>
+    <div class="buckets four">
+      <div class="bucket" style="--c:var(--lead)"><b>Who decides?</b><p class="q">Roles, councils, decision rights</p><p class="who">Owner, steward, custodian, governance council, MDM, IT steering</p></div>
+      <div class="bucket" style="--c:var(--mot)"><b>Is the data good?</b><p class="q">Quality, meaning, validation</p><p class="who">Quality dimensions, metadata, data dictionary, mapping errors</p></div>
+      <div class="bucket" style="--c:var(--res)"><b>Who may see or share it?</b><p class="q">Privacy, security, de-identification</p><p class="who">HIPAA, Safe Harbor, LDS, BAA vs DUA, Part 2, info blocking</p></div>
+      <div class="bucket" style="--c:var(--chg)"><b>How long, and then what?</b><p class="q">Lifecycle and retention</p><p class="who">Create → destroy, retention rules, legal hold, FAIR, CDMs</p></div>
+    </div>
+  </div>
+
+  <!-- ===================== WHO DECIDES ===================== -->
+  <section class="part" id="who" style="--c:var(--lead)">
+    <header class="sh"><span class="eyebrow">Question 1</span><h2>Who decides: roles and structures</h2></header>
+
+    <div class="card">
+      <h3>Governance vs management</h3>
+      <p><b>Data governance</b> = <span class="k">decision rights, policies and accountability</span> for data (who decides, by what rules, how compliance is checked). <b>Data management</b> = <span class="k">the day-to-day work</span> of capturing, storing, integrating and delivering data within those rules.</p>
+      <p class="mn">Governance writes the rules · management follows them</p>
+    </div>
+
+    <div class="card">
+      <h3>The four data roles <small>the most-tested item</small></h3>
+      <div class="tw"><table>
+        <tr><th>Role</th><th>Does what</th><th>Typically</th></tr>
+        <tr><td>Data owner</td><td><span class="k">Accountable</span>; sets policy and quality rules; <span class="k">approves access</span></td><td>Department chair, CMIO, CFO</td></tr>
+        <tr><td>Data steward</td><td><span class="k">Day-to-day</span> definitions, metadata, quality monitoring, fixing discrepancies</td><td>Analyst, informaticist</td></tr>
+        <tr><td>Data custodian</td><td><span class="k">Technical</span> storage, backup, encryption, implementing access rules</td><td>DBA, IT operations</td></tr>
+        <tr><td>Data trustee</td><td><span class="k">Executive sponsor</span> of the whole program</td><td>CIO, CDO</td></tr>
+      </table></div>
+      <div class="trap">Owner <b>decides</b>, steward <b>cares for the meaning</b>, custodian <b>runs the technology</b>. "Who approves access?" is the <span class="k">owner</span>, never the custodian.</div>
+      <p><b>Pathology example:</b> the department chair owns the pathology data, the LIS administrator stewards synoptic data quality, and IT is the custodian of the database.</p>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Governance structures</h3>
+        <ul class="tight">
+          <li><b>Data governance council:</b> cross-functional; sets enterprise <span class="k">standard definitions</span> and resolves disputes between departments (e.g., what counts as a "readmission").</li>
+          <li><b>Master data management (MDM):</b> one <span class="k">"golden record"</span> for shared entities (patient, provider, location). The <span class="k">EMPI</span> is MDM for patients.</li>
+          <li><b>Data catalog:</b> an inventory of data assets with their definitions, lineage and access rules.</li>
+          <li><b>Data quality program:</b> defined metrics with ongoing monitoring and remediation.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Three kinds of "governance"</h3>
+        <ul class="tight">
+          <li><b>IT governance</b> (Domain III): <span class="k">which technology to invest in</span> and in what order. A steering committee aligns IT with strategy.</li>
+          <li><b>Data governance</b> (Domain IV): decision rights over <span class="k">the data itself</span>.</li>
+          <li><b>Corporate governance</b> (Domain V): how the <span class="k">board</span> behaves (agency, stewardship, stakeholder theories).</li>
+        </ul>
+        <div class="trap">Several departments each want their own system: the answer is to route them through <span class="k">one central IT governance process</span> with a needs assessment checked against the strategic plan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUALITY ===================== -->
+  <section class="part" id="quality" style="--c:var(--mot)">
+    <header class="sh"><span class="eyebrow">Question 2</span><h2>Is the data good: quality and meaning</h2></header>
+
+    <div class="card">
+      <h3>Data quality = <span class="k">fitness for intended use</span></h3>
+      <p>The same feed can be fine for billing and unfit for research. Nothing is error-free, so judge data against what it's for.</p>
+      <div class="tw"><table>
+        <tr><th>Dimension (DAMA's six)</th><th>Asks</th><th>Example failure</th></tr>
+        <tr><td>Accuracy</td><td>Is the value correct?</td><td>Wrong weight entered</td></tr>
+        <tr><td>Completeness</td><td>Are required values present?</td><td>Missing diagnosis code</td></tr>
+        <tr><td>Consistency</td><td>Same fact, same representation everywhere?</td><td><span class="k">Sex coded M/F, 1/2 and Male/Female</span></td></tr>
+        <tr><td>Timeliness</td><td>Available when needed?</td><td><span class="k">Nightly batch feeding a real-time sepsis dashboard</span></td></tr>
+        <tr><td>Validity</td><td>Conforms to format and allowed values?</td><td>Date written as 13/45/2026</td></tr>
+        <tr><td>Uniqueness</td><td>Any duplicates?</td><td><span class="k">Same patient under two MRNs</span></td></tr>
+      </table></div>
+      <p style="color:var(--muted);font-size:.92rem">AHIMA's data quality model lists 10 characteristics: accuracy, accessibility, comprehensiveness, consistency, currency, definition, granularity, precision, relevancy, timeliness.</p>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Metadata ("data about data")</h3>
+        <ul class="tight">
+          <li><b>Descriptive:</b> <span class="k">what it is</span> (labels, definitions, value sets)</li>
+          <li><b>Structural:</b> <span class="k">how it's organized</span> (tables, relationships, HL7 segments)</li>
+          <li><b>Administrative:</b> <span class="k">management details</span> (owner, created date, permissions, retention)</li>
+          <li><b>Provenance / lineage:</b> <span class="k">where it came from and every transformation</span> (source system, ETL rules, unit conversion)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dictionaries and standard data sets</h3>
+        <ul class="tight">
+          <li><b>Data dictionary:</b> each element's <span class="k">name, definition, type, allowed values and derivation rule</span>. It's the fix for "two hospitals define diabetes differently."</li>
+          <li><b>Common data elements (CDEs):</b> shared variable definitions (NIH CDEs, CDISC).</li>
+          <li><b>USCDI:</b> ONC's <span class="k">minimum data set that must be exchangeable</span> nationwide, updated yearly.</li>
+          <li><b>HL7 null flavors:</b> <span class="k">why</span> a value is missing: NI, NA, UNK, ASKU, NAV, MSK.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Validation checks and interface errors</h3>
+      <p><b>Entry checks:</b> range, format, consistency (cross-field), referential integrity, completeness, delta, duplicate detection.</p>
+      <p><b>Validation vs verification:</b> <span class="k">validate</span> non-FDA-cleared or modified systems (extensive testing); <span class="k">verify</span> unmodified FDA-cleared systems (limited testing). Same logic as CLIA test methods.</p>
+      <p><b>Mapping errors:</b> human (e.g., cholesterol mapped into the glucose field), systematic mismapping, missingness or truncation. <b>Transformation errors:</b> <span class="k">loss of granularity</span> (discrete fields flattened into one) and <span class="k">loss of context</span> (a "pathogenic" variant sent without "carrier").</p>
+      <div class="trap">A tilde (~) or other HL7 delimiter inside a free-text report that isn't escaped makes <span class="k">everything after it disappear silently</span>. When an interfaced value is wrong, <span class="k">check the source first</span>, then the mapping or transformation.</div>
+    </div>
+  </section>
+
+  <!-- ===================== PRIVACY ===================== -->
+  <section class="part" id="privacy" style="--c:var(--res)">
+    <header class="sh"><span class="eyebrow">Question 3</span><h2>Who may see or share it: privacy and security</h2></header>
+
+    <div class="card">
+      <h3>HIPAA's four rules</h3>
+      <div class="tw"><table>
+        <tr><th>Rule</th><th>Covers</th><th>Key points</th></tr>
+        <tr><td>Privacy</td><td>Who may use or disclose PHI</td><td>TPO without authorization; <span class="k">minimum necessary</span>; patient rights (access, amendment, accounting of disclosures)</td></tr>
+        <tr><td>Security</td><td><span class="k">Electronic</span> PHI only</td><td>Required <span class="k">risk analysis</span>; administrative, physical and technical safeguards</td></tr>
+        <tr><td>Breach notification</td><td>After a breach</td><td>Individuals within <span class="k">60 days</span>; ≥500 people → HHS in the same window; &gt;500 in a state → media; &lt;500 → annual HHS log</td></tr>
+        <tr><td>Enforcement</td><td>Penalties</td><td>Tiered civil penalties; criminal for knowing misuse; HHS <span class="k">Office for Civil Rights</span> enforces</td></tr>
+      </table></div>
+      <ul class="tight">
+        <li><b>Minimum necessary does NOT apply to:</b> <span class="k">treatment</span>, disclosures to the patient, disclosures with the patient's authorization, those required by law, and disclosures to HHS.</li>
+        <li><b>Right of access:</b> respond within <span class="k">30 days (+ one 30-day extension)</span>, in the format requested if readily producible, for a reasonable cost-based fee.</li>
+        <li><b>Encryption safe harbor:</b> a lost <span class="k">encrypted</span> device is generally not a reportable breach; password protection alone doesn't count.</li>
+        <li><b>Preemption:</b> HIPAA is the <span class="k">floor</span>; more protective state law still applies.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>De-identification: three pathways</h3>
+      <div class="tw"><table>
+        <tr><th>Method</th><th>What it does</th><th>Still PHI?</th></tr>
+        <tr><td>Safe Harbor</td><td>Remove all <span class="k">18 identifiers</span> + no actual knowledge the rest could identify</td><td>No</td></tr>
+        <tr><td>Expert determination</td><td>A statistician certifies re-identification risk is <span class="k">"very small"</span>; can sometimes keep dates</td><td>No</td></tr>
+        <tr><td>Limited data set</td><td>Removes direct identifiers; <span class="k">keeps dates, city, state, ZIP, ages</span>. Only for research, public health or operations</td><td><span class="k">Yes, needs a DUA</span></td></tr>
+      </table></div>
+      <p><b>Safe Harbor details:</b> keep only the <span class="k">year</span> of dates; ages over 89 become <span class="k">"90+"</span>; ZIP to the <span class="k">first 3 digits</span> only if that area has &gt;20,000 people. The 18 also include names, phone, fax, email, SSN, MRN, plan, account, license, vehicle and device numbers, URLs, IP addresses, biometrics, full-face photos and any other unique code.</p>
+      <p><b>Why it matters (Sweeney):</b> about <span class="k">87%</span> of Americans are unique on <span class="k">5-digit ZIP + sex + date of birth</span>. Removing names alone isn't de-identification.</p>
+      <p><b>Honest broker:</b> a neutral go-between who <span class="k">de-identifies data for researchers and holds the re-linking key</span>.</p>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Which agreement?</h3>
+        <ul class="tight">
+          <li><b>BAA (business associate agreement):</b> a vendor handles PHI <span class="k">on your behalf</span> (cloud host, analytics firm, transcription).</li>
+          <li><b>DUA (data use agreement):</b> required to share a <span class="k">limited data set</span>.</li>
+          <li><b>SLA (service level agreement):</b> uptime and performance; <span class="k">not a HIPAA requirement</span>.</li>
+        </ul>
+        <h3 style="margin-top:6px">Research with PHI</h3>
+        <p>Allowed via: patient authorization · <span class="k">IRB or privacy board waiver</span> (minimal risk, impracticable otherwise) · de-identified data · limited data set + DUA · reviews preparatory to research · decedents' records.</p>
+      </div>
+      <div class="card">
+        <h3>Laws beyond HIPAA</h3>
+        <ul class="tight">
+          <li><b>42 CFR Part 2:</b> <span class="k">substance use disorder</span> program records; specific consent (since 2024, a single consent can cover TPO).</li>
+          <li><b>GINA:</b> bans genetic discrimination in <span class="k">health insurance and employment</span> (not life insurance).</li>
+          <li><b>Common Rule (45 CFR 46):</b> human-subjects research, IRB review and informed consent.</li>
+          <li><b>HEW Fair Information Practices (1973):</b> the root of U.S. privacy law: no secret systems, see your data, same-purpose use only, correct it, safeguard it.</li>
+          <li><b>Psychotherapy notes:</b> extra HIPAA protection only when <span class="k">kept separately</span> by a mental health professional.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Access control and information blocking</h3>
+      <ul class="tight">
+        <li><b>Role-based access control (RBAC):</b> permissions by job role; the usual way to enforce <span class="k">minimum necessary</span>.</li>
+        <li><b>Break-the-glass:</b> <span class="k">emergency override</span> with a stated reason and an audit trail.</li>
+        <li><b>Most hospitals</b> rely on policy plus <span class="k">audits of who looked</span> (to catch snooping), since tight restrictions would block care.</li>
+        <li><b>Information blocking (21st Century Cures Act):</b> applies to <span class="k">providers, health IT developers and HIEs/HINs</span>. Exceptions include <span class="k">preventing harm</span>, privacy, security, infeasibility and health IT performance. A patient's possible anxiety is <span class="k">not</span> an exception, so lab and pathology results generally go to the portal without waiting for clinician review.</li>
+        <li><b>TEFCA:</b> the national exchange framework, run through <span class="k">QHINs</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== LIFECYCLE ===================== -->
+  <section class="part" id="life" style="--c:var(--chg)">
+    <header class="sh"><span class="eyebrow">Question 4</span><h2>How long, and then what: lifecycle and retention</h2></header>
+
+    <div class="card">
+      <h3>The data lifecycle and its controls</h3>
+      <div class="tw"><table>
+        <tr><th>Stage</th><th>Main governance controls</th></tr>
+        <tr><td>Create / capture</td><td>Validation rules, data standards, completeness checks</td></tr>
+        <tr><td>Store</td><td><span class="k">Encryption at rest</span>, access control, backup</td></tr>
+        <tr><td>Use</td><td>Role-based access, audit logs, minimum necessary</td></tr>
+        <tr><td>Share</td><td><span class="k">Encryption in transit, BAAs, DUAs, consent</span></td></tr>
+        <tr><td>Archive</td><td>Retention schedules, media integrity, staying readable over time</td></tr>
+        <tr><td>Destroy</td><td>Certified methods (NIST 800-88: clear, purge, destroy), documentation, <span class="k">legal holds</span></td></tr>
+      </table></div>
+      <p class="mn">CSSAD: Create → Store → Share/Use → Archive → Destroy</p>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Retention</h3>
+        <ul class="tight">
+          <li><b>HIPAA:</b> <span class="k">no retention period for medical records</span>. Its 6-year rule covers only HIPAA paperwork (policies, authorizations, risk analyses, BAAs).</li>
+          <li><b>State law:</b> usually 7–10 years for adults, longer for minors.</li>
+          <li><b>Medicare Conditions of Participation:</b> hospitals keep records <span class="k">at least 5 years</span>.</li>
+          <li><b>CAP:</b> e.g., histology slides and blocks 10 years; non-FNA cytology slides 5 years.</li>
+          <li><b>Legal hold:</b> <span class="k">overrides the retention schedule</span> when litigation is anticipated; destroying records anyway is <span class="k">spoliation</span>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sharing data for research</h3>
+        <ul class="tight">
+          <li><b>FAIR:</b> <span class="k">Findable, Accessible, Interoperable, Reusable</span> (Wilkinson, 2016). It doesn't require data to be open.</li>
+          <li><b>OMOP:</b> the common data model used by <span class="k">OHDSI</span>, with standardized vocabularies.</li>
+          <li><b>PCORnet:</b> PCORI's distributed research network.</li>
+          <li><b>i2b2 / SHRINE:</b> cohort discovery, with federated queries.</li>
+          <li><b>FDA Sentinel:</b> <span class="k">post-market drug and device safety</span> surveillance.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCENARIOS ===================== -->
+  <section class="part" id="scenarios" style="--c:var(--ink)">
+    <header class="sh"><span class="eyebrow">Self-test</span><h2>If the stem says… then the answer is…</h2></header>
+    <div class="card">
+      <p style="color:var(--muted);font-size:.92rem">Turn on <b>Hide answers</b>, then tap each blurred answer to check yourself.</p>
+      <div class="scen">
+        <div><span>Who approves a researcher's access to the pathology database?</span><span class="k">Data owner</span></div>
+        <div><span>Analyst maintains definitions and fixes discrepancies</span><span class="k">Data steward</span></div>
+        <div><span>IT runs backups and applies encryption</span><span class="k">Data custodian</span></div>
+        <div><span>Finance and quality define "readmission" differently</span><span class="k">Data governance council + data dictionary</span></div>
+        <div><span>Same physician under three IDs across systems</span><span class="k">Master data management</span></div>
+        <div><span>Correct results arrive a day late on a real-time dashboard</span><span class="k">Timeliness</span></div>
+        <div><span>Record of source system and ETL conversions</span><span class="k">Provenance / lineage metadata</span></div>
+        <div><span>Keep exact dates and still be "de-identified"</span><span class="k">Expert determination</span></div>
+        <div><span>Dataset keeps dates and ZIP, shared for research</span><span class="k">Limited data set + DUA (still PHI)</span></div>
+        <div><span>Cloud vendor builds dashboards from your PHI</span><span class="k">Business associate agreement</span></div>
+        <div><span>ZIP + sex + birth date re-identifies most people</span><span class="k">Sweeney (~87%)</span></div>
+        <div><span>Unencrypted laptop with 1,200 records stolen</span><span class="k">Notify individuals, HHS and media within 60 days</span></div>
+        <div><span>Minimum necessary doesn't apply here</span><span class="k">Disclosure for treatment</span></div>
+        <div><span>Retrospective chart review with identifiers, no consent</span><span class="k">IRB / privacy board waiver</span></div>
+        <div><span>Substance use treatment program records</span><span class="k">42 CFR Part 2</span></div>
+        <div><span>How long does HIPAA say to keep medical records?</span><span class="k">It doesn't; state and CMS rules do</span></div>
+        <div><span>Lawsuit expected, purge date arrives</span><span class="k">Legal hold, don't destroy</span></div>
+        <div><span>Withhold a result because it may upset the patient</span><span class="k">Information blocking (not an exception)</span></div>
+        <div><span>Departments each want their own specialty system</span><span class="k">Central IT governance process</span></div>
+        <div><span>Free-text report cut off after a "~" character</span><span class="k">Unescaped HL7 delimiter (truncation)</span></div>
+      </div>
+    </div>
+    <p class="foot">Built from Domain IV (4.1–4.4, 4.9, 4.13, 4.26), 3.2 and 1.1.17b of your CI Board Review study guide. The CI Question Bank has a matching "Governance drill" set of 30 questions.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('quizToggle');
+  function setQuiz(on){
+    document.body.classList.toggle('quiz',on);
+    btn.setAttribute('aria-pressed',String(on));
+    btn.textContent=on?'Show answers':'Hide answers';
+    document.querySelectorAll('.k.shown').forEach(function(el){el.classList.remove('shown');});
+    try{localStorage.setItem('gvQuiz',on?'1':'0');}catch(e){}
+  }
+  btn.addEventListener('click',function(){setQuiz(!document.body.classList.contains('quiz'));});
+  document.addEventListener('click',function(e){
+    var k=e.target.closest&&e.target.closest('.k');
+    if(k&&document.body.classList.contains('quiz')) k.classList.toggle('shown');
+  });
+  try{ if(localStorage.getItem('gvQuiz')==='1') setQuiz(true); }catch(e){}
+})();
+</script>
+
+</body></html>

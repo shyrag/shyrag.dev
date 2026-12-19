@@ -1,0 +1,774 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HL7, FHIR &amp; SMART Board Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column with a sticky section bar; the HL7 pipe message is the visual motif */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#16212e; --muted:#566476; --line:#d6dde5;
+  --accent:#c94a17; --accent-soft:#fbe9e1; --blue:#245b8f; --blue-soft:#e3edf7;
+  --ok:#1f7a4d; --ok-soft:#e1f3e9; --bad:#b3261e; --bad-soft:#fbe4e2; --code-bg:#1b2633; --code-fg:#e6edf3;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161d; --surface:#18212b; --ink:#e4e9ef; --muted:#9aa8b8; --line:#2b3744;
+  --accent:#f07a45; --accent-soft:#3a2219; --blue:#7fb2e5; --blue-soft:#1b2c3e;
+  --ok:#5fcf93; --ok-soft:#163325; --bad:#f08a82; --bad-soft:#3a1d1b; --code-bg:#0b1016; --code-fg:#dfe7ef; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161d; --surface:#18212b; --ink:#e4e9ef; --muted:#9aa8b8; --line:#2b3744;
+  --accent:#f07a45; --accent-soft:#3a2219; --blue:#7fb2e5; --blue-soft:#1b2c3e;
+  --ok:#5fcf93; --ok-soft:#163325; --bad:#f08a82; --bad-soft:#3a1d1b; --code-bg:#0b1016; --code-fg:#dfe7ef; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:1.75rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:600;margin-top:28px}
+p{margin:0}
+a{color:var(--blue)}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+.masthead{padding-block:40px 24px;display:grid;gap:14px}
+.pipe{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);overflow-x:auto;white-space:nowrap}
+.pipe b{color:var(--accent);font-weight:600}
+.masthead h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+.masthead h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{font:600 .95rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+
+/* section nav */
+.secnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+.secnav a{flex:none;font-size:.88rem;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+.secnav a:hover{color:var(--ink);background:var(--surface)}
+
+section{padding-top:44px;display:grid;gap:14px;scroll-margin-top:52px}
+.kicker{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+
+.yield{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0}
+.yield strong:first-child{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-family:var(--f-mono)}
+.note{background:var(--blue-soft);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0}
+.note strong:first-child{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-family:var(--f-mono)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+td code{white-space:nowrap}
+
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);padding:14px 16px;border-radius:10px;overflow-x:auto;font-family:var(--f-mono);font-size:.82rem;line-height:1.55}
+.cmt{color:#8fa3b8}
+
+/* decoder */
+.decoder{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.msg{background:var(--code-bg);color:var(--code-fg);font-family:var(--f-mono);font-size:.82rem;padding:14px 16px;overflow-x:auto;line-height:1.9}
+.seg{white-space:nowrap}
+.segname{color:#ffb38a;font-weight:600}
+.fld{cursor:pointer;border-radius:3px;padding:1px 0}
+.fld:hover,.fld.on{background:#f07a45;color:#10161d}
+.sep{color:#6f8296}
+.detail{padding:14px 16px;display:grid;gap:4px;min-height:96px}
+.detail .addr{font-family:var(--f-mono);font-weight:600;color:var(--accent)}
+.detail .val{font-family:var(--f-mono);font-size:.9rem;overflow-wrap:anywhere}
+.detail .why{color:var(--muted);font-size:.95rem}
+
+/* SMART flow */
+.flow{display:grid;gap:0;counter-reset:step;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.flow li{list-style:none;display:grid;grid-template-columns:2.2rem 1fr;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:none}
+.flow li::before{counter-increment:step;content:counter(step);font-family:var(--f-display);font-weight:800;font-size:1.3rem;color:var(--accent)}
+.flow li div{min-width:0}
+.flow .who{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.flow code{overflow-wrap:anywhere}
+
+/* timeline */
+.tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.tl div{position:relative;padding:4px 0 10px 18px}
+.tl div::before{content:"";position:absolute;left:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl b{font-family:var(--f-mono);font-variant-numeric:tabular-nums;margin-right:8px;color:var(--accent)}
+
+/* quiz */
+.qbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 45px);z-index:15;background:var(--bg);padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.score{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.qbar select{font:inherit;font-size:.92rem;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qlist{display:grid;gap:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.qnum{font-family:var(--f-mono);font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.stem{font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:1.6rem 1fr;gap:6px}
+.opt .l{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .l{color:var(--bad)}
+.exp{border-top:1px dashed var(--line);padding-top:10px;font-size:.96rem}
+.exp .verdict{font-weight:700;margin-right:6px}
+.exp .verdict.ok{color:var(--ok)}
+.exp .verdict.no{color:var(--bad)}
+
+footer{margin-top:48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="pipe" aria-hidden="true"><b>MSH</b>|^~\&amp;|LIS|MAINLAB|EHR|GENHOSP|20261008143000||<b>ORU^R01</b>|MSG00042|P|2.5.1</div>
+  <h1>HL7 v2, CDA, <span>FHIR</span> &amp; SMART</h1>
+  <p class="lede">A study guide to the health data standards on the Clinical Informatics boards, written for readers who don't code. Read the five short sections, try the message decoder, then work through 36 board-style questions with explanations.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#quiz">Go to practice questions</a>
+    <a class="btn" href="#decoder">Decode an HL7 message</a>
+  </div>
+</header>
+
+<nav class="secnav" aria-label="Sections">
+  <a href="#big-picture">Big picture</a>
+  <a href="#v2">HL7 v2</a>
+  <a href="#decoder">Decoder</a>
+  <a href="#v3">v3 &amp; CDA</a>
+  <a href="#fhir">FHIR</a>
+  <a href="#smart">SMART</a>
+  <a href="#policy">Policy</a>
+  <a href="#compare">Compare</a>
+  <a href="#quiz">Questions</a>
+</nav>
+
+<!-- ============ BIG PICTURE ============ -->
+<section id="big-picture">
+  <div class="kicker">Start here</div>
+  <h2>The big picture</h2>
+  <p><strong>HL7 (Health Level Seven International)</strong> is a nonprofit, ANSI-accredited standards body founded in 1987. The "Seven" refers to layer 7, the <em>application layer</em> of the OSI networking model. HL7 standards define the <em>content and structure</em> of clinical messages. They don't define how bits travel over the wire; other protocols handle that.</p>
+  <p>HL7 has produced three generations of standards. Each one answered problems with the one before it:</p>
+  <ul>
+    <li><strong>HL7 v2 (1989 onward):</strong> pipe-delimited text messages sent between systems inside a hospital. It is everywhere, flexible, and inconsistent from one site to the next.</li>
+    <li><strong>HL7 v3 / RIM / CDA (2000s):</strong> a rigorous model-driven redesign in XML. The messaging part mostly failed in the market, but <strong>CDA</strong> (clinical documents) succeeded and became C-CDA.</li>
+    <li><strong>FHIR (2014 onward):</strong> "Fast Healthcare Interoperability Resources". It uses modern web technology (REST, JSON, OAuth) and small reusable building blocks called <em>resources</em>. US regulation now requires it.</li>
+  </ul>
+  <p><strong>SMART on FHIR</strong> is not a data standard. It is a security and app-launch layer on top of FHIR, so a third-party app can plug into any certified EHR, log the user in, and get permission to read that patient's data.</p>
+  <div class="yield"><strong>High yield</strong>Think of it as <em>syntax</em> versus <em>semantics</em>. HL7 v2, CDA and FHIR give you the structure (syntax). Terminologies such as LOINC, SNOMED CT, RxNorm and ICD-10 give the codes meaning (semantic interoperability). Many board questions test whether you know which layer solves which problem.</div>
+
+  <h3>Levels of interoperability (HIMSS)</h3>
+  <div class="tbl"><table>
+    <tr><th>Level</th><th>What it means</th><th>Example</th></tr>
+    <tr><td>Foundational</td><td>One system can send data and another can receive it</td><td>A PDF faxed or sent through Direct messaging</td></tr>
+    <tr><td>Structural</td><td>The format is defined, so fields can be parsed</td><td>HL7 v2 message with OBX segments</td></tr>
+    <tr><td>Semantic</td><td>Shared codes, so the receiver understands the meaning</td><td>OBX-3 coded with LOINC 2951-2 (sodium)</td></tr>
+    <tr><td>Organizational</td><td>Governance, policy, consent and trust across organizations</td><td>TEFCA Common Agreement, data use agreements</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ HL7 v2 ============ -->
+<section id="v2">
+  <div class="kicker">Generation 1</div>
+  <h2>HL7 version 2</h2>
+  <p>HL7 v2 is the workhorse of hospital integration. Nearly every US hospital uses it for admissions, orders and results. A <strong>message</strong> is plain text made of <strong>segments</strong> (one per line). Each segment is made of <strong>fields</strong>, and fields can be split further.</p>
+
+  <h3>The delimiters</h3>
+  <div class="tbl"><table>
+    <tr><th>Character</th><th>Name</th><th>Splits</th></tr>
+    <tr><td><code>CR</code></td><td>Segment terminator</td><td>Segments (carriage return)</td></tr>
+    <tr><td><code>|</code></td><td>Field separator (MSH-1)</td><td>Fields</td></tr>
+    <tr><td><code>^</code></td><td>Component separator</td><td>Parts of a field, e.g. LAST^FIRST^MIDDLE</td></tr>
+    <tr><td><code>~</code></td><td>Repetition separator</td><td>Repeats of one field, e.g. several phone numbers</td></tr>
+    <tr><td><code>\</code></td><td>Escape character</td><td>Lets a delimiter appear as literal text</td></tr>
+    <tr><td><code>&amp;</code></td><td>Subcomponent separator</td><td>Parts of a component</td></tr>
+  </table></div>
+  <p>MSH-2 always holds <code>^~\&amp;</code> in that order: <strong>component, repetition, escape, subcomponent</strong>. A memory aid is "Can Repeat Every Sub".</p>
+
+  <h3>Segments you must know</h3>
+  <div class="tbl"><table>
+    <tr><th>Segment</th><th>Name</th><th>Key fields</th></tr>
+    <tr><td><code>MSH</code></td><td>Message header (always first)</td><td>MSH-3/4 sending app/facility, MSH-9 message type, MSH-10 control ID, MSH-12 version</td></tr>
+    <tr><td><code>PID</code></td><td>Patient identification</td><td>PID-3 patient ID list (MRN), PID-5 name, PID-7 birth date, PID-8 sex</td></tr>
+    <tr><td><code>PV1</code></td><td>Patient visit</td><td>PV1-2 patient class (I, O, E), PV1-3 location</td></tr>
+    <tr><td><code>ORC</code></td><td>Common order</td><td>ORC-1 order control (NW new, CA cancel, RE results), ORC-2 placer, ORC-3 filler number</td></tr>
+    <tr><td><code>OBR</code></td><td>Observation request</td><td>OBR-4 test ordered, OBR-7 collection time, OBR-25 result status</td></tr>
+    <tr><td><code>OBX</code></td><td>Observation result (one per value)</td><td>OBX-2 value type, OBX-3 test ID (LOINC), OBX-5 value, OBX-6 units, OBX-7 reference range, OBX-8 abnormal flag, OBX-11 status</td></tr>
+    <tr><td><code>NTE</code></td><td>Notes and comments</td><td>Free-text comment</td></tr>
+    <tr><td><code>MSA</code></td><td>Message acknowledgment</td><td>MSA-1 code: AA accept, AE error, AR reject</td></tr>
+    <tr><td><code>Z__</code></td><td>Z-segment</td><td>Locally defined custom segment, not part of the standard</td></tr>
+  </table></div>
+
+  <h3>Message types (MSH-9 = type ^ trigger event)</h3>
+  <div class="tbl"><table>
+    <tr><th>Message</th><th>Meaning</th></tr>
+    <tr><td><code>ADT^A01</code></td><td>Admit an inpatient</td></tr>
+    <tr><td><code>ADT^A02</code></td><td>Transfer a patient</td></tr>
+    <tr><td><code>ADT^A03</code></td><td>Discharge or end visit</td></tr>
+    <tr><td><code>ADT^A04</code></td><td>Register an outpatient or ED patient</td></tr>
+    <tr><td><code>ADT^A08</code></td><td>Update patient information (demographics, insurance)</td></tr>
+    <tr><td><code>ADT^A40</code></td><td>Merge patient identifiers (duplicate MRNs)</td></tr>
+    <tr><td><code>ORM^O01</code> / <code>OML^O21</code></td><td>General order / laboratory order (OML is the newer lab-specific form)</td></tr>
+    <tr><td><code>ORU^R01</code></td><td>Unsolicited observation result (lab results, transcribed reports)</td></tr>
+    <tr><td><code>MDM^T02</code></td><td>Medical document management: new document with content</td></tr>
+    <tr><td><code>SIU^S12</code></td><td>New appointment booked</td></tr>
+    <tr><td><code>DFT^P03</code></td><td>Detailed financial transaction (charges)</td></tr>
+    <tr><td><code>VXU^V04</code></td><td>Vaccination record update (immunization registries)</td></tr>
+    <tr><td><code>ACK</code></td><td>General acknowledgment</td></tr>
+  </table></div>
+
+  <h3>How v2 moves</h3>
+  <ul>
+    <li><strong>MLLP</strong> (Minimal Lower Layer Protocol) wraps each message with start and end bytes over a TCP/IP socket. This is the usual transport inside a hospital.</li>
+    <li>The receiver returns an <strong>ACK</strong> with an MSA segment. MSA-2 echoes the original MSH-10 control ID so the sender knows which message was acknowledged.</li>
+    <li>An <strong>interface engine</strong> (Rhapsody, Cloverleaf, Mirth/NextGen Connect, Epic Bridges) sits in the middle, routing, filtering, translating and queueing messages.</li>
+  </ul>
+  <div class="yield"><strong>High yield</strong>Connecting <em>n</em> systems point to point needs <strong>n(n−1)/2</strong> interfaces. Ten systems need 45. With an interface engine (hub and spoke), each system needs one connection to the hub, so ten systems need 10. Expect a calculation question.</div>
+  <div class="note"><strong>Why v2 is "non-standard standard"</strong>Most fields are optional, and sites add Z-segments and local codes. The saying is: "If you've seen one HL7 interface, you've seen one HL7 interface." Every new interface needs a specification and testing. v2 versions are backward compatible: a 2.5.1 receiver can usually read a 2.3 message.</div>
+  <div class="note"><strong>Pathology angle</strong>Lab results flow LIS → EHR as ORU^R01. OBX-11 result status values matter: <code>P</code> preliminary, <code>F</code> final, <code>C</code> corrected, <code>X</code> cannot be obtained. Federal rules for lab reporting (ELR to public health) use HL7 v2.5.1 ORU^R01 with LOINC and SNOMED CT.</div>
+</section>
+
+<!-- ============ DECODER ============ -->
+<section id="decoder">
+  <div class="kicker">Try it</div>
+  <h2>Decode a real-looking lab message</h2>
+  <p>This ORU^R01 sends a low sodium result from the lab system to the EHR. Tap any field to see its address and what it means.</p>
+  <div class="decoder">
+    <div class="msg" id="msg" role="group" aria-label="HL7 message, select a field"></div>
+    <div class="detail" id="detail" aria-live="polite">
+      <div class="addr">Select a field</div>
+      <div class="why">Start with OBX-5, the result value, then look at OBX-3, OBX-8 and OBX-11.</div>
+    </div>
+  </div>
+
+  <h3>The same result in FHIR</h3>
+  <p>FHIR represents this as an <strong>Observation</strong> resource in JSON. Compare each part with the OBX fields above.</p>
+<pre><span class="cmt">// GET [base]/Observation/na-0042</span>
+{
+  "resourceType": "Observation",
+  "id": "na-0042",
+  "status": "final",                         <span class="cmt">// OBX-11 = F</span>
+  "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory" }] }],
+  "code": { "coding": [{ "system": "http://loinc.org", "code": "2951-2", "display": "Sodium [Moles/volume] in Serum or Plasma" }] },   <span class="cmt">// OBX-3</span>
+  "subject": { "reference": "Patient/MRN123456" },   <span class="cmt">// PID-3</span>
+  "effectiveDateTime": "2026-10-08T12:00:00Z",      <span class="cmt">// OBR-7</span>
+  "valueQuantity": { "value": 128, "unit": "mmol/L", "system": "http://unitsofmeasure.org", "code": "mmol/L" },   <span class="cmt">// OBX-5, OBX-6 (UCUM)</span>
+  "interpretation": [{ "coding": [{ "code": "L", "display": "Low" }] }],   <span class="cmt">// OBX-8</span>
+  "referenceRange": [{ "low": { "value": 136 }, "high": { "value": 145 } }]   <span class="cmt">// OBX-7</span>
+}</pre>
+</section>
+
+<!-- ============ v3 / CDA ============ -->
+<section id="v3">
+  <div class="kicker">Generation 2</div>
+  <h2>HL7 v3, the RIM and CDA</h2>
+  <p>HL7 v3 tried to fix v2's inconsistency with a single formal model, the <strong>Reference Information Model (RIM)</strong>, and XML messages derived from it. The messaging standard was complex and saw little US adoption. Its lasting product is the clinical document standard, CDA.</p>
+
+  <h3>RIM core classes</h3>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><strong>Act</strong></td><td>Something that happens or is intended to happen</td><td>An observation, procedure, medication administration, encounter</td></tr>
+    <tr><td><strong>Entity</strong></td><td>A physical thing or being</td><td>A person, organization, device, specimen material</td></tr>
+    <tr><td><strong>Role</strong></td><td>The part an entity plays</td><td>A person acting as patient or as physician</td></tr>
+    <tr><td><strong>Participation</strong></td><td>Links a role to an act</td><td>The physician is the <em>author</em> of the note</td></tr>
+    <tr><td><strong>ActRelationship</strong></td><td>Links one act to another</td><td>An order is <em>fulfilled by</em> a result</td></tr>
+    <tr><td><strong>RoleLink</strong></td><td>Links two roles</td><td>An employee role linked to an employer role</td></tr>
+  </table></div>
+  <p>Memory aid: an <em>Entity</em> plays a <em>Role</em>, which <em>Participates</em> in an <em>Act</em>.</p>
+
+  <h3>CDA (Clinical Document Architecture), Release 2</h3>
+  <ul>
+    <li>An XML document with a <strong>header</strong> (patient, author, custodian, legal authenticator) and a <strong>body</strong> (sections).</li>
+    <li>Six document properties: <strong>persistence, stewardship, potential for authentication, context, wholeness, human readability</strong>. A CDA document must always be readable by a person in a browser, even without the computer-readable codes.</li>
+    <li><strong>Levels of structure:</strong> Level 1 is an unstructured or non-XML body (for example a scanned PDF wrapped in a header). Level 2 has coded sections. Level 3 adds coded <em>entries</em> inside sections that a computer can act on.</li>
+  </ul>
+  <h3>C-CDA (Consolidated CDA)</h3>
+  <p>C-CDA is a library of CDA templates, required for transitions of care under Meaningful Use. Its document types include the <strong>Continuity of Care Document (CCD)</strong>, Discharge Summary, History &amp; Physical, Consultation Note, Operative Note, Progress Note, Referral Note and Care Plan. A CCD is the standard patient summary exchanged when a patient moves between care settings.</p>
+  <div class="yield"><strong>High yield</strong>CDA is a <em>document</em>: signed, persistent, and the whole thing has meaning together. A v2 message or a FHIR API call exchanges <em>discrete data</em>. If a question stresses legal authentication and a complete, human-readable record of care, the answer is usually CDA/C-CDA (or a FHIR Document bundle).</div>
+</section>
+
+<!-- ============ FHIR ============ -->
+<section id="fhir">
+  <div class="kicker">Generation 3</div>
+  <h2>FHIR</h2>
+  <p>FHIR (pronounced "fire") was started by Grahame Grieve in 2011 and first published as a draft standard in 2014. It applies the way modern websites and phone apps exchange data to healthcare. The unit of exchange is a <strong>resource</strong>: a small, self-contained piece of clinical or administrative data with a URL, such as one Patient or one Observation.</p>
+
+  <h3>Key ideas</h3>
+  <ul>
+    <li><strong>Resources</strong> (about 150 in R4/R5). Each has a defined structure, can be written as <strong>JSON, XML or RDF (Turtle)</strong>, and includes a human-readable <code>text</code> narrative.</li>
+    <li><strong>The 80/20 rule:</strong> the base resources contain what about 80% of systems need. Everything else goes in <strong>extensions</strong>.</li>
+    <li><strong>Extensions</strong> add data elements. Each is defined by a URL so anyone can look up its meaning, which avoids v2's hidden Z-segment problem.</li>
+    <li><strong>Profiles</strong> constrain a resource for a use case: make fields required, bind them to value sets, or forbid others. Profiles are written as StructureDefinitions.</li>
+    <li><strong>Implementation Guides (IGs)</strong> package profiles, extensions and rules. <strong>US Core</strong> is the most important US IG. It maps USCDI data elements onto FHIR.</li>
+    <li><strong>References</strong> link resources, e.g. an Observation points to <code>Patient/123</code>.</li>
+    <li><strong>Terminology resources:</strong> CodeSystem, ValueSet, ConceptMap. Codes are carried in a <code>CodeableConcept</code> made of one or more <code>Coding</code> entries (system + code + display).</li>
+  </ul>
+
+  <h3>Four ways to exchange FHIR (paradigms)</h3>
+  <div class="tbl"><table>
+    <tr><th>Paradigm</th><th>How</th><th>Use</th></tr>
+    <tr><td><strong>RESTful API</strong></td><td>HTTP verbs on resource URLs</td><td>Most common; apps reading EHR data</td></tr>
+    <tr><td><strong>Messaging</strong></td><td>Bundle of type <code>message</code>, first entry a MessageHeader</td><td>Event-driven, v2-like workflows</td></tr>
+    <tr><td><strong>Documents</strong></td><td>Bundle of type <code>document</code>, first entry a Composition</td><td>Signed persistent documents, CDA-like</td></tr>
+    <tr><td><strong>Services</strong></td><td>Operations such as <code>$validate</code>, <code>$everything</code>, <code>$export</code></td><td>Server-side processing</td></tr>
+  </table></div>
+
+  <h3>REST interactions</h3>
+  <div class="tbl"><table>
+    <tr><th>Goal</th><th>HTTP request</th></tr>
+    <tr><td>Read a patient</td><td><code>GET [base]/Patient/123</code></td></tr>
+    <tr><td>Read a past version (vread)</td><td><code>GET [base]/Patient/123/_history/2</code></td></tr>
+    <tr><td>Search</td><td><code>GET [base]/Observation?patient=123&amp;code=http://loinc.org|2951-2</code></td></tr>
+    <tr><td>Create</td><td><code>POST [base]/Observation</code></td></tr>
+    <tr><td>Update</td><td><code>PUT [base]/Observation/456</code></td></tr>
+    <tr><td>Delete</td><td><code>DELETE [base]/Observation/456</code></td></tr>
+    <tr><td>Server capabilities</td><td><code>GET [base]/metadata</code> returns the CapabilityStatement</td></tr>
+  </table></div>
+  <p>A search returns a <strong>Bundle</strong> of type <code>searchset</code>. Other bundle types: <code>transaction</code> (all entries succeed or all fail), <code>batch</code> (each entry processed independently), <code>document</code>, <code>message</code>, <code>collection</code>, <code>history</code>.</p>
+
+  <h3>Resources to recognize</h3>
+  <div class="tbl"><table>
+    <tr><th>Clinical idea</th><th>FHIR resource</th></tr>
+    <tr><td>A lab value or vital sign</td><td>Observation</td></tr>
+    <tr><td>A lab panel or pathology report with a conclusion</td><td>DiagnosticReport</td></tr>
+    <tr><td>A lab, imaging or referral order</td><td>ServiceRequest</td></tr>
+    <tr><td>A specimen</td><td>Specimen</td></tr>
+    <tr><td>A prescription</td><td>MedicationRequest</td></tr>
+    <tr><td>Problem list entry or diagnosis</td><td>Condition</td></tr>
+    <tr><td>Allergy</td><td>AllergyIntolerance</td></tr>
+    <tr><td>A visit or admission</td><td>Encounter</td></tr>
+    <tr><td>A clinician / their job at an organization</td><td>Practitioner / PractitionerRole</td></tr>
+    <tr><td>A scanned document or note file</td><td>DocumentReference</td></tr>
+    <tr><td>Patient consent</td><td>Consent</td></tr>
+    <tr><td>Who did what, when (audit / lineage)</td><td>Provenance, AuditEvent</td></tr>
+  </table></div>
+
+  <h3>Versions and maturity</h3>
+  <ul>
+    <li><strong>DSTU1</strong> 2014, <strong>DSTU2</strong> 2015, <strong>STU3</strong> 2017, <strong>R4</strong> 2019, <strong>R5</strong> 2023.</li>
+    <li><strong>R4</strong> was the first release with <em>normative</em> content (Patient, Observation, the REST API, the data types), meaning those parts won't change in breaking ways. R4 is the US regulatory baseline.</li>
+    <li>Each resource carries a <strong>FHIR Maturity Model (FMM)</strong> level from 0 (draft) to 5, then <strong>Normative</strong>.</li>
+  </ul>
+
+  <h3>Related FHIR specifications</h3>
+  <ul>
+    <li><strong>Bulk Data Access (Flat FHIR):</strong> the <code>$export</code> operation exports data for a whole group of patients asynchronously as <strong>NDJSON</strong> files (one resource per line). Used for population health, registries, payers and analytics. Authorized with SMART Backend Services.</li>
+    <li><strong>CDS Hooks:</strong> the EHR calls an outside decision-support service at defined workflow moments, called <em>hooks</em> (<code>patient-view</code>, <code>order-select</code>, <code>order-sign</code>, <code>encounter-discharge</code>). The service replies with <strong>cards</strong>: information, a suggested action, or a link to launch a SMART app. <em>Prefetch</em> sends the data the service needs along with the call.</li>
+    <li><strong>CQL (Clinical Quality Language)</strong> expresses quality-measure and CDS logic. FHIR-based eCQMs use CQL.</li>
+    <li><strong>Da Vinci, CARIN, Argonaut, Gravity:</strong> HL7 Accelerator projects that build IGs for payer–provider exchange, consumer access, early US EHR APIs and social determinants of health.</li>
+  </ul>
+  <div class="yield"><strong>High yield</strong>Common board pairings: <em>population-level export</em> → Bulk FHIR $export. <em>Alert inside the ordering workflow</em> → CDS Hooks. <em>Third-party app inside the EHR</em> → SMART on FHIR. <em>Extra data element</em> → extension. <em>Restrict a resource for a use case</em> → profile. <em>All-or-nothing set of writes</em> → transaction bundle.</div>
+</section>
+
+<!-- ============ SMART ============ -->
+<section id="smart">
+  <div class="kicker">Apps and security</div>
+  <h2>SMART on FHIR</h2>
+  <p><strong>SMART</strong> stands for Substitutable Medical Applications, Reusable Technologies. It began in 2010 at Boston Children's Hospital and Harvard (Kenneth Mandl and Isaac Kohane) with an ONC grant. The goal is an "app store" model: build an app once and run it on any EHR that supports the standard, the way one phone app runs on any phone.</p>
+  <p>SMART combines three things:</p>
+  <ul>
+    <li><strong>FHIR</strong> for the data.</li>
+    <li><strong>OAuth 2.0</strong> for <em>authorization</em>: what the app may access, without the app ever seeing the user's password.</li>
+    <li><strong>OpenID Connect</strong> for <em>authentication</em>: who the user is. Requested with the <code>openid fhirUser</code> scopes, returned as an <code>id_token</code>.</li>
+  </ul>
+
+  <h3>EHR launch, step by step</h3>
+  <ol class="flow">
+    <li><div><div class="who">EHR → App</div>The clinician clicks the app inside the EHR. The EHR opens the app's launch URL with two parameters: <code>iss</code> (the FHIR server address) and <code>launch</code> (a token that identifies this session's context).</div></li>
+    <li><div><div class="who">App → FHIR server</div>The app reads <code>[iss]/.well-known/smart-configuration</code> to discover the authorization and token endpoints.</div></li>
+    <li><div><div class="who">App → Authorization server</div>The app redirects the browser to the authorize endpoint with <code>response_type=code</code>, its <code>client_id</code>, <code>redirect_uri</code>, requested <code>scope</code> (e.g. <code>launch openid fhirUser patient/Observation.rs</code>), a random <code>state</code>, the <code>aud</code> (FHIR server), and a PKCE <code>code_challenge</code>.</div></li>
+    <li><div><div class="who">Authorization server → App</div>The server confirms the user and their approval, then redirects back to the app with a short-lived <strong>authorization code</strong>.</div></li>
+    <li><div><div class="who">App → Token endpoint</div>The app trades the code (plus its PKCE <code>code_verifier</code>) for an <strong>access token</strong>. The response also carries context such as <code>patient</code> and <code>encounter</code> IDs, an <code>id_token</code>, and optionally a refresh token.</div></li>
+    <li><div><div class="who">App → FHIR server</div>The app calls the FHIR API with <code>Authorization: Bearer &lt;access token&gt;</code>. The server only returns what the scopes allow.</div></li>
+  </ol>
+
+  <h3>Launch types and clients</h3>
+  <div class="tbl"><table>
+    <tr><th>Pattern</th><th>When</th><th>Key detail</th></tr>
+    <tr><td><strong>EHR launch</strong></td><td>App opened from inside the EHR</td><td>EHR passes <code>iss</code> + <code>launch</code>; app requests <code>launch</code> scope; patient context comes from the EHR</td></tr>
+    <tr><td><strong>Standalone launch</strong></td><td>App opened on its own (e.g. patient's phone app)</td><td>App requests <code>launch/patient</code>; the user picks or is the patient</td></tr>
+    <tr><td><strong>Backend Services</strong></td><td>Server-to-server, no user (nightly jobs, Bulk FHIR)</td><td>OAuth <strong>client credentials</strong> grant, client authenticates with a signed JWT (asymmetric key); <code>system/</code> scopes</td></tr>
+    <tr><td><strong>Public client</strong></td><td>Can't keep a secret (browser or phone app)</td><td>Relies on PKCE and redirect URI checks</td></tr>
+    <tr><td><strong>Confidential client</strong></td><td>Runs on a server that can keep a secret</td><td>Authenticates at the token endpoint</td></tr>
+  </table></div>
+
+  <h3>Scopes</h3>
+  <p>A scope reads as <code>context/Resource.permissions</code>.</p>
+  <ul>
+    <li><strong>Context:</strong> <code>patient/</code> (only the patient in context), <code>user/</code> (whatever this user may see), <code>system/</code> (backend service, no user).</li>
+    <li><strong>SMART v1 permissions:</strong> <code>.read</code> and <code>.write</code>, e.g. <code>patient/Observation.read</code>.</li>
+    <li><strong>SMART v2 permissions:</strong> <code>c r u d s</code> (create, read, update, delete, search), e.g. <code>patient/Observation.rs</code>. v2 also requires <strong>PKCE</strong> for all apps.</li>
+    <li><strong>Other scopes:</strong> <code>launch</code>, <code>launch/patient</code>, <code>openid</code>, <code>fhirUser</code>, <code>offline_access</code> (refresh token that survives logout), <code>online_access</code>.</li>
+  </ul>
+  <div class="yield"><strong>High yield</strong>OAuth is <em>authorization</em> ("valet key": limited access), OpenID Connect is <em>authentication</em> (identity). SMART uses both. Backend jobs with no human use the client-credentials grant with a JWT, not the authorization-code flow.</div>
+</section>
+
+<!-- ============ POLICY ============ -->
+<section id="policy">
+  <div class="kicker">Regulation</div>
+  <h2>Policy that made FHIR mandatory</h2>
+  <ul>
+    <li><strong>21st Century Cures Act (2016):</strong> required certified EHRs to offer APIs usable "without special effort" and banned <strong>information blocking</strong>.</li>
+    <li><strong>ONC Cures Act Final Rule (2020):</strong>
+      <ul>
+        <li>Certification criterion <strong>§170.315(g)(10)</strong>, the Standardized API for patient and population services, requires <strong>FHIR R4, US Core, SMART App Launch, and Bulk FHIR</strong> (deadline December 31, 2022).</li>
+        <li>Replaced the Common Clinical Data Set with <strong>USCDI</strong> (United States Core Data for Interoperability), a versioned list of data classes and elements every certified system must exchange. ONC's HTI-1 rule moved the baseline to USCDI v3.</li>
+        <li>Defined information blocking for health care providers, health IT developers, and health information networks/exchanges, with <strong>8 original exceptions</strong>. Five cover <em>not fulfilling</em> a request: preventing harm, privacy, security, infeasibility, health IT performance. Three cover <em>how</em> to fulfill it: content and manner, fees, licensing. (HTI-1 later renamed content and manner to "manner" and added a TEFCA manner exception.)</li>
+      </ul>
+    </li>
+    <li><strong>CMS Interoperability and Patient Access Final Rule (2020):</strong> Medicare Advantage, Medicaid, CHIP and marketplace payers must offer a FHIR <strong>Patient Access API</strong> and a Provider Directory API. Hospitals must send <strong>ADT event notifications</strong> (admit, discharge, transfer) as a Medicare Condition of Participation.</li>
+    <li><strong>TEFCA (Trusted Exchange Framework and Common Agreement):</strong> a nationwide "network of networks". <strong>QHINs</strong> (Qualified Health Information Networks) connect to each other under the Common Agreement. The <strong>Recognized Coordinating Entity (RCE)</strong> is The Sequoia Project. Exchange started late 2023 and is moving toward FHIR.</li>
+  </ul>
+  <div class="yield"><strong>High yield</strong>Holding a result back from the patient portal only so the doctor can review it first is generally <em>not</em> covered by the preventing-harm exception. That exception needs an individualized judgment by a licensed clinician that release would likely endanger the life or physical safety of the patient or another person. Patient requests to delay can be honored under the privacy exception.</div>
+
+  <h3>Timeline</h3>
+  <div class="tl">
+    <div><b>1987</b>HL7 founded</div>
+    <div><b>1989–90</b>HL7 v2.0 and v2.1</div>
+    <div><b>2005</b>CDA Release 2</div>
+    <div><b>2009</b>HITECH Act creates Meaningful Use</div>
+    <div><b>2010</b>SMART project funded by an ONC grant</div>
+    <div><b>2014</b>FHIR DSTU1</div>
+    <div><b>2016</b>21st Century Cures Act</div>
+    <div><b>2019</b>FHIR R4, first normative release</div>
+    <div><b>2020</b>ONC Cures Act Final Rule; CMS Patient Access Rule</div>
+    <div><b>2022</b>(g)(10) FHIR API deadline; TEFCA Common Agreement published</div>
+    <div><b>2023</b>FHIR R5; first QHINs designated</div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare">
+  <div class="kicker">One table</div>
+  <h2>Side by side</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>HL7 v2</th><th>CDA / C-CDA</th><th>FHIR</th></tr>
+    <tr><td><strong>Format</strong></td><td>Pipe-delimited text</td><td>XML</td><td>JSON, XML, RDF</td></tr>
+    <tr><td><strong>Unit</strong></td><td>Message (event)</td><td>Document</td><td>Resource</td></tr>
+    <tr><td><strong>Transport</strong></td><td>MLLP over TCP</td><td>Direct, XDS, attached to messages</td><td>HTTPS REST</td></tr>
+    <tr><td><strong>Model</strong></td><td>None formal</td><td>RIM-derived</td><td>Resources + profiles</td></tr>
+    <tr><td><strong>Custom data</strong></td><td>Z-segments</td><td>Templates</td><td>Extensions with URLs</td></tr>
+    <tr><td><strong>Security</strong></td><td>Network-level (VPN)</td><td>Depends on transport</td><td>OAuth 2.0 via SMART</td></tr>
+    <tr><td><strong>Typical use</strong></td><td>ADT, orders, results inside a hospital</td><td>Transitions of care summaries</td><td>Apps, patient access, payers, bulk data</td></tr>
+    <tr><td><strong>Strength</strong></td><td>Installed everywhere</td><td>Legally complete, human-readable</td><td>Easy for developers, granular</td></tr>
+  </table></div>
+  <h3>Other standards that appear in the same questions</h3>
+  <div class="tbl"><table>
+    <tr><th>Standard</th><th>Domain</th></tr>
+    <tr><td>DICOM</td><td>Medical images and their metadata (radiology, digital pathology WSI)</td></tr>
+    <tr><td>NCPDP SCRIPT</td><td>E-prescribing between prescriber and pharmacy</td></tr>
+    <tr><td>ASC X12 (837, 835, 270/271)</td><td>Claims, remittance, eligibility (HIPAA transactions)</td></tr>
+    <tr><td>IHE profiles (XDS, PIX, PDQ)</td><td>Integration profiles that combine standards: document sharing, patient ID cross-referencing, demographics query</td></tr>
+    <tr><td>LOINC</td><td>Lab tests and clinical observations</td></tr>
+    <tr><td>SNOMED CT</td><td>Clinical findings, diagnoses, procedures, organisms</td></tr>
+    <tr><td>RxNorm</td><td>Clinical drugs</td></tr>
+    <tr><td>UCUM</td><td>Units of measure</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <div class="kicker">Practice</div>
+  <h2>Board-style questions</h2>
+  <p>Pick an answer to see the explanation. Your answers are saved in this browser so you can come back later.</p>
+  <div class="qbar">
+    <span class="score" id="score">0 / 0 correct</span>
+    <label for="topic" class="mono" style="color:var(--muted)">Topic</label>
+    <select id="topic">
+      <option value="all">All topics</option>
+      <option value="HL7 v2">HL7 v2</option>
+      <option value="v3 / CDA">v3 / CDA</option>
+      <option value="FHIR">FHIR</option>
+      <option value="SMART">SMART</option>
+      <option value="Policy">Policy</option>
+    </select>
+    <select id="show" aria-label="Which questions to show">
+      <option value="all">All questions</option>
+      <option value="unanswered">Unanswered</option>
+      <option value="missed">Missed</option>
+    </select>
+    <button class="btn" id="reset" type="button">Reset answers</button>
+  </div>
+  <div class="qlist" id="qlist"></div>
+</section>
+
+<footer>Written as a study aid for the ABPM/ABPath Clinical Informatics exam. Specifications change; check hl7.org/fhir, the SMART App Launch IG, and healthit.gov for current versions.</footer>
+</div>
+
+<script>
+(function(){
+  /* ---------- HL7 decoder ---------- */
+  var MSG = [
+    "MSH|^~\\&|LIS|MAINLAB|EHR|GENHOSP|20261008143000||ORU^R01^ORU_R01|MSG00042|P|2.5.1",
+    "PID|1||MRN123456^^^GENHOSP^MR||DOE^JANE^A||19700412|F",
+    "PV1|1|I|4W^412^A",
+    "ORC|RE|ORD7781|LAB5521",
+    "OBR|1|ORD7781|LAB5521|2951-2^Sodium [Moles/volume] in Serum or Plasma^LN|||20261008120000",
+    "OBX|1|NM|2951-2^Sodium^LN||128|mmol/L|136-145|L|||F"
+  ];
+  var INFO = {
+    "MSH-1":["Field separator","Always the pipe. MSH-1 is the character right after 'MSH'."],
+    "MSH-2":["Encoding characters","Component ^, repetition ~, escape \\, subcomponent &, always in that order."],
+    "MSH-3":["Sending application","The lab information system sent this message."],
+    "MSH-4":["Sending facility","The main hospital laboratory."],
+    "MSH-5":["Receiving application","The EHR receives it."],
+    "MSH-6":["Receiving facility","The hospital the EHR belongs to."],
+    "MSH-7":["Message date/time","When the message was created, in YYYYMMDDHHMMSS form."],
+    "MSH-8":["Security","Rarely used; empty here."],
+    "MSH-9":["Message type","ORU^R01 = unsolicited observation result. The third component names the message structure."],
+    "MSH-10":["Message control ID","Unique ID. The receiver echoes it back in MSA-2 of the ACK."],
+    "MSH-11":["Processing ID","P = production, T = training, D = debugging."],
+    "MSH-12":["Version ID","HL7 version 2.5.1, the version required for lab reporting to public health."],
+    "PID-1":["Set ID","Sequence number of this PID segment."],
+    "PID-2":["Patient ID (external)","Deprecated; empty."],
+    "PID-3":["Patient identifier list","The MRN, with assigning authority GENHOSP and identifier type MR. Can repeat with ~ for several IDs."],
+    "PID-4":["Alternate patient ID","Deprecated; empty."],
+    "PID-5":["Patient name","Components: family ^ given ^ middle."],
+    "PID-6":["Mother's maiden name","Empty."],
+    "PID-7":["Date of birth","YYYYMMDD."],
+    "PID-8":["Administrative sex","F, M, U, etc."],
+    "PV1-1":["Set ID","Sequence number."],
+    "PV1-2":["Patient class","I = inpatient, O = outpatient, E = emergency."],
+    "PV1-3":["Assigned location","Point of care ^ room ^ bed: unit 4W, room 412, bed A."],
+    "ORC-1":["Order control","RE = observations to follow. NW = new order, CA = cancel."],
+    "ORC-2":["Placer order number","The ID the ordering system (EHR) gave the order."],
+    "ORC-3":["Filler order number","The ID the performing system (LIS) gave the order."],
+    "OBR-1":["Set ID","Sequence number."],
+    "OBR-2":["Placer order number","Matches ORC-2."],
+    "OBR-3":["Filler order number","Matches ORC-3."],
+    "OBR-4":["Universal service identifier","What was ordered: LOINC code ^ text ^ coding system (LN = LOINC)."],
+    "OBR-5":["Priority","Not used in current versions."],
+    "OBR-6":["Requested date/time","Not used in current versions."],
+    "OBR-7":["Observation date/time","Specimen collection time, the clinically relevant time."],
+    "OBX-1":["Set ID","Numbers multiple OBX segments: 1, 2, 3..."],
+    "OBX-2":["Value type","NM = numeric. Others: ST string, TX text, CE/CWE coded, ED encapsulated data (e.g. a PDF)."],
+    "OBX-3":["Observation identifier","Which test this value answers. LOINC 2951-2 is serum/plasma sodium. This is where semantic interoperability lives."],
+    "OBX-4":["Observation sub-ID","Groups related OBX segments; empty here."],
+    "OBX-5":["Observation value","The result itself: 128."],
+    "OBX-6":["Units","mmol/L. UCUM is the preferred unit system."],
+    "OBX-7":["Reference range","136-145."],
+    "OBX-8":["Abnormal flags","L = low. Others: H high, LL/HH critical, A abnormal, N normal."],
+    "OBX-9":["Probability","Empty."],
+    "OBX-10":["Nature of abnormal test","Empty."],
+    "OBX-11":["Result status","F = final. P preliminary, C corrected, X cannot be obtained."]
+  };
+  var msgEl = document.getElementById("msg");
+  var detail = document.getElementById("detail");
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  var html = "";
+  MSG.forEach(function(line){
+    var parts = line.split("|");
+    var name = parts[0];
+    var out = '<div class="seg"><span class="segname">'+name+'</span>';
+    if(name === "MSH"){
+      out += fieldSpan("MSH-1","|", true);
+      for(var i=1;i<parts.length;i++){
+        if(i>1) out += '<span class="sep">|</span>';
+        out += fieldSpan("MSH-"+(i+1), parts[i]);
+      }
+    } else {
+      for(var j=1;j<parts.length;j++){
+        out += '<span class="sep">|</span>' + fieldSpan(name+"-"+j, parts[j]);
+      }
+    }
+    html += out + "</div>";
+  });
+  function fieldSpan(addr, val, isSep){
+    var shown = val === "" ? "" : esc(val);
+    if(val === "") return '';
+    return '<span class="fld'+(isSep?' ':'')+'" tabindex="0" role="button" data-addr="'+addr+'" data-val="'+esc(val)+'">'+shown+'</span>';
+  }
+  msgEl.innerHTML = html;
+  function show(el){
+    msgEl.querySelectorAll(".fld.on").forEach(function(x){x.classList.remove("on");});
+    el.classList.add("on");
+    var a = el.getAttribute("data-addr"), v = el.getAttribute("data-val");
+    var inf = INFO[a] || ["Field",""];
+    detail.innerHTML = '<div class="addr">'+a+' &middot; '+esc(inf[0])+'</div><div class="val">'+esc(v)+'</div><div class="why">'+esc(inf[1])+'</div>';
+  }
+  msgEl.addEventListener("click", function(e){var f=e.target.closest(".fld"); if(f) show(f);});
+  msgEl.addEventListener("keydown", function(e){
+    if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("fld")){e.preventDefault(); show(e.target);}
+  });
+
+  /* ---------- Questions ---------- */
+  var Q = [
+    {t:"HL7 v2", s:"The laboratory information system finalizes a potassium result and sends it to the EHR without the EHR having asked for it. Which HL7 v2 message type is used?",
+     o:["ORM^O01","ORU^R01","ADT^A08","MDM^T02"], a:1,
+     e:"ORU^R01 is the unsolicited observation result, the standard message for lab results. ORM^O01 carries orders, ADT^A08 updates demographics, and MDM^T02 sends a clinical document."},
+    {t:"HL7 v2", s:"In an HL7 v2 result message, which segment holds a single result value such as a hemoglobin of 9.8 g/dL?",
+     o:["OBR","ORC","OBX","NTE"], a:2,
+     e:"OBX (observation result) holds one value: OBX-3 the test code, OBX-5 the value, OBX-6 the units. OBR describes the order or panel, ORC holds common order data, and NTE holds free-text comments."},
+    {t:"HL7 v2", s:"A patient is admitted from the emergency department to a medical floor. The registration system notifies the pharmacy and lab systems. Which trigger event is sent?",
+     o:["ADT^A04","ADT^A01","ADT^A08","ADT^A03"], a:1,
+     e:"A01 is admit/visit notification for an inpatient. A04 registers an outpatient or ED patient, A08 updates patient information, and A03 is a discharge."},
+    {t:"HL7 v2", s:"Health information management finds that one patient has two medical record numbers and combines them. Which HL7 v2 event communicates this to downstream systems?",
+     o:["ADT^A08","ADT^A11","ADT^A40","ADT^A31"], a:2,
+     e:"A40 merges patient identifier lists, telling every downstream system to fold the old MRN into the surviving one. A11 cancels an admit; A31 updates person information in a master file context."},
+    {t:"HL7 v2", s:"What is the correct order of the four encoding characters in MSH-2?",
+     o:["Repetition, component, subcomponent, escape","Component, repetition, escape, subcomponent","Component, subcomponent, repetition, escape","Escape, component, repetition, subcomponent"], a:1,
+     e:"MSH-2 is ^~\\& : component (^), repetition (~), escape (\\), subcomponent (&). The field separator | is MSH-1."},
+    {t:"HL7 v2", s:"A hospital has 8 clinical systems that all need to exchange data with each other. How many interfaces are needed with point-to-point connections, compared with a hub-and-spoke interface engine?",
+     o:["28 vs 8","56 vs 8","64 vs 16","16 vs 1"], a:0,
+     e:"Point to point needs n(n−1)/2 = 8×7/2 = 28 interfaces. An interface engine needs one connection per system, so 8. This scaling problem is the main justification for an interface engine."},
+    {t:"HL7 v2", s:"Which protocol is most commonly used to transport HL7 v2 messages between systems inside a hospital?",
+     o:["SOAP over HTTPS","Minimal Lower Layer Protocol (MLLP) over TCP/IP","Direct secure messaging (SMTP/S-MIME)","SFTP batch files only"], a:1,
+     e:"MLLP wraps each v2 message in start and end characters on a TCP socket. Direct is used for pushing documents between organizations; HTTPS REST is used by FHIR."},
+    {t:"HL7 v2", s:"The EHR returns an acknowledgment with MSA-1 = AE. What does this mean?",
+     o:["Message accepted and processed","Application error: the message was received but could not be processed","Application reject: the message failed basic validation such as wrong version","The message was a duplicate and was ignored"], a:1,
+     e:"AA = application accept, AE = application error, AR = application reject. MSA-2 echoes the original MSH-10 control ID so the sender knows which message it refers to."},
+    {t:"HL7 v2", s:"The lab amends a previously final troponin result after discovering a specimen mix-up. In the new ORU message, what value should OBX-11 carry?",
+     o:["F","P","C","X"], a:2,
+     e:"C = corrected, replacing a previously final result. P is preliminary, F is final, and X means the result cannot be obtained. Corrected-result handling is a common patient-safety interface test case."},
+    {t:"HL7 v2", s:"A vendor tells you their interface uses a ZPI segment. What is a ZPI segment?",
+     o:["A standard HL7 segment for patient insurance","A locally defined custom segment not in the HL7 standard","A segment used only in HL7 v3 messages","The acknowledgment segment for pharmacy messages"], a:1,
+     e:"Segments beginning with Z are site- or vendor-defined. They are allowed by the standard but carry no shared meaning, one reason v2 interfaces need site-specific specifications. FHIR replaces this with extensions that have published definitions."},
+    {t:"HL7 v2", s:"Which statement best explains the saying \"If you've seen one HL7 v2 interface, you've seen one HL7 v2 interface\"?",
+     o:["v2 is not backward compatible between versions","v2 has a single required data model enforced by certification","Many fields are optional and sites customize segments and codes, so each implementation differs","v2 messages must be encrypted with site-specific keys"], a:2,
+     e:"v2's flexibility (optional fields, local code sets, Z-segments) makes each interface unique, so each needs its own specification and testing. v2 is in fact backward compatible."},
+    {t:"v3 / CDA", s:"In the HL7 v3 Reference Information Model, a blood glucose measurement performed on a patient is modeled as a specialization of which core class?",
+     o:["Entity","Role","Act","Participation"], a:2,
+     e:"Observations, procedures, and encounters are all Acts. The patient is an Entity (person) playing a Role (patient) that Participates in the Act (as subject)."},
+    {t:"v3 / CDA", s:"A clinic sends a discharge summary as a CDA document whose body is a scanned PDF with no coded sections. Which CDA level is this?",
+     o:["Level 1","Level 2","Level 3","Level 4"], a:0,
+     e:"Level 1 has a structured header but an unstructured or non-XML body. Level 2 adds coded sections, and Level 3 adds machine-readable coded entries. There is no Level 4."},
+    {t:"v3 / CDA", s:"Which property is required of every CDA document?",
+     o:["It must contain Level 3 coded entries","It must be human-readable when rendered in a browser","It must be sent using MLLP","It must be encoded in JSON"], a:1,
+     e:"Human readability is one of the six CDA properties (with persistence, stewardship, potential for authentication, context, and wholeness). A clinician must be able to read the document without special software."},
+    {t:"v3 / CDA", s:"A patient is discharged to a skilled nursing facility. Meaningful Use required a summary of care in a standard format. Which document is most commonly used?",
+     o:["Continuity of Care Document (C-CDA CCD)","HL7 v2 ADT^A03","FHIR CapabilityStatement","NCPDP SCRIPT NewRx"], a:0,
+     e:"The CCD is the C-CDA template for a patient summary at transitions of care. ADT^A03 only signals discharge; NCPDP SCRIPT is e-prescribing; CapabilityStatement describes a FHIR server."},
+    {t:"FHIR", s:"A developer wants to retrieve the patient whose logical ID is 123 from a FHIR server. Which request is correct?",
+     o:["POST [base]/Patient/123","GET [base]/Patient/123","GET [base]/Patient?id=123&_format=hl7","PUT [base]/Patient/123"], a:1,
+     e:"The read interaction is an HTTP GET on [base]/[resource type]/[id]. POST creates, PUT updates, and a search uses query parameters and returns a Bundle."},
+    {t:"FHIR", s:"A pathology report contains a diagnosis, a narrative conclusion, and several individual results. Which FHIR resource groups these into a single report?",
+     o:["Observation","DiagnosticReport","Composition","DocumentReference"], a:1,
+     e:"DiagnosticReport groups results (each an Observation) and holds the conclusion and coded diagnoses. Composition is the first entry of a FHIR document bundle; DocumentReference points to a file such as a PDF."},
+    {t:"FHIR", s:"Which FHIR resource represents a clinician's order for a lab test?",
+     o:["ServiceRequest","MedicationRequest","Task","Encounter"], a:0,
+     e:"ServiceRequest represents orders for diagnostics, procedures, and referrals. MedicationRequest is for prescriptions. Task can track work on fulfilling an order but is not the order itself."},
+    {t:"FHIR", s:"An app must create a new Patient, Encounter, and three Observations, and none should be saved if any one fails. Which Bundle type should it send?",
+     o:["batch","collection","transaction","searchset"], a:2,
+     e:"A transaction bundle is processed atomically: all succeed or all fail. A batch processes each entry independently. Searchset is what a server returns from a search; collection is just a set of resources with no processing rules."},
+    {t:"FHIR", s:"A hospital needs to record a patient's preferred pharmacy pickup window, which is not an element in the base Patient resource. What is the FHIR-conformant approach?",
+     o:["Add a new top-level element to Patient","Put it in a Z-segment","Define an extension with a URL and add it to Patient","Store it in Patient.text only"], a:2,
+     e:"Extensions are FHIR's mechanism for extra data. Each one is defined by a canonical URL (a StructureDefinition), so receivers can look up its meaning. You may never add elements to the base resource."},
+    {t:"FHIR", s:"A state program requires that every Observation sent to it has a LOINC code and a subject. Which FHIR artifact expresses these rules?",
+     o:["Extension","Profile","Operation","CapabilityStatement"], a:1,
+     e:"A profile constrains a resource: making elements required, setting cardinality, and binding codes to value sets. Profiles and extensions are packaged into an Implementation Guide."},
+    {t:"FHIR", s:"How can a client find out which resources, search parameters, and operations a FHIR server supports?",
+     o:["GET [base]/metadata to retrieve the CapabilityStatement","Send an HL7 v2 QRY message","GET [base]/.well-known/fhir-version","Read the server's US Core Implementation Guide"], a:0,
+     e:"Every FHIR server publishes a CapabilityStatement at [base]/metadata. SMART authorization endpoints are discovered separately at .well-known/smart-configuration."},
+    {t:"FHIR", s:"Which statement about FHIR R4 is correct?",
+     o:["It was the first release with normative content, such as the Patient and Observation resources","It replaced JSON with XML as the only format","It removed support for RESTful APIs","All resources in R4 are at maturity level 5 or normative"], a:0,
+     e:"R4 (2019) was the first release containing normative parts, which won't change in breaking ways. Most resources remain trial use at FMM 0–5. R4 is the version US certification requires."},
+    {t:"FHIR", s:"A cancer registry needs data on all 40,000 patients with a qualifying diagnosis from a health system every quarter. Which approach fits best?",
+     o:["Single-patient SMART app launched by each oncologist","FHIR Bulk Data $export returning NDJSON, authorized with SMART Backend Services","CDS Hooks patient-view hook","HL7 v2 ADT^A08 feed"], a:1,
+     e:"Bulk FHIR's $export runs asynchronously over a group of patients and returns NDJSON files. It uses Backend Services authorization because no user is involved. It is required under ONC (g)(10) for population services."},
+    {t:"FHIR", s:"A health system wants an external pharmacogenomics service to warn the prescriber when they are about to sign a clopidogrel order for a CYP2C19 poor metabolizer. Which standard fits best?",
+     o:["CDS Hooks using the order-sign hook, returning a card","Bulk FHIR $export","C-CDA Consultation Note","HL7 v2 ORU^R01"], a:0,
+     e:"CDS Hooks lets the EHR call an external service at a workflow moment (order-select, order-sign). The service returns cards with information, suggestions, or a link to a SMART app."},
+    {t:"FHIR", s:"Which pairing of FHIR data type and purpose is correct?",
+     o:["CodeableConcept: one or more codings (system, code, display) plus optional text","Reference: a numeric value with units","Quantity: a link to another resource","Narrative: a coded diagnosis"], a:0,
+     e:"A CodeableConcept can carry the same concept coded in several systems (e.g. SNOMED CT and ICD-10-CM) plus free text. Quantity holds value and unit; Reference links resources; Narrative is the human-readable XHTML text."},
+    {t:"FHIR", s:"Which FHIR exchange paradigm uses a Bundle whose first entry is a Composition resource?",
+     o:["RESTful","Messaging","Documents","Services"], a:2,
+     e:"A document bundle starts with a Composition (the table of contents and attestation), similar to a CDA header. A message bundle starts with MessageHeader."},
+    {t:"SMART", s:"SMART on FHIR relies on which standards for authorization and authentication, respectively?",
+     o:["SAML and LDAP","OAuth 2.0 and OpenID Connect","Kerberos and OAuth 1.0","TLS client certificates and HTTP Basic auth"], a:1,
+     e:"OAuth 2.0 lets the user grant an app limited access without sharing credentials (authorization). OpenID Connect, built on OAuth, tells the app who the user is (authentication) via the id_token and fhirUser."},
+    {t:"SMART", s:"A clinician opens a growth-chart app from a tab inside the EHR, and the app shows the patient already open in the chart. Which SMART launch pattern is this?",
+     o:["Standalone launch","EHR launch","Backend Services","Bulk Data export"], a:1,
+     e:"In an EHR launch, the EHR passes iss and launch parameters to the app. The app requests the launch scope and receives the current patient (and encounter) context with the access token. A standalone launch starts outside the EHR and uses launch/patient."},
+    {t:"SMART", s:"A SMART app requests the scope patient/Observation.rs. What can it do?",
+     o:["Read and search Observations for the patient in context only","Read and write all Observations the user can access","Read and search Observations for every patient in the system","Revoke and suspend Observations"], a:0,
+     e:"In SMART v2, permissions are c, r, u, d, s (create, read, update, delete, search). The patient/ prefix limits access to the patient in context; user/ would extend it to anything the user may see, and system/ is for backend services."},
+    {t:"SMART", s:"A quality team's server runs a nightly job that pulls data from the EHR's FHIR API with no human logged in. Which SMART authorization approach is appropriate?",
+     o:["EHR launch with authorization code","Standalone launch with launch/patient","Backend Services: client credentials grant with a signed JWT assertion and system/ scopes","Share a clinician's username and password with the server"], a:2,
+     e:"SMART Backend Services uses the OAuth client credentials grant; the client proves identity with a JWT signed by its private key. It is the authorization model for Bulk FHIR."},
+    {t:"SMART", s:"Where does a SMART app find the authorization and token endpoints for a given FHIR server?",
+     o:["[iss]/.well-known/smart-configuration","In MSH-5 of an HL7 message","In the C-CDA header","They are hard-coded identically for every EHR"], a:0,
+     e:"SMART discovery uses a JSON document at .well-known/smart-configuration relative to the FHIR base URL (the iss). It lists endpoints and supported capabilities. The server's CapabilityStatement can also carry this information."},
+    {t:"SMART", s:"What is the main purpose of PKCE (Proof Key for Code Exchange) in the SMART App Launch flow?",
+     o:["Encrypting FHIR resources at rest","Preventing an intercepted authorization code from being exchanged for a token by an attacker","Compressing Bulk Data files","Mapping local codes to LOINC"], a:1,
+     e:"The app sends a hashed code_challenge with the authorization request and the original code_verifier when exchanging the code. A stolen code is useless without the verifier. SMART v2 requires PKCE for all apps, including those that can't keep a client secret."},
+    {t:"Policy", s:"Which certification criterion from the ONC Cures Act Final Rule requires certified EHRs to support FHIR R4, US Core, SMART App Launch, and Bulk FHIR?",
+     o:["§170.315(b)(1) Transitions of care","§170.315(g)(10) Standardized API for patient and population services","§170.315(d)(1) Authentication and access control","§170.315(f)(2) Syndromic surveillance"], a:1,
+     e:"(g)(10) is the standardized API criterion, with a December 31, 2022 deadline. (b)(1) covers C-CDA transitions of care, (d)(1) security, and (f)(2) syndromic surveillance."},
+    {t:"Policy", s:"An oncologist asks IT to hold all new pathology reports from the patient portal for 7 days so they can be discussed in person first. Under the information blocking rules, this is:",
+     o:["Allowed under the preventing harm exception for all patients","Likely information blocking, because a blanket delay is not an individualized determination of harm","Allowed because pathology reports are excluded from electronic health information","Allowed under the fees exception"], a:1,
+     e:"The preventing harm exception needs an individualized judgment by a licensed clinician that access would likely endanger the life or physical safety of the patient or another person. Emotional distress or a preference to explain results first doesn't qualify. A patient's own request to delay can be honored under the privacy exception."},
+    {t:"Policy", s:"Under TEFCA, which organizations connect directly to each other to form the nationwide network of networks?",
+     o:["Regional extension centers","Qualified Health Information Networks (QHINs)","Accountable care organizations","Patient safety organizations"], a:1,
+     e:"QHINs exchange with each other under the Common Agreement. Participants and sub-participants (hospitals, practices, HIEs) connect through a QHIN. The Sequoia Project is the Recognized Coordinating Entity that operates the framework for ONC."},
+    {t:"Policy", s:"What is USCDI?",
+     o:["A FHIR server reference implementation","A standardized, versioned set of health data classes and elements required for nationwide exchange","The national patient identifier","A terminology replacing LOINC"], a:1,
+     e:"USCDI (United States Core Data for Interoperability) replaced the Common Clinical Data Set in the 2020 rule. US Core profiles show how each USCDI element is represented in FHIR. ONC updates it annually; HTI-1 made v3 the baseline."}
+  ];
+
+  var KEY = "hl7fhir-quiz-v1";
+  var answers = {};
+  try{ answers = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ answers = {}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(answers)); }catch(e){} }
+
+  var list = document.getElementById("qlist");
+  var topicSel = document.getElementById("topic");
+  var showSel = document.getElementById("show");
+  var L = ["A","B","C","D"];
+
+  function render(){
+    var topic = topicSel.value, mode = showSel.value, out = "";
+    Q.forEach(function(q, i){
+      if(topic !== "all" && q.t !== topic) return;
+      var ans = answers[i];
+      if(mode === "unanswered" && ans !== undefined) return;
+      if(mode === "missed" && (ans === undefined || ans === q.a)) return;
+      var done = ans !== undefined;
+      var opts = q.o.map(function(o, k){
+        var cls = "opt";
+        if(done && k === q.a) cls += " right";
+        else if(done && k === ans) cls += " wrong";
+        return '<button type="button" class="'+cls+'" data-q="'+i+'" data-k="'+k+'"'+(done?' disabled':'')+'><span class="l">'+L[k]+'</span><span>'+esc(o)+'</span></button>';
+      }).join("");
+      var exp = "";
+      if(done){
+        var ok = ans === q.a;
+        exp = '<div class="exp"><span class="verdict '+(ok?'ok':'no')+'">'+(ok?'Correct.':'Not quite. The answer is '+L[q.a]+'.')+'</span>'+esc(q.e)+'</div>';
+      }
+      out += '<article class="q"><div class="qhead"><span class="qnum">Q'+(i+1)+'</span><span class="tag">'+esc(q.t)+'</span></div><p class="stem">'+esc(q.s)+'</p><div class="opts">'+opts+'</div>'+exp+'</article>';
+    });
+    list.innerHTML = out || '<p style="color:var(--muted)">No questions match this filter.</p>';
+    var n = 0, c = 0;
+    Object.keys(answers).forEach(function(k){ if(Q[k]){ n++; if(answers[k] === Q[k].a) c++; } });
+    document.getElementById("score").textContent = c+" / "+n+" correct"+(n?" ("+Math.round(c/n*100)+"%)":"")+" · "+Q.length+" total";
+  }
+  list.addEventListener("click", function(e){
+    var b = e.target.closest(".opt");
+    if(!b || b.disabled) return;
+    var i = +b.getAttribute("data-q");
+    answers[i] = +b.getAttribute("data-k");
+    save();
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  });
+  topicSel.addEventListener("change", render);
+  showSel.addEventListener("change", render);
+  var resetBtn = document.getElementById("reset"), armed = false;
+  resetBtn.addEventListener("click", function(){
+    if(!armed){ armed = true; resetBtn.textContent = "Tap again to clear"; setTimeout(function(){ armed = false; resetBtn.textContent = "Reset answers"; }, 3000); return; }
+    armed = false; resetBtn.textContent = "Reset answers";
+    answers = {}; save(); render();
+  });
+  render();
+})();
+</script>
+
+</body></html>
