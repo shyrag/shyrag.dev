@@ -243,6 +243,12 @@
     padding: 0 10px;
     font-size: 12px;
   }
+  .home-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    flex: none;
+  }
+  .home-link:hover { color: var(--text); }
 
   .workspace {
     display: grid;
@@ -856,6 +862,7 @@
 <body>
 <div class="app">
   <header class="topbar">
+    <a class="btn home-link" href="index.html#tools">← shyrag.dev</a>
     <div class="brand">
       <div class="brand-icon">CAP</div>
       <div class="brand-text">

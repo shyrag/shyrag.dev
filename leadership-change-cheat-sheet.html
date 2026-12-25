@@ -90,8 +90,13 @@ body.quiz .k{filter:blur(6px);cursor:pointer;user-select:none;transition:filter 
 body.quiz .k.shown{filter:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.quiz .k{transition:none}}
 .foot{color:var(--muted);font-size:.85rem}
+/* link back to shyrag.dev: sits above the sticky band and scrolls away with the page */
+.home-strip{background:var(--surface);padding-top:10px}
+.home-link{display:inline-block;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;font:700 .82rem/1.2 var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap}
+.home-link:hover{color:var(--ink);border-color:var(--ink)}
 </style>
 
+<div class="home-strip"><div class="wrap"><a class="home-link" href="index.html#tools">← shyrag.dev</a></div></div>
 <header>
   <div class="wrap band">
     <h1>Leadership &amp; Change Cheat Sheet</h1>

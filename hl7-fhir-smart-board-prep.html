@@ -34,7 +34,9 @@ code,.mono{font-family:var(--f-mono);font-size:.86em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* header */
-.masthead{padding-block:40px 24px;display:grid;gap:14px}
+.masthead{padding-block:20px 24px;display:grid;gap:14px}
+.home-link{justify-self:start;display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font:600 .88rem var(--f-body);color:var(--muted);text-decoration:none;white-space:nowrap}
+.home-link:hover{color:var(--ink);border-color:var(--accent)}
 .pipe{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);overflow-x:auto;white-space:nowrap}
 .pipe b{color:var(--accent);font-weight:600}
 .masthead h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800;letter-spacing:-.02em}
@@ -129,6 +131,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.88rem;border-top:1px solid 
 <div class="wrap">
 
 <header class="masthead">
+  <a class="home-link" href="index.html#tools">← shyrag.dev</a>
   <div class="pipe" aria-hidden="true"><b>MSH</b>|^~\&amp;|LIS|MAINLAB|EHR|GENHOSP|20261008143000||<b>ORU^R01</b>|MSG00042|P|2.5.1</div>
   <h1>HL7 v2, CDA, <span>FHIR</span> &amp; SMART</h1>
   <p class="lede">A study guide to the health data standards on the Clinical Informatics boards, written for readers who don't code. Read the five short sections, try the message decoder, then work through 36 board-style questions with explanations.</p>
