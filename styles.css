@@ -225,6 +225,30 @@ strong {
   color: var(--text-muted);
 }
 
+/* Most recent: the monthly job rewrites this list from PubMed */
+
+.newest-head {
+  margin: 2.5rem 0 0;
+  font-size: 1.3rem;
+}
+
+.papers-newest {
+  margin: 1rem 0 1.1rem;
+}
+
+.papers-newest li {
+  margin: 0 0 1.05rem;
+}
+
+.papers-newest .paper-title {
+  font-size: 1.06rem;
+}
+
+.pubmed-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 /* Lists with a year on the left */
 
 .dated {
