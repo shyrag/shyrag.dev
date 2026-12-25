@@ -45,10 +45,12 @@ jobs:
           git commit -m "chore: refresh publications from PubMed (${COUNT} papers)"
           git push || { git pull --rebase && git push; }
 
+      # GitHub emails the owner when a run fails, so this is how a held paper
+      # gets noticed. It happens once for each paper, not at every run.
       - name: Flag papers that could not be confirmed as his
         if: steps.refresh.outputs.new_held != ''
         env:
           NEW_HELD: ${{ steps.refresh.outputs.new_held }}
         run: |
-          echo "::error::PubMed lists a paper under this name that the check could not confirm (PubMed ID ${NEW_HELD}). It is off the page until its number is moved from held to confirmed or not_mine in .github/publications.json."
+          echo "::error::Nothing is broken. PubMed lists a new paper under the name Shyam Raghavan that this job could not confirm is his (PubMed ID ${NEW_HELD}). It is left off shyrag.dev for now. To settle it, move its number from held to confirmed (his) or not_mine (someone else's) in .github/publications.json."
           exit 1

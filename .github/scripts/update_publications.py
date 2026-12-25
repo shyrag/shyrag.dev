@@ -37,6 +37,16 @@ What is left out
   PubMed files as two records, "...: Challenge" and "...: Answer", is counted
   as PubMed counts it (twice) but listed once, as the Challenge.
 
+When a run ends as failed
+  GitHub emails the repository's owner about a failed run, so a run fails only
+  when someone needs to look:
+       - a record was held for the first time (see above);
+       - index.html no longer has the two comments or the count sentence;
+       - PubMed could not be read and the page was last refreshed two or more
+         months ago.
+  If PubMed is only busy or down for a day, the run changes nothing, says so
+  in a warning and ends as passed; the next run tries again.
+
 Nothing here is specific to GitHub: `python3 update_publications.py --root DIR`
 works on any copy of the site that can reach PubMed.
 """
@@ -94,6 +104,10 @@ class Stop(Exception):
     """Something is wrong enough that nothing should be written."""
 
 
+class Busy(Stop):
+    """PubMed did not answer, or answered with less than it should."""
+
+
 # ---- PubMed -----------------------------------------------------------------
 
 def fetch(endpoint, params):
@@ -111,18 +125,22 @@ def fetch(endpoint, params):
         except Exception as error:  # network trouble, or PubMed busy
             last = error
             print(f"  {endpoint}: attempt {attempt + 1} failed ({error})")
-    raise Stop(f"PubMed did not answer ({endpoint}): {last}")
+    raise Busy(f"PubMed did not answer ({endpoint}): {last}")
 
 
 def search_ids():
     """Every PubMed ID under SEARCH, most recently added first."""
     raw = fetch("esearch.fcgi", {
         "db": "pubmed", "term": SEARCH, "retmode": "json", "retmax": "5000"})
-    result = json.loads(raw)["esearchresult"]
-    ids = [i for i in result.get("idlist", []) if i.isdigit()]
-    if int(result.get("count", "0")) != len(ids) or not ids:
-        raise Stop(f"PubMed's search answer looks incomplete "
-                   f"(count {result.get('count')}, {len(ids)} IDs)")
+    try:
+        result = json.loads(raw)["esearchresult"]
+        ids = [i for i in result.get("idlist", []) if i.isdigit()]
+        count = int(result.get("count", "0"))
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise Busy(f"PubMed's search answer could not be read ({error})")
+    if count != len(ids) or not ids:
+        raise Busy(f"PubMed's search answer looks incomplete "
+                   f"(count {count}, {len(ids)} IDs)")
     return ids
 
 
@@ -135,7 +153,10 @@ def fetch_records(ids):
         raw = fetch("efetch.fcgi", {
             "db": "pubmed", "id": ",".join(batch), "retmode": "xml",
             "retmax": str(len(batch))})
-        root = ET.fromstring(raw)
+        try:
+            root = ET.fromstring(raw)
+        except ET.ParseError as error:
+            raise Busy(f"PubMed's records could not be read ({error})")
         for article in root.iter("PubmedArticle"):
             record = parse_article(article)
             if record:
@@ -386,6 +407,20 @@ def month_now():
     return f"{MONTHS[now.month - 1]} {now.year}", now.strftime("%Y-%m-%d")
 
 
+def months_since_check(root):
+    """Whole months since the page's "Last checked" month, or None if unknown."""
+    try:
+        with open(os.path.join(root, "index.html"), encoding="utf-8") as handle:
+            found = re.search(r"Last checked ([A-Z][a-z]+) (\d{4})", handle.read())
+    except OSError:
+        return None
+    if not found or found.group(1) not in MONTHS:
+        return None
+    today = month_now()[1]
+    return ((int(today[:4]) - int(found.group(2))) * 12
+            + int(today[5:7]) - (MONTHS.index(found.group(1)) + 1))
+
+
 # ---- the run ------------------------------------------------------------------
 
 def run(root, checked=None, today=None, ids=None, records=None):
@@ -413,13 +448,13 @@ def run(root, checked=None, today=None, ids=None, records=None):
         ids = search_ids()
         print(f"PubMed lists {len(ids)} records for {SEARCH}")
     if len(state["confirmed"]) and len(ids) < 0.8 * len(state["confirmed"]):
-        raise Stop(f"PubMed returned {len(ids)} records, far fewer than the "
+        raise Busy(f"PubMed returned {len(ids)} records, far fewer than the "
                    f"{len(state['confirmed'])} confirmed last time")
     if records is None:
         records = fetch_records(ids)
     missing = [i for i in ids if i not in records]
     if len(missing) > 0.1 * len(ids):
-        raise Stop(f"PubMed sent no record for {len(missing)} of {len(ids)} IDs")
+        raise Busy(f"PubMed sent no record for {len(missing)} of {len(ids)} IDs")
 
     known = set()
     for pmid in ids:
@@ -513,8 +548,19 @@ def main():
     args = parser.parse_args()
     try:
         result = run(args.root)
+    except Busy as busy:
+        why = " ".join(str(busy).split())
+        behind = months_since_check(args.root)
+        if behind is None or behind >= 2:
+            print(f"::error::PubMed could not be read, and the papers on the home "
+                  f"page were last refreshed two or more months ago. Nothing was "
+                  f"changed. {why}")
+            return 1
+        print(f"::warning::PubMed could not be read this time, so nothing was "
+              f"changed. The next run tries again. {why}")
+        return 0
     except Stop as stop:
-        print(f"Stopped, nothing was changed: {stop}")
+        print(f"::error::Stopped, nothing was changed: {' '.join(str(stop).split())}")
         return 1
     print("\n".join(result["summary"]))
     if args.details:
